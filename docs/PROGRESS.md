@@ -201,3 +201,10 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Tiếp hàng đợi GEO003, SC082, EQ013, FX003, AST020, SC026, FX008, PL013, CAM030, SC027, PL014, SC037, FX015, GEO030, BIO008, SC060, AST002, SC010, AST012, GFX013.
 
 - Kiểm thử bản tích hợp: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v` **113/113 PASS**; `python -m pipeline.upgrade_queue` và `git diff --check` sạch.
+
+### QA-T06 · Lõi băng, quang phổ và sao băng (5 mã)
+
+- Từ mốc `1105291`: GEO003, SC082, EQ013, FX003, AST020. Đã mở ảnh 1280×720, so trước/sau và kiểm riêng ba mốc FX003. Nguồn, cải tiến và giới hạn: [QA VT41–VT43](QA_VT41_43.md).
+- **220/410 mã đạt bản thử ≥5/10**, còn **150 hình/camera QUEUED và 40 âm thanh HOLD_LISTEN**. Không đổi điểm gốc, không dựng phim, không đăng và không đặt lịch.
+- Kế tiếp: SC026, FX008, PL013, CAM030, SC027 (hàng đợi ưu tiên). Giữ chế độ kiểm bằng chứng trước khi nâng.
+- Kiểm thử: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: 116/116 PASS; `python -m pipeline.upgrade_queue --limit 0` xác nhận 410 ID; `git diff --check` sạch.

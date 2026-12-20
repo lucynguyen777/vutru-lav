@@ -214,3 +214,8 @@ BIO057,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO057.jpg,Sọ H. habilis 
 BIO058,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO058.jpg,Sọ H. erectus minh họa dài thấp và gờ mày rõ; có biến thiên,Đối chiếu Trinil 2 và quần thể khác
 BIO059,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO059.jpg,Sọ Neanderthal minh họa vòm thấp mặt giữa lỗ mũi lớn; không theo tỷ lệ,Đối chiếu La Ferrassie và biến thiên
 BIO060,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO060.jpg,Sọ người hiện đại minh họa vòm tròn hàm gờ mày nhẹ; không theo tỷ lệ,Đối chiếu mẫu giải phẫu chuẩn nếu dùng chuyên sâu
+GEO003,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/GEO003.jpg,Lớp và bọt tổng hợp không suy tuổi,Đối chiếu hình lõi băng theo tư liệu quyền sử dụng
+SC082,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/SC082.jpg,Màn hình là đồ thị minh họa không có số đo,Kiểm bố cục nếu chuyển sang khung dọc
+EQ013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/EQ013.jpg,Sơ đồ giáo dục không phải thiết bị thật,Đối chiếu thiết bị cụ thể nếu cần cận cảnh
+FX003,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/FX003.jpg,Ba khung định tính không hiệu chuẩn tốc độ,Kiểm chuyển động liên tục khi tích hợp
+AST020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/AST020.jpg,Hình thái đuôi minh họa không biểu thị quỹ đạo,Thêm hướng Mặt Trời khi giải thích cơ chế
