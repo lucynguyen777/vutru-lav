@@ -1,0 +1,120 @@
+"""Render individual evidence, run resumable batches and assemble QA sheets."""
+import argparse
+import hashlib
+import itertools
+import json
+import os
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from engine.canvas import font
+from engine.studio import NAMES, component_id, render
+from pipeline.inventory import ROOT
+
+BUILD = ROOT / 'build' / 'foundation'
+SIZE = (448,252)
+
+
+def fingerprint(key):
+    prefix, _ = component_id(key)
+    files = ['engine/canvas.py','engine/studio.py','pipeline/studio.py']
+    for paths in ('assets/*.py','scenes/*.py','engine/camera.py'):
+        files.extend(str(p.relative_to(ROOT)) for p in ROOT.glob(paths))
+    digest = hashlib.sha256(key.encode())
+    for f in sorted(files):
+        digest.update((ROOT/f).read_bytes())
+    digest.update(NAMES[key].encode())
+    return digest.hexdigest()
+
+
+def atomic_image(image, path):
+    temp = path.with_name(path.stem + '.part' + path.suffix)
+    image.save(temp)
+    os.replace(temp,path)
+
+
+def run_item(key, target, size=SIZE):
+    target.mkdir(parents=True, exist_ok=True)
+    prefix, n = component_id(key)
+    path = target / f'{key}.png'
+    metrics = target / f'{key}.json'
+    revision = fingerprint(key)
+    try:
+        old = json.loads(metrics.read_text())
+        if old['inputs']==revision and old['size']==list(size) and hashlib.sha256(path.read_bytes()).hexdigest()==old['sha256']:
+            return old
+    except (OSError, ValueError, KeyError):
+        pass
+    start = perf_counter()
+    image = render(key,size)
+    image.verify()
+    array = np.asarray(image)[:int(size[1]*.817)]
+    spread = float(array.std(axis=(0,1)).mean())
+    unique = len(np.unique(array.reshape(-1,3),axis=0))
+    if spread < 4 or unique < 68:
+        raise ValueError(f'{key}: nội dung hình quá đồng nhất ({spread:.2f}, {unique})')
+    atomic_image(image,path)
+    result = dict(id=key,engine='CPU Pillow/NumPy',size=list(size),time=.4,seed=n+73,inputs=revision,
+                  seconds=round(perf_counter()-start,4),spread=round(spread,2),colors=unique,
+                  sha256=hashlib.sha256(path.read_bytes()).hexdigest(),file=path.name)
+    tmp = metrics.with_suffix('.part')
+    tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    os.replace(tmp,metrics)
+    return result
+
+
+def sheets(keys, source, target, title):
+    target.mkdir(parents=True,exist_ok=True)
+    for index in itertools.count(1):
+        group = list(itertools.islice(keys,20))
+        if not group:
+            return
+        tiles = (270,152)
+        sheet = Image.new('RGB',(tiles[0]*4,34+tiles[1]*((len(group)+3)//4)),(14,24,40))
+        ImageDraw.Draw(sheet).text((12,7),f'{title}  ·  {group[0]}–{group[-1]}',
+                                   fill=(216,235,247),font=font(17,True))
+        for i,key in enumerate(group):
+            with Image.open(source/f'{key}.png') as im:
+                sheet.paste(im.resize(tiles,Image.Resampling.LANCZOS),((i%4)*tiles[0],34+(i//4)*tiles[1]))
+        atomic_image(sheet,target/f'{title}-{index:02d}.jpg')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command',required=True)
+    single = sub.add_parser('render')
+    single.add_argument('id',choices=sorted(NAMES))
+    single.add_argument('--width',type=int,default=448)
+    batch = sub.add_parser('batch')
+    batch.add_argument('prefix',nargs='+')
+    batch.add_argument('--sheets',type=Path)
+    args = parser.parse_args()
+    if args.command=='render':
+        if args.width < 240:
+            parser.error('--width phải từ 240')
+        print(json.dumps(run_item(args.id,BUILD,(args.width,args.width*9//16)),ensure_ascii=False))
+        return
+    failures = []
+    for prefix in args.prefix:
+        keys = [key for key in NAMES if component_id(key)[0]==prefix]
+        if not keys:
+            parser.error(f'Nhóm chưa biết: {prefix}')
+        good = []
+        for key in keys:
+            try:
+                run_item(key,BUILD)
+                good.append(key)
+            except (OSError,ValueError,RuntimeError) as error:
+                failures.append(f'{key}: {error}')
+        if args.sheets:
+            sheets(iter(good),BUILD,args.sheets,prefix)
+        print(f'{prefix} {len(good)}/{len(keys)} đã render/kiểm kỹ thuật',flush=True)
+    if failures:
+        parser.exit(1,'\n'.join(failures)+'\n')
+
+
+if __name__=='__main__':
+    main()

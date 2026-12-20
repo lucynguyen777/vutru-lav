@@ -1,0 +1,79 @@
+"""Public rendering entry point for a named asset, scene, or camera."""
+import re
+from engine.canvas import Stage, Prop, WHITE, ICE, font
+from pipeline.inventory import inventory
+
+NAMES = inventory()
+SCIENCE_LABELS = {
+    'AST007': 'Minh họa M87* · Không phải ảnh EHT',
+    'AST008': 'Minh họa Sagittarius A* · Không phải ảnh EHT',
+    'PL024': 'Minh họa giả thuyết · Chưa phát hiện',
+    'AST018': 'Bản đồ màu minh họa · Không phải dữ liệu CMB',
+    'AST029': 'Minh họa ứng viên · Không theo tỷ lệ',
+    'AST035': 'Sơ đồ giả thuyết · Không quan sát trực tiếp',
+    'BIO001': 'Giả thuyết về LUCA · Hình thái chưa biết',
+    'SC001': 'Minh họa M87* · Không phải ảnh EHT',
+    'SC050': 'Mô hình minh họa · Không dự báo xác suất',
+    'CAM030': 'Ảnh thử tổng hợp → mô hình · Không phải ảnh quan sát',
+}
+
+
+def component_id(key):
+    if key not in NAMES:
+        raise ValueError(f'ID không tồn tại: {key}')
+    m = re.fullmatch(r'([A-Z]+)(\d+)', key)
+    return m[1], int(m[2])
+
+
+def label(stage, key):
+    w,h = stage.w,stage.h
+    doc = stage.draw
+    margin = max(8,w//24)
+    doc.rectangle((0,h*.817,w,h), fill=(7,15,28))
+    doc.line((margin,h*.821,w-margin,h*.821), fill=(53,92,116),width=1)
+    title = f'{key}  ·  {NAMES[key]}'
+    size = max(10,w//27)
+    while doc.textlength(title,font=font(size,True))>w-2*margin and size>8:
+        size -= 1
+    doc.text((margin,h*.847),title,font=font(size,True),fill=WHITE)
+    note = SCIENCE_LABELS.get(key,'Minh họa khoa học · Không theo tỷ lệ')
+    doc.text((margin,h*.931),note,font=font(max(8,w//43)),fill=ICE)
+
+
+def draw_asset(prop, prefix, number):
+    if prefix in ('PL','AST'):
+        from assets.space import planet, astro
+        (planet if prefix=='PL' else astro)(prop, number)
+    elif prefix in ('EQ','GEO'):
+        from assets.hardware import hardware, sample
+        (hardware if prefix=='EQ' else sample)(prop,number)
+    elif prefix=='BIO':
+        from assets.biology import biology
+        biology(prop,number)
+    elif prefix=='FX':
+        from assets.effects import effects
+        effects(prop,number)
+    else:
+        raise ValueError(f'Chưa có renderer cho {prefix}')
+
+
+def render(key, size=(448,252), time=.4):
+    prefix, n = component_id(key)
+    if prefix=='SC':
+        from scenes.sets import stage_for, draw_set
+        stage=draw_set(stage_for(n,size,time),n)
+        label(stage,key)
+        return stage.image
+    backdrop = 'space' if prefix in ('PL','AST','FX') else 'lab'
+    eye = (3.2, 2, 7.1)
+    if key in ('AST007','AST008','AST010','AST029','AST030'):
+        eye = (.7,3.9,6.1)
+    stage = Stage(size, eye=eye, seed=n+73, backdrop=backdrop, time=time)
+    if prefix=='GFX':
+        from assets.graphics import Board, diagram
+        diagram(Board(stage.image),n)
+    else:
+        draw_asset(Prop(stage),prefix,n)
+    stage.finish()
+    label(stage,key)
+    return stage.image
