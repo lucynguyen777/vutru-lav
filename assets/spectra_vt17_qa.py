@@ -108,8 +108,11 @@ def em_spectrum(size):
         b.text(x,.487,label,.013,SOFT,anchor='mm')
     b.text(.937,.487,'m',.015,SOFT,anchor='mm')
     a,c=dot(700e-9),dot(380e-9)
-    b.line([(a,.430),(a,.528),(.45,.597)],CARBON,2)
-    b.line([(c,.430),(c,.528),(.93,.597)],CARBON,2)
+    # Break the leaders above and below the tick-label row. The axis values
+    # and endpoints stay unchanged, but the 10⁻⁶ superscript stays clear.
+    for edge,target in ((a,.45),(c,.93)):
+        b.line([(edge,.430),(edge,.460)],CARBON,2)
+        b.line([(edge,.514),(edge,.528),(target,.597)],CARBON,2)
     b.box(.07,.581,.90,.193,PANEL)
     b.text(.092,.628,'Ánh sáng khả kiến',.019,bold=True)
     b.text(.092,.681,'Dải nhỏ · ô bên phải phóng to',.013,SOFT)

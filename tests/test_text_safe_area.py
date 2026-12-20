@@ -3,7 +3,9 @@ import unittest
 
 from PIL import Image,ImageDraw
 
+from assets.spectra_vt17_qa import CARBON
 from engine.canvas import font
+from engine.studio import render
 from pipeline.text_safe_area import TextBox,audit,preflight,trace_text
 
 
@@ -34,6 +36,53 @@ class TextSafeAreaTest(unittest.TestCase):
             self.assertTrue(caption.clipped_in_composite)
             self.assertFalse(skipped)
         self.assertEqual(boxes(Image.new('RGB',(300,210))),[])
+
+    def test_clipped_child_pixels_do_not_reappear_after_paste(self):
+        with trace_text() as (boxes,skipped):
+            src=Image.new('RGB',(80,50))
+            ImageDraw.Draw(src).text((65,6),'Cut text',font=font(18),fill='white')
+            frame=Image.new('RGB',(250,120))
+            frame.paste(src,(34,24))
+            box=boxes(frame)[0]
+            report=audit(boxes(frame),frame.size,(.05,.05,.05,.05))
+            self.assertEqual(report['issues'],[dict(kind='clipped',index=0,edges=(),source_cut=True)])
+            self.assertGreater(box.rect[2],114)
+            self.assertEqual(box.visible[2],114)
+            self.assertFalse(skipped)
+
+    def test_intermediate_canvas_clip_survives_crop_resize_and_reposition(self):
+        with trace_text() as (boxes,_):
+            src=Image.new('RGB',(100,60))
+            ImageDraw.Draw(src).text((4,5),'Missing start',font=font(20),fill='white')
+            middle=Image.new('RGB',(115,70))
+            middle.paste(src,(-20,5))
+            self.assertEqual(boxes(middle)[0].visible[0],0)
+            selected=middle.crop((0.4,0.4,99.6,60.1)).resize((200,120),box=(0,0,100,60))
+            frame=Image.new('RGB',(400,250))
+            frame.paste(selected,(60,40,260,160))
+            b=boxes(frame)[0]
+            self.assertEqual(b.visible[0],60)
+            self.assertLess(b.rect[0],60)
+            self.assertTrue(b.clipped_in_composite)
+            self.assertEqual([i['kind'] for i in audit(boxes(frame),frame.size,(0,0,0,0))['issues']],
+                             ['clipped'])
+
+    def test_clipped_offscreen_fragments_do_not_create_ghost_overlap(self):
+        a=TextBox('first',(0,12,60,44)).bounded((0,0,20,100))
+        b=TextBox('second',(21,12,79,44))
+        report=audit([a,b],(100,100),(0,0,0,0))
+        self.assertEqual([i['kind'] for i in report['issues']],['clipped'])
+
+    def test_gfx008_wavelength_tick_row_is_free_of_leader_pixels(self):
+        for size in ((1280,720),(720,1280)):
+            with self.subTest(size=size), trace_text() as (boxes,_):
+                preview=render('GFX008',size,.4)
+                tick=next(x for x in boxes(preview) if x.text=='10⁻⁶')
+                bounds=tuple(round(pos) for pos in tick.rect)
+                pixels=preview.load()
+                self.assertFalse(any(pixels[x,y]==CARBON
+                                     for x in range(bounds[0],bounds[2])
+                                     for y in range(bounds[1],bounds[3])))
 
     def test_live_preview_inspects_real_labels_without_fake_clipping(self):
         for ratio in ('16:9','9:16'):

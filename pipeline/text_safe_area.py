@@ -30,14 +30,30 @@ class TextBox:
     text: str
     rect: tuple[float,float,float,float]
     clipped_in_composite: bool=False
+    visible_rect: tuple[float,float,float,float] | None=None
+
+    @property
+    def visible(self):
+        return self.rect if self.visible_rect is None else self.visible_rect
+
+    def transformed(self,fn):
+        return replace(self,rect=fn(self.rect),
+                       visible_rect=None if self.visible_rect is None else fn(self.visible_rect))
 
     def shifted(self,x,y):
-        a,b,c,d=self.rect
-        return replace(self,rect=(a+x,b+y,c+x,d+y))
+        return self.transformed(lambda r: (r[0]+x,r[1]+y,r[2]+x,r[3]+y))
 
     def scaled(self,x,y):
-        a,b,c,d=self.rect
-        return replace(self,rect=(a*x,b*y,c*x,d*y))
+        return self.transformed(lambda r: (r[0]*x,r[1]*y,r[2]*x,r[3]*y))
+
+    def bounded(self,container):
+        # Pixels outside this image or view are lost; later transforms can
+        # change their coordinates but can never restore the visible area.
+        x,y,u,v=container
+        l,t,r,b=self.visible
+        visible=(min(max(l,x),u),min(max(t,y),v),min(max(r,x),u),min(max(b,y),v))
+        return replace(self,visible_rect=visible,
+                       clipped_in_composite=self.clipped_in_composite or bool(edges(self.visible,container,1e-7)))
 
 
 def edges(rect,container,tolerance=1):
@@ -72,8 +88,8 @@ def audit(records,size,insets):
         # Identical shadow/overlay passes are not distinct labels.
         if a.text==b.text and sum(abs(x-y) for x,y in zip(a.rect,b.rect))<=8:
             continue
-        shared=intersect(a.rect,b.rect)
-        smaller=min(area(a.rect),area(b.rect))
+        shared=intersect(a.visible,b.visible)
+        smaller=min(area(a.visible),area(b.visible))
         if smaller<=0 or shared[2]-shared[0]<MIN_SHARED_PIXELS or shared[3]-shared[1]<3:
             continue
         fraction=area(shared)/smaller
@@ -110,46 +126,52 @@ def trace_text():
                 bbox=tuple(draw.textbbox(xy,phrase,**style))
                 value=phrase.decode('utf-8','replace') if isinstance(phrase,bytes) else phrase
                 if area(bbox)>0:
-                    items(getattr(draw,'_image',None)).append(TextBox(value,bbox))
+                    target=getattr(draw,'_image',None)
+                    if target is not None:
+                        items(target).append(TextBox(value,bbox).bounded((0,0,*target.size)))
+                    else:
+                        metrics_skipped.append(value[:140])
             except (TypeError, ValueError, AttributeError):
                 metrics_skipped.append(str(phrase)[:140])
         return original_text(draw,xy,phrase,*args,**kwargs)
 
     def paste(dest,src,box=None,mask=None):
         rv=original_paste(dest,src,box,mask)
-        if isinstance(src,Image.Image) and mask is None:
+        if isinstance(src,Image.Image):
             pt=(0,0) if box is None else box
             if isinstance(pt,(tuple,list)) and len(pt) in (2,4):
                 x,y=pt[:2]
-                items(dest).extend(r.shifted(x,y) for r in list(items(src)))
+                frame=(0,0,*dest.size)
+                footprint=(x,y,x+src.width,y+src.height)
+                source=list(items(src))
+                if area(intersect(footprint,frame))>0:
+                    if mask is None:
+                        items(dest).extend(r.shifted(x,y).bounded(frame) for r in source)
+                    elif source:
+                        metrics_skipped.append('masked paste: text coverage not measured')
         return rv
 
-    def cropped(src,result,box):
+    def transferred(src,out,box):
         x,y,u,v=box
-        for rec in items(src):
-            im=intersect(rec.rect,box)
-            if area(im)>0:
-                items(result).append(replace(rec.shifted(-x,-y),
-                                            clipped_in_composite=rec.clipped_in_composite or area(im)<area(rec.rect)))
+        if u<=x or v<=y:
+            return
+        for rec in list(items(src)):
+            # A crop may intentionally omit an entire caption. Only carry
+            # labels whose measured bounds intersect the selected region.
+            if area(intersect(rec.rect,box))>0:
+                r=rec.bounded(box).shifted(-x,-y).scaled(out.width/(u-x),out.height/(v-y))
+                items(out).append(r.bounded((0,0,*out.size)))
 
     def crop(src,box=None):
         out=original_crop(src,box)
-        cropped(src,out,box or (0,0,*src.size))
+        # Pillow rounds crop coordinates to pixel boundaries before slicing.
+        transferred(src,out,tuple(map(round,box)) if box is not None else (0,0,*src.size))
         return out
 
     def resize(src,size,resample=None,box=None,reducing_gap=None):
         out=original_resize(src,size,resample,box,reducing_gap)
-        if box is None:
-            a=list(items(src))
-            factors=(size[0]/src.width,size[1]/src.height)
-            items(out).extend(r.scaled(*factors) for r in a)
-        else:
-            x,y,u,v=box
-            for rec in list(items(src)):
-                im=intersect(rec.rect,box)
-                if area(im)>0:
-                    r=rec.shifted(-x,-y).scaled(size[0]/(u-x),size[1]/(v-y))
-                    items(out).append(replace(r,clipped_in_composite=rec.clipped_in_composite or area(im)<area(rec.rect)))
+        # Resize's source box, unlike crop's, can retain fractional coordinates.
+        transferred(src,out,(0,0,*src.size) if box is None else box)
         return out
 
     with patch.object(ImageDraw.ImageDraw,'text',text), patch.object(Image.Image,'paste',paste), \
