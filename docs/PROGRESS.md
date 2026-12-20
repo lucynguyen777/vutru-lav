@@ -180,3 +180,11 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - **VT29 – SC033, BIO014–BIO016:** môi trường nước nông và các dạng vây, chi đã phục dựng; không ngụ ý các loài này cùng sống một nơi hoặc là tổ tiên trực tiếp của nhau. `qa/VT29-devonian-forms.jpg`.
 - **CAM025, SC068, SC088, GFX020, GFX034, GFX028:** góc pan LIGO giữ máy và tiêu cự cố định, khí quyển ngoại hành tinh tổng hợp, phòng đọc dữ liệu, đồ thị sai số và phân bố giả lập, sơ đồ vòng tuần hoàn nước. Mở đầu/giữa/cuối camera và giải mã 96 khung. `qa/VT27-32-observatory.jpg`.
 - **171/410 mã đạt bản thử từ 5/10**; còn **199 mã hình/camera** và **40 âm thanh chờ nghe**. Không đổi bảng điểm gốc, không làm phim, không đặt lịch, không commit clip kiểm thử.
+
+### QA-T05 · Lô bản đồ, ngoại hành tinh, tàu khoa học và liên sao (20 mã)
+
+- **SC047, GFX021, GFX022, GFX026, CAM007:** xem bản đồ sơ đồ vị trí Mặt Trời, ba đơn vị khoảng cách, tám đường kính hành tinh trên cùng thang, hai cơ chế thoát khí quyển và dolly lùi giữ FOV. Mở ba khung và giải mã 96 khung. `qa/VT31-scales-map.jpg`.
+- **SC067, SC083, PL023, EQ012, PL024:** tầng mây Sao Mộc, mô hình đọc phổ, Proxima b, chảo thu khoa học và Hành tinh thứ Chín ở dạng dấu hỏi. Không ngụ ý quan sát được Hành tinh thứ Chín hoặc xác minh khí quyển/sự sống trên Proxima b. `qa/VT34-35-astronomy-review.jpg`.
+- **EQ007, EQ008, EQ020–EQ022:** mô hình Voyager 1, New Horizons, MAVEN, Kepler và TESS theo nguồn NASA/JPL. Đã mở ảnh 720p; mô hình không phải bản vẽ kỹ thuật. `qa/EQ-civil-orbiters-05.jpg`.
+- **SC015, SC059, FX001, FX006, SC085:** môi trường liên sao, vành ngoài, bụi, plasma và các đường thoát khí quyển minh họa. Các kịch bản được ghi định tính. `qa/VT37-38-heliophysics.jpg`.
+- **191/410 mã đạt ít nhất 5/10 ở bản thử**; còn **179 mã hình/camera** và **40 âm thanh chờ nghe**. Giữ nguyên bảng điểm gốc; không làm phim, không đặt lịch và không đưa clip kiểm thử lên repo.

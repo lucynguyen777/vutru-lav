@@ -192,6 +192,11 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
         from assets.spectra_vt17_qa import room_stage
         return room_stage(size,time,eye,target,fov,up,near,far)
     recipe=SETS[n-1]
+    if n==67:
+        return Stage(size,eye=eye if eye is not None else (.08,.52,6.25),
+                     target=target if eye is not None else (0,.28,-.20),
+                     fov=fov or 43,up=up,near=near,far=far,
+                     seed=767,backdrop='space',time=time)
     if n==31:
         return Stage(size,eye=eye if eye is not None else (.12,.18,7.35),
                      target=target if eye is not None else (.1,.02,0),
@@ -249,6 +254,9 @@ def draw_set(stage,n):
         return stage
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
+    if n in (67,83):
+        from assets.astronomy_vt34_35_qa import draw_jovian_clouds, analysis_room
+        return (draw_jovian_clouds if n==67 else analysis_room)(stage)
     if n==31:
         from assets.snowball_vt26_qa import snowball_scene
         return snowball_scene(stage)

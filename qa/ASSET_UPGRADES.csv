@@ -170,3 +170,23 @@ BIO014,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Tia vây và đ�
 BIO015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Mẫu cá vây tay không đại diện cả nhóm vây thùy,Thêm kiểm chi tiết tia vây ở cận cảnh
 BIO016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Tư thế và mô mềm minh họa theo dáng Acanthostega,Đối chiếu các ngón ở góc từ trên
 SC033,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Cảnh ghép không khẳng định các dạng cùng lúc cùng nơi,Bổ sung biến thể môi trường theo địa tầng nếu có nguồn
+SC047,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT31-scales-map.jpg,Khoảng cách Mặt Trời đến tâm Ngân Hà gần đúng và vẽ theo thước bán kính,Không suy vị trí sao hoặc dạng nhánh từ hình
+GFX021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT31-scales-map.jpg,"Đơn vị AU, ly, pc kèm giá trị gần đúng, không cùng thang ảnh",Giữ phân biệt năm ánh sáng với thời gian
+GFX022,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT31-scales-map.jpg,Tám đường kính xích đạo từ NASA trên thang chung,Không suy kích cỡ quỹ đạo
+GFX026,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT31-scales-map.jpg,"Hai cơ chế thoát khí quyển minh họa, không có vận tốc",Giữ sơ đồ định tính khi lồng lời
+CAM007,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT31-scales-map.jpg,"Dolly lùi cùng chủ thể, giữ FOV, 96 khung qua decode",Kiểm phông trên màn dọc khi cần
+SC067,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT34-35-astronomy-review.jpg,Các dải mây và xoáy trên Sao Mộc dựng thủ tục,Không suy ra thời tiết từng ngày
+SC083,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT34-35-astronomy-review.jpg,"Phổ tổng hợp dùng để đối chiếu, không phải bằng chứng tín hiệu",Giữ nhãn minh họa bên mỗi phổ
+PL023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT34-35-astronomy-review.jpg,Ngoại hành tinh đã phát hiện; bề mặt giả lập,Không suy ra khí quyển và khả năng sống
+EQ012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT34-35-astronomy-review.jpg,"Mô hình chảo thu thụ động, không phải bản thiết kế",Giữ đúng vai trò quan sát khoa học
+PL024,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT34-35-astronomy-review.jpg,"Ứng viên giả thuyết, không vẽ như hành tinh đã thấy",Giữ dấu hỏi và chú giải chưa phát hiện
+SC015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT37-38-heliophysics.jpg,"Môi trường liên sao và ranh giới minh họa, không theo tọa độ",Tách vùng ngoài nhật quyển và vật chất liên sao
+SC059,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT37-38-heliophysics.jpg,"Vành ngoài và mốc định tính, không nội suy quỹ đạo",Giữ phân biệt sơ đồ cắt và dữ liệu
+FX001,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT37-38-heliophysics.jpg,"Hạt bụi sinh từ mã, chuyển động chỉ để minh họa",Giữ mật độ vừa phải khi ghép cảnh
+FX006,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT37-38-heliophysics.jpg,"Luồng plasma minh họa hướng dòng, không biểu thị vận tốc",Giữ cảnh báo định tính
+SC085,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT37-38-heliophysics.jpg,"Hạt ion và trung hòa minh họa riêng, không có tốc độ đo mới",Nguồn NASA để kiểm chú giải
+EQ007,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Tỷ lệ cần và vị trí cảm biến chỉ minh họa,Thêm các góc nhìn và phiên bản hình chi tiết
+EQ008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Tổ hợp bên hông giản lược không phải bản vẽ kỹ thuật,Thêm ảnh cận các cụm camera ở góc nghiêng
+EQ020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Cánh gập và từ kế mô phỏng không theo thông số thật,Đối chiếu hình khi đặt vào cảnh Sao Hỏa
+EQ021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Hình nhận diện photometer không mô phỏng quang học,Thêm biến thể góc nhìn dãy pin
+EQ022,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Bốn camera hiển thị không đại diện góc trường nhìn thực,Thêm chú giải khoa học ở bố cục cận cảnh

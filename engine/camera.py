@@ -77,7 +77,7 @@ def pose(n, time):
         3:Pose((1.75-.67*u,1.07,4.2),(-.68,-.14,.39),30),
         5:Pose((-.71,.17+.17*u,2.02),(-.79,-.26,.77),19,near=.045),
         6:Pose((.45,1.48,9.2-3.25*u),(.45,.40,0),38),
-        7:Pose((1.28,1.21,4.52+3.68*u),(-.12,0,0),38),
+        7:Pose((.18,1.16,4.06+4.58*u),(.08,.13,0),39),
         8:Pose((-1.63+1.95*u,2.78,6.37),(-1.08+1.95*u,-.28,0),40),
         9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
         10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
@@ -143,6 +143,9 @@ def camera_stage(n,time,size,view=None):
     if n==21:
         from assets.trappist_qa import orbit_stage
         return orbit_stage(s,paper=True)
+    if n==7:
+        from assets.maps_scales_vt31 import retreat_stage
+        return retreat_stage(s)
     if n==8:
         from assets.whale_vt19_qa import fossil_tray
         tray=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,

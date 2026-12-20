@@ -65,6 +65,13 @@ from assets.merger_vt27_qa import LABELS as MERGER_LABELS, merger_image
 from assets.devonian_vt29_qa import (LABELS as DEVONIAN29_LABELS, BUILDS as DEVONIAN29_BUILDERS,
     single_plate as devonian_plate)
 
+from assets.maps_scales_vt31 import LABELS as SCALE_LABELS, scale_stage
+
+from assets.civil_orbiters_qa import LABELS as CIVIL_ORBITER_LABELS, BUILDS as CIVIL_ORBITERS, orbiters_stage
+from assets.astronomy_vt34_35_qa import (LABELS as OBS3435_LABELS, proxima_stage, unknown_stage,
+    radio_stage, proxima_prop, world_hypothetical, draw_radio_dish)
+from assets.interstellar_vt37_qa import LABELS as INTERSTELLAR_LABELS, interstellar_image
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -78,6 +85,10 @@ SCIENCE_LABELS = {
     **MOON_HUBBLE_LABELS,
     **EXHIBIT_LABELS,
     **OBS_LABELS,
+    **SCALE_LABELS,
+    **CIVIL_ORBITER_LABELS,
+    **OBS3435_LABELS,
+    **INTERSTELLAR_LABELS,
     **SNOW26_LABELS,
     **MERGER_LABELS,
     **DEVONIAN29_LABELS,
@@ -111,7 +122,6 @@ SCIENCE_LABELS = {
     'GFX004': 'Sơ đồ quỹ đạo · Không theo tỉ lệ và hướng quan sát thật',
     'CAM013': 'Bám theo Cassini · Minh họa, không theo dữ liệu bay thật',
     'CAM014': 'Bám theo sao trong mô hình, không phải ảnh quan sát',
-    'PL024': 'Minh họa giả thuyết · Chưa phát hiện',
     'AST029': 'Minh họa ứng viên · Không theo tỷ lệ',
     'BIO001': 'Giả thuyết về LUCA · Hình thái chưa biết',
     'AST015': 'Minh họa M31 · Không phải ảnh Hubble',
@@ -223,6 +233,22 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in CIVIL_ORBITER_LABELS:
+        stage=orbiters_stage(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in ('PL023','PL024','EQ012'):
+        stage={'PL023':proxima_stage,'PL024':unknown_stage,'EQ012':radio_stage}[key](size,time)
+        label(stage,key)
+        return stage.image
+    if key in INTERSTELLAR_LABELS:
+        im=interstellar_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in SCALE_LABELS and prefix!='CAM':
+        stage=scale_stage(key,size,time)
+        label(stage,key)
+        return stage.image
     if key in MERGER_LABELS:
         im=merger_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
