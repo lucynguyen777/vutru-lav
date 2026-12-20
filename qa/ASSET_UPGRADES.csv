@@ -219,3 +219,8 @@ SC082,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/SC082.jpg,Màn hình là đồ th
 EQ013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/EQ013.jpg,Sơ đồ giáo dục không phải thiết bị thật,Đối chiếu thiết bị cụ thể nếu cần cận cảnh
 FX003,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/FX003.jpg,Ba khung định tính không hiệu chuẩn tốc độ,Kiểm chuyển động liên tục khi tích hợp
 AST020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt41-43/AST020.jpg,Hình thái đuôi minh họa không biểu thị quỹ đạo,Thêm hướng Mặt Trời khi giải thích cơ chế
+SC026,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/SC026.jpg,Địa hình tổng hợp không phải bản đồ,Rà điểm đặt nhãn nếu thay hướng ánh sáng
+FX008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/FX008.jpg,Cực quang và màu minh họa không phải UV,Rà chuyển tiếp khi tích hợp cảnh thật
+PL013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/PL013.jpg,Rãnh và hố không theo tọa độ quan sát,Thêm góc thứ hai nếu cần cho tập
+CAM030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/CAM030.jpg,Cả đầu và đích đều CGI,Thử dùng ảnh quan sát có quyền nếu sản xuất
+SC027,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/SC027.jpg,Đồng bằng và bề mặt không phải bản đồ,Đối chiếu hình học nếu cần mô phỏng chính xác

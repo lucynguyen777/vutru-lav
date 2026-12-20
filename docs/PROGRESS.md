@@ -208,3 +208,10 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - **220/410 mã đạt bản thử ≥5/10**, còn **150 hình/camera QUEUED và 40 âm thanh HOLD_LISTEN**. Không đổi điểm gốc, không dựng phim, không đăng và không đặt lịch.
 - Kế tiếp: SC026, FX008, PL013, CAM030, SC027 (hàng đợi ưu tiên). Giữ chế độ kiểm bằng chứng trước khi nâng.
 - Kiểm thử: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: 116/116 PASS; `python -m pipeline.upgrade_queue --limit 0` xác nhận 410 ID; `git diff --check` sạch.
+
+### QA-T07 · Ganymede, cực quang và Sao Diêm Vương (5 mã)
+
+- Từ mốc `edf482a`: SC026, FX008, PL013, CAM030, SC027 đạt 5/10 bản thử sau khi xem các ảnh đã render 1280×720. Kiểm đầu/giữa/cuối và giải mã toàn bộ hai chuỗi thử 48 khung FX008/CAM030. Tham số, nguồn, ảnh và giới hạn: [QA VT44–VT45](QA_VT44_45.md).
+- `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -p test_vt44_45_qa.py -v`: 3/3 PASS. `python -m pipeline.upgrade_queue --limit 0`: **225/410 đạt bản thử**, **145 hình/camera chờ duyệt**, **40 âm thanh chờ nghe**.
+- Tiếp từ hàng đợi thật; không làm lại các mã trên, không phim, không đổi lịch đăng hay điểm nền.
+- Hồi quy đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q` 119/119 PASS; `git diff --check` sạch.

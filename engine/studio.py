@@ -83,6 +83,8 @@ from assets.hominin_vt39_qa import LABELS as HOMININ39_LABELS, render_hominin
 
 from assets.vt41_43_qa import NOTES as NOTES_4143, asset_image as image_4143
 
+from assets.vt44_45_qa import LABELS as LABELS_4445, outer_image
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **ATM_LIMB_LABELS,
@@ -255,6 +257,8 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in LABELS_4445:
+        return outer_image(key,size,time)
     if key in NOTES_4143:
         return image_4143(key, size, time)
     if key=='FX007':
