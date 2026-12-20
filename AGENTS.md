@@ -8,7 +8,7 @@
 - Định vị trải nghiệm: **khoa học kể chuyện ban đêm cùng MC nữ Bống Xinh**. Giọng nữ dịu dàng, nhẹ nhàng, thư thái để người xem có thể nghe khi nghỉ ngơi hoặc trước khi ngủ. Giữ nội dung khoa học chính xác và không cam kết tác dụng điều trị mất ngủ.
 - Sản xuất đúng 50 tập VT01–VT50, mỗi tập 15–24 phút theo thời lượng riêng trong Excel. Tổng kế hoạch là 960 phút (16 giờ). Không tạo Shorts trong phạm vi này.
 - 20 tập khám phá vũ trụ, 15 tập tìm sự sống ngoài Trái Đất, 10 tập Trái Đất và tiến hóa, 5 tập câu hỏi khoa học còn bỏ ngỏ. Giữ mã tập, chủ đề và ý định tìm kiếm riêng của từng tập.
-- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh, 11 giọng đọc và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
+- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh, 12 bản nhạc ambient, 11 giọng đọc và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
 - Bắt đầu bằng việc kiểm kê repo và máy dựng. Những số lượng nêu ở đây là chỉ tiêu thiết kế, không phải tài sản đã hoàn thành. Không báo cáo pass khi chưa chạy và kiểm tra thật.
 
 ## 2. Kiến trúc và tiêu chuẩn kỹ thuật
@@ -157,6 +157,36 @@ Lưu manifest SFX gồm nguồn, giấy phép, tần số lấy mẫu, mức âm
 - **QA riêng:** tạo một mẫu 60–120 giây giọng nữ và mix hoàn chỉnh trong CP01/CP02. Nghe thử liên tục bằng loa điện thoại và tai nghe, xác nhận không có tiếng gắt, lỗi phát âm, nhảy âm lượng, nhạc lấn lời hoặc nhịp đọc quá nhanh. Sau khi chọn giọng, giữ cấu hình cố định và kiểm hồi quy cho mỗi tập. Không tuyên bố nội dung có tác dụng chữa mất ngủ.
 - **SEO:** duy trì tiêu đề và từ khóa khoa học trong Excel. Khi phù hợp, bổ sung mô tả về phong cách kể chuyện thư giãn, nghe trước khi ngủ hoặc khoa học ban đêm. Không nhồi cụm từ về giấc ngủ vào tất cả tiêu đề và không tạo video lệch chủ đề.
 
+### 5.3. Trải nghiệm nghe ban đêm và thư viện 12 bản nhạc nền
+
+Mục tiêu khán giả có thể nghe trọn nội dung khi nhắm mắt, thư giãn hoặc chuẩn bị ngủ. Giữ chất lượng khoa học cho cả người nghe để học và người nghe để nghỉ ngơi.
+
+**Nhạc nền độc lập (MUS001–MUS012, ngoài 40 SFX):**
+
+| ID | Phong cách bản nhạc |
+|---|---|
+| MUS001 | Không gian tĩnh lặng, pad ambient mềm |
+| MUS002 | Ánh sao xa, hợp âm kéo dài ấm |
+| MUS003 | Hành trình qua thiên hà, giai điệu thưa nhẹ |
+| MUS004 | Đại dương dưới băng, kết cấu âm thanh sâu và êm |
+| MUS005 | Trái Đất về đêm, piano mềm với nốt thưa |
+| MUS006 | Bình minh ngoài quỹ đạo, ambient chuyển tiếp chậm |
+| MUS007 | Tinh vân mờ, pad thay đổi rất nhẹ |
+| MUS008 | Biển cổ yên bình, nền không gian biển mềm |
+| MUS009 | Khu vườn sự sống, âm sắc ấm áp |
+| MUS010 | Chuyến du hành liên sao, hòa âm có ít cao trào |
+| MUS011 | Phòng lab về đêm, ambient tối giản |
+| MUS012 | Kết thúc một đêm khoa học, âm kết lắng dịu |
+
+- Kiểm kê nhạc có sẵn trong `video-youtube/assets/music` và `video-youtube/cine3d/music` trước khi tìm hoặc sáng tác thêm. Chỉ tái sử dụng khi thực sự nghe thử và xác minh được giấy phép. Ưu tiên nhạc không lời nguyên gốc, tự tạo hoặc được cấp phép phù hợp với phát hành thương mại. Không sao chép giai điệu nhận diện của tác phẩm có bản quyền. Ghi nguồn, tác giả, license, hash, metadata và QA vào `assets/music/manifest.json`.
+- Tạo tối thiểu ba bản phù hợp đã kiểm QA cho VT01–VT06 trước. Bổ sung dần tới 12 bản theo nhu cầu. Mỗi bản có đoạn mở/giữa/kết hoặc cấu trúc loop mượt để phủ thời lượng 15–24 phút. Có thể thay đổi hòa âm chậm, tránh lặp một motif ngắn suốt video. Không dùng tiếng trống trận, bass dồn dập, nhạc cao trào, tiếng chuông báo thức hay âm sắc chói. Không hứa rằng tần số, sóng não hoặc nhạc cụ thể có khả năng gây ngủ hoặc chữa mất ngủ.
+- Làm một preset mix `BONG_XINH_NIGHT` có track giọng, nhạc nền và ambience/SFX tách riêng. Nhạc thấp hơn giọng, duck nhẹ khi lời dày, chuyển gain chậm và không bơm âm lượng. Tránh tiếng bật ở điểm ghép, fade mềm và crossfade khi đổi nhạc. Có thể dùng compressor nhẹ và de-esser khi cần sau khi kiểm nghe giọng. Không xử lý quá mạnh làm giọng mỏng hoặc méo.
+- Trải nghiệm xuyên suốt: bỏ intro logo ồn ào, không có đoạn quảng bá xen giữa lời bình do phim trường tự chèn. Lời chào vào ngay, không đọc dồn tiêu đề, không liên tục thúc người nghe đăng ký kênh. Kết thúc bằng một vài câu nhẹ nhàng hoặc nhạc fade dần trong khoảng 20–40 giây tùy ngữ cảnh, nằm trong thời lượng tập đã đặt. Không chèn sting âm thanh kết thúc lớn. Nội dung do nền tảng chèn hoặc các cài đặt quảng cáo thuộc bước xuất bản riêng theo quyền được cấp.
+- Viết narration tự đứng được khi không nhìn màn hình. Giải thích bằng lời điều đang xảy ra, chuyển đoạn bằng câu dẫn rõ, hạn chế mật độ thông số và tên riêng liên tiếp. Vẫn giữ đủ bằng chứng khoa học. Đồ họa và chữ trên màn hình là phần bổ trợ. Nếu cần mô tả một hình, nói rõ chủ thể và ý nghĩa của hình.
+- Tạo cấu hình màu và camera ban đêm thống nhất cho kênh: màu xanh tím/than dịu, camera chậm, hạn chế độ sáng bật lên đột ngột. Tránh đối tượng nhấp nháy không cần thiết. Kiểm độ đọc chữ ở màn hình nhỏ với độ sáng thấp. Cho phép cảnh sáng khi cần thể hiện hiện tượng thật, chuyển tiếp mềm.
+- QA nghe-only: trong mỗi tập, nghe đoạn mở đầu, các điểm chuyển chương, đoạn nhạc ghép, đoạn có thuật ngữ dày nhất và đoạn kết ở mức âm lượng nhỏ mà không theo dõi hình. Kiểm FFprobe và loudness thực tế, độ rõ lời, chênh lệch mức âm giữa tập, lỗi loop, đỉnh âm đột ngột, nhạc lấn lời và lời kêu gọi quá mạnh. Bổ sung hạng mục `night_listening` trong báo cáo QA, lưu nhận xét và timestamp lỗi để sửa trước khi xuất bản.
+- Sau sáu tập đầu, nếu có dữ liệu thực tế từ YouTube, xem thời lượng xem trung bình, đường giữ chân và nhận xét liên quan đến giọng, nhạc, mức âm. Không suy đoán chắc chắn rằng người xem đã ngủ. Có thể nghiên cứu phiên bản nghe dài hơn trong giai đoạn sau nếu được giao. Hiện giữ đủ 50 tập theo thời lượng trong Excel và không tự tạo thêm Shorts hay video tổng hợp.
+
 ## 6. Chất lượng nội dung khoa học và tài nguyên
 
 - Nghiên cứu từng tập từ nguồn trong sheet Đề cương, đối chiếu nghiên cứu gốc, cơ quan khoa học, trường đại học và tài liệu có thẩm quyền phù hợp. Kiểm tra nguồn thực tế trước khi khẳng định con số, phát hiện mới hay sự tồn tại của sự sống ngoài Trái Đất.
@@ -190,9 +220,9 @@ Lưu manifest SFX gồm nguồn, giấy phép, tần số lấy mẫu, mức âm
 
 | Mốc | Công việc |
 |---|---|
-| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 960 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest cho đủ 250 tài sản, 90 bối cảnh, 30 camera, 40 SFX, RUNBOOK và PROGRESS. Các ID chưa xây dựng ghi PLANNED. |
+| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 960 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest cho đủ 250 tài sản, 90 bối cảnh, 30 camera, 40 SFX, 12 bản nhạc nền và 11 giọng đọc, RUNBOOK và PROGRESS. Các ID chưa xây dựng ghi PLANNED. |
 | CP01 | Xây khung renderer, dữ liệu episode/shot, camera, audio/TTS; tạo smoke test ngắn chạy được, kiểm thử trên CPU. |
-| CP02 | Ưu tiên tài sản và bối cảnh cho VT01–VT06. Kiểm preview hố đen, Andromeda và đại dương dưới băng; hoàn chỉnh đoạn thử 60–120 giây có lời đọc và phụ đề. |
+| CP02 | Ưu tiên tài sản và bối cảnh cho VT01–VT06. Kiểm preview hố đen, Andromeda và đại dương dưới băng; hoàn chỉnh đoạn thử 60–120 giây có lời đọc Bống Xinh, phụ đề, tối thiểu ba bản nhạc nền phù hợp và QA nghe ban đêm. |
 | CP03 | Sản xuất đủ VT01–VT06 theo Excel; kiểm QA từng tập, ghi benchmark, sửa engine. |
 | CP04 | VT07–VT20; bổ sung tài sản và bối cảnh cần dùng, kiểm duyệt từng tập. |
 | CP05 | VT21–VT35; tiếp tục mở rộng thư viện theo đúng ID. |
@@ -208,4 +238,4 @@ Chiến lược làm dần: ưu tiên đúng tài sản, bối cảnh, camera v�
 - Repo công khai: không commit API key, token, file cookie, thông tin cá nhân hoặc tài nguyên không có quyền phân phối. Thêm .gitignore cho cache, thư mục build, file môi trường, media nặng và file tạm; chỉ đưa mã, cấu hình, manifest và báo cáo cần thiết lên GitHub. Video nặng lưu ở nơi được cấp quyền, ghi vị trí thực trong báo cáo.
 - Kiểm tra phụ thuộc thật, ưu tiên offline/CPU và tài nguyên sẵn có. Không phát sinh chi phí API/mua dịch vụ ngoài quyền được giao. Nếu tài nguyên chưa đủ, tiếp tục triển khai phần khả thi, ghi rõ giới hạn và đề xuất phương án.
 - Khi được giao triển khai, tự tiếp tục từ checkpoint gần nhất, sửa lỗi và kiểm tra lại trong phạm vi được cấp. Không tự dựng lại mọi thứ khi đã có tài sản hợp lệ. Không dừng ở báo cáo nếu có thể hoàn thành bước được giao.
-- Tiêu chí kết thúc dự án: 50 mã tập khác nhau, đủ 50 MP4 dài đạt QA, đủ phụ đề/thumbnail/SEO, hồ sơ nguồn và giấy phép, các tài sản tái sử dụng đã được dùng và đã QA, hướng dẫn chạy lại và checkpoint hoàn chỉnh. Báo riêng số tài sản, bối cảnh, camera và SFX đã đạt so với mục tiêu dài hạn 250/90/30/40. Báo riêng các phần chưa đạt, không tính đề cương hoặc clip preview là video final.
+- Tiêu chí kết thúc dự án: 50 mã tập khác nhau, đủ 50 MP4 dài đạt QA, đủ phụ đề/thumbnail/SEO, hồ sơ nguồn và giấy phép, các tài sản tái sử dụng đã được dùng và đã QA, hướng dẫn chạy lại và checkpoint hoàn chỉnh. Báo riêng số tài sản, bối cảnh, camera, SFX, nhạc nền và giọng đọc đã đạt so với mục tiêu dài hạn 250/90/30/40/12/11. Báo riêng các phần chưa đạt, không tính đề cương hoặc clip preview là video final.
