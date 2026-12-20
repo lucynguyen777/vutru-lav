@@ -37,3 +37,23 @@ PL002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Mây Venus và v
 PL003,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Lục địa nước mây và băng cách điệu,Không dùng làm bản đồ địa lý
 PL004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Phân biệt bụi vùng tối và chỏm băng,Không phải bản đồ địa hình và khí tượng
 SC020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Vách trầm tích có chiều sâu rover và bóng mặt đất đã tích hợp,Không phải bản đồ Jezero và chưa mô phỏng bộ treo
+AST014,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT05-galaxy-pair.jpg,"Đĩa và thanh sao tổng hợp, không phải ảnh nhìn từ bên ngoài",Bổ sung nhánh phụ và độ dày đĩa từ nguồn
+SC007,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT05-galaxy-pair.jpg,"Tiến gần định tính, không theo tỉ lệ",Thêm soft light cho nền
+SC050,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT05-galaxy-pair.jpg,Hai kịch bản không đại diện xác suất,Thêm sơ đồ hình học đường đi
+GFX005,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT05-galaxy-pair.jpg,Chỉ minh họa một diễn tiến có thể xảy ra,Đối chiếu hình thái hậu hợp nhất
+CAM011,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT05-galaxy-pair.jpg,"Orbit đổi góc và cao độ, khóa tiêu cự; mật độ hạt còn thưa",Thêm lớp bụi mờ và kiểm alias ở 720p
+SC009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt07/SC009.jpg,"Ba thời kỳ định tính, không mô phỏng truyền bức xạ",Kiểm vùng trống cho phụ đề
+SC044,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt07/SC044.jpg,"Hai thang thời gian, sao đầu tiên là ước lượng",Thêm bố cục dọc
+AST018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt07/AST018.jpg,"Mollweide tổng hợp, không phải dữ liệu Planck",Thêm tư liệu quan sát phù hợp giấy phép khi cần
+AST019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt07/AST019.jpg,"Minh họa cụm, sợi và vùng rỗng, không phải khảo sát",Mở rộng chiều sâu cảnh
+GFX002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt07/GFX002.jpg,"Lịch quy đổi tuyến tính từ 13,8 tỷ năm",Đối chiếu mốc khi dùng trong bố cục nhỏ
+PL011,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/enceladus/PL011.jpg,"Hố và rãnh sinh mã, không phải bản đồ Cassini",Thêm phân tầng texture ở cận cảnh
+SC018,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/enceladus/SC018.jpg,Cột phun nối rãnh và tàu ở góc dựng thử,Không tái dựng một lần bay qua cụ thể
+FX009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/enceladus/FX009.jpg,"Hạt băng phân tầng đồ họa, không suy vận tốc thật",Kiểm thêm ánh sáng và độ trong trước nền tối
+GEO005,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/enceladus/GEO005.jpg,"Vỏ nước đá định tính, không theo kích thước thật",Đo vùng an toàn chữ ở màn hình nhỏ
+CAM013,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/enceladus/CAM013.jpg,Đã mở ba khung và decode 96 khung; cần tàu chồng đĩa ở đầu,Thử góc tách bóng dáng tàu ở lần sau
+EQ010,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ010-expedition-qa.jpg,Bốn UT phỏng dựng không phải sơ đồ tọa độ Paranal,Thêm sơ đồ đường quang VLTI có nguồn
+EQ016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ016-expedition-qa.jpg,Cánh đã mở; thiết bị và tỷ lệ giản lược,Thêm bản lề và chi tiết cảm biến
+EQ017,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ017-expedition-qa.jpg,Ăng-ten bán mở định tính không có số đo,Đối chiếu từng dầm khi dựng cận
+EQ018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ018-expedition-qa.jpg,Vị trí camera và kích cỡ linh kiện chỉ minh họa,Chi tiết kết cấu của thân và hệ camera
+EQ019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ019-expedition-qa.jpg,Địa hình không tái dựng hố Gale; mô hình sáu bánh,Thêm khớp treo và chuyển động tay

@@ -1,0 +1,14 @@
+test_inventory_retained (test_asset_upgrades.UpgradeEvidenceTests.test_inventory_retained) ... ok
+test_projection_changes_real_framing (test_asset_upgrades.UpgradeEvidenceTests.test_projection_changes_real_framing) ... ok
+test_scene_labels_and_silhouettes_720 (test_asset_upgrades.UpgradeEvidenceTests.test_scene_labels_and_silhouettes_720) ... ok
+test_projected_sky_ellipse_and_color (test_early_universe_qa.EarlyUniversePreviewTest.test_projected_sky_ellipse_and_color) ... ok
+test_vt07_routing_static_and_unique (test_early_universe_qa.EarlyUniversePreviewTest.test_vt07_routing_static_and_unique) ... ok
+test_cameras (test_foundation.FoundationTests.test_cameras) ... ok
+test_primary_render_entry_points (test_foundation.FoundationTests.test_primary_render_entry_points) ... ok
+test_sfx_not_silent_or_clipped (test_foundation.FoundationTests.test_sfx_not_silent_or_clipped) ... ok
+test_spec_and_priority (test_foundation.FoundationTests.test_spec_and_priority) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.335s
+
+OK

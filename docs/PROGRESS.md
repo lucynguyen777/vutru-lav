@@ -119,3 +119,13 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Nhóm thiết bị: EQ001, EQ002, EQ004, EQ005, EQ006. Kiểm riêng 5 ảnh và bảng ghép; render 720p, tái lập ảnh và kiểm góc máy hai mốc. Mô hình dùng lại từ cả route asset và scene. Nguồn và giới hạn ở docs/ASSET_QA_SPACE_GEAR.md.
 - Nhóm hành tinh trong: PL001, PL002, PL003, PL004, SC020. Đã xem ảnh; mở lại Jezero sau tích hợp rover EQ005 và bóng tiếp xúc, không dùng DEM/ảnh quỹ đạo. Nguồn và kiểm riêng ở qa/VT15-inner-planet-qa.md.
 - Tích hợp 13/13 unit test và git diff --check sạch. Có 38/410 mã đạt mức thử ≥5; 332 hình/bối cảnh/camera còn lại cần nâng, 40 SFX chờ nghe. Chỉ dùng nhánh asset-qa-410; không làm phim, không mở lịch tự chạy, không đưa lên YouTube.
+
+### QA-T05 · Lô 20 mã VT04–07 và thiết bị, 21/12/2026
+
+- Ngân Hà và tương tác thiên hà: AST014, SC007, SC050, GFX005, CAM011. Bốn ảnh 720p và ba góc của orbit khóa tiêu cự, clip QA 120 khung giải mã toàn bộ. Các kịch bản tương tác khác nhau, không phải dự báo va chạm. Bằng chứng `qa/VT05-galaxy-pair.jpg`.
+- Enceladus: PL011, SC018, FX009, GEO005, CAM013. Bốn ảnh 720p; kiểm ba khung camera bám Cassini và giải mã toàn bộ clip QA 96 khung. Mặt băng, cột phun và mặt cắt vỏ–nước–đá có nguồn NASA; không dựng nguyên chuyến bay thật. Bằng chứng `qa/enceladus/`.
+- Vũ trụ sơ khai: SC009, SC044, AST018, AST019, GFX002. Đã mở năm ảnh 720p, tách plasma/tái kết hợp/thời kỳ tối, mô hình CMB và mạng vũ trụ; ghi nguồn NASA/ESA và nhãn minh họa. Bằng chứng `qa/vt07/`.
+- Thiết bị: EQ010 Paranal/VLTI, EQ016 Juno, EQ017 Galileo, EQ018 MRO, EQ019 Curiosity. Đã mở năm ảnh 720p; kiểm góc và nhận diện từng mô hình; nguồn ESO/NASA và giới hạn ở `docs/ASSET_QA_VLTI_EXPEDITIONS.md`.
+- Chấm ở mức bản thử: **58/410 đạt từ 5/10**, còn **312 mã hình/camera cần nâng** và **40 âm thanh cần duyệt nghe**. Bảo toàn đủ 410 ID và bảng điểm nền, cập nhật `qa/ASSET_UPGRADES.csv`. Không dựng phim, không hẹn giờ, không đổi nhánh chính. Tiếp CAM028 và các tài sản VT08 chưa duyệt.
+
+- Kiểm thử tích hợp: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v` đạt 22/22; FFmpeg kiểm decode hai clip QA và `git diff --check` không báo lỗi.

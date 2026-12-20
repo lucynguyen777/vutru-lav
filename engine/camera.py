@@ -30,6 +30,11 @@ def moving_subject(t):
     return 1.18*sin(a), .24+.29*sin(a*1.8), .62*cos(a)
 
 
+def cassini_flyby(u):
+    """Illustrative track in scene units; not a reconstruction of mission telemetry."""
+    return 1.09+.94*u, -.30+.62*u, .76-.90*u
+
+
 def pose(n, time):
     if n==14:
         from assets.sgr_a import point_at
@@ -39,6 +44,7 @@ def pose(n, time):
     u=easing(time)
     a=-.62+1.24*u
     mx,my,mz=moving_subject(u)
+    cx,cy,cz=cassini_flyby(u)
     poses={
         1:Pose((3.8,2.9,7.9),fov=47),
         2:Pose((2.75,1.64,5.2),(mx,my,mz),35),
@@ -50,9 +56,9 @@ def pose(n, time):
         8:Pose((-2.5+4.8*u,1.36,6.12),(.0,-.10,.1),38),
         9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
         10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
-        11:Pose((5.2*sin(a),2.61+1.44*sin(a),5.2*cos(a)),(0,0,0),38),
+        11:Pose((6.3*sin(a),2.65+1.30*sin(a),6.3*cos(a)),(0,.31,0),39),
         12:Pose((0,5.5*sin(.22+2.52*u),5.5*cos(.22+2.52*u)),(0,0,0),37,up=(1,0,0)),
-        13:Pose((mx+2.31,my+1.13,mz+4.16),(mx,my,mz),37),
+        13:Pose((cx+1.05-.40*u,cy+.72,cz+5.28),(cx-.52,cy+.16,cz-.35),38),
         15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
         16:Pose((.16*sin(u*2.7),.48,6.70-5.4*u),(0,.30,-2.0),52,near=.15),
         17:Pose((2.6-2.9*u,2.53-1.59*u,8.46-5.17*u),(-.68*u,-.20*u,.46*u),45-17*u),
@@ -94,6 +100,16 @@ def camera_stage(n,time,size,view=None):
     style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
     s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
             seed=900+n,backdrop=style,time=time)
+    if n==13:
+        from assets.enceladus_qa import draw_enceladus
+        from assets.space_gear_qa import BUILDERS
+        draw_enceladus(Prop(s,(-1.35,.53,-.71),.97))
+        BUILDERS[4](Prop(s,cassini_flyby(easing(time)),.78))
+        s.finish()
+        return s
+    if n==11 and view is None:
+        from assets.galaxy_pair import orbit_image
+        return orbit_image(s)
     if n==28:
         diagram(Board(s.image),20)
         return s
@@ -120,7 +136,7 @@ def camera_stage(n,time,size,view=None):
     elif n in (4,5):
         biology(Prop(s,(-.70,-.22,.46),.68),30 if n==5 else 33)
         sample(Prop(s,(.93,-.35,-.32),.61),34)
-    elif n in (2,13,27):
+    elif n in (2,27):
         a=easing(time)
         center=moving_subject(a)
         hardware(Prop(s,center,.61),3 if n!=27 else 7)

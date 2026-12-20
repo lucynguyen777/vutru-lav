@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from engine.canvas import font
-from engine.studio import NAMES, component_id, render
+from engine.studio import EXPEDITION_LABELS, NAMES, component_id, render
 from pipeline.inventory import ROOT
 
 BUILD = ROOT / 'build' / 'foundation'
@@ -39,10 +39,18 @@ def fingerprint(key):
                 files.append('assets/inner_planet_qa.py')
             if prefix=='EQ' and key in ('EQ001','EQ002','EQ004','EQ005','EQ006'):
                 files.append('assets/space_gear_qa.py')
+            if key in EXPEDITION_LABELS:
+                files.extend(['assets/space_gear_qa.py','assets/vlti_gear_qa.py'])
             if key in ('PL005','PL006','PL012'):
                 files.append('assets/giants_qa.py')
             if key=='AST008':
                 files.extend(['assets/sgr_a.py','assets/m87.py','assets/andromeda.py'])
+            if key in ('PL011','FX009','GEO005'):
+                files.append('assets/enceladus_qa.py')
+            if key in ('AST018','AST019','GFX002'):
+                files.append('assets/early_universe_qa.py')
+            if key in ('AST014','GFX005'):
+                files.append('assets/galaxy_pair.py')
             if key=='AST015':
                 files.append('assets/andromeda.py')
             if key=='AST007':

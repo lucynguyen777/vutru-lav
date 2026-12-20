@@ -7,9 +7,22 @@ from assets.space_gear_qa import GEAR_IDS, BUILDERS as GEAR_BUILDERS, gear_stage
 from assets.inner_planet_qa import LABELS as INNER_LABELS, draw_planet, render_planet
 from assets.giants_qa import LABELS as GIANT_LABELS, giant_image
 
+from assets.galaxy_pair import LABELS as GALAXY_LABELS, disc_stage
+
+from types import SimpleNamespace
+from assets.early_universe_qa import LABELS as EARLY_LABELS, early_universe_image
+from assets.enceladus_qa import (LABELS as ENCELADUS_LABELS, stage_for_asset as enceladus_stage,
+                                  draw_enceladus, draw_plume_prop, draw_section_prop)
+
+from assets.vlti_gear_qa import LABELS as EXPEDITION_LABELS, BUILDERS as EXPEDITION_BUILDERS, expedition_stage
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
+    **GALAXY_LABELS,
+    **EXPEDITION_LABELS,
+    **EARLY_LABELS,
+    **ENCELADUS_LABELS,
     **INNER_LABELS,
     'EQ001': 'Minh họa · Nắp ống kính ở trạng thái mở',
     'EQ002': 'Minh họa · Gương và tấm chắn ở trạng thái triển khai',
@@ -21,9 +34,9 @@ SCIENCE_LABELS = {
     'SC002': 'Vị trí tương đối · Không phải bản đồ quan sát',
     'SC003': 'Mô hình quỹ đạo định tính, không phải dữ liệu đo',
     'GFX004': 'Sơ đồ quỹ đạo · Không theo tỉ lệ và hướng quan sát thật',
+    'CAM013': 'Bám theo Cassini · Minh họa, không theo dữ liệu bay thật',
     'CAM014': 'Bám theo sao trong mô hình, không phải ảnh quan sát',
     'PL024': 'Minh họa giả thuyết · Chưa phát hiện',
-    'AST018': 'Bản đồ màu minh họa · Không phải dữ liệu CMB',
     'AST029': 'Minh họa ứng viên · Không theo tỷ lệ',
     'AST035': 'Sơ đồ giả thuyết · Không quan sát trực tiếp',
     'BIO001': 'Giả thuyết về LUCA · Hình thái chưa biết',
@@ -41,7 +54,6 @@ SCIENCE_LABELS = {
     'SC057': 'Hai minh họa khác nhau, không phải ảnh quan sát',
     'EQ009': 'Cụm kính minh họa · Không phải bản dựng một trạm thật',
     'CAM010': 'Orbit cụm kính minh họa · Điểm nhìn cố định',
-    'SC050': 'Mô hình minh họa · Không dự báo xác suất',
     'CAM030': 'Ảnh thử tổng hợp → mô hình · Không phải ảnh quan sát',
 }
 
@@ -69,7 +81,15 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if prefix=='EQ' and number in GEAR_BUILDERS:
+    if (prefix, number)==('PL',11):
+        draw_enceladus(prop)
+    elif (prefix, number)==('FX',9):
+        draw_plume_prop(prop)
+    elif (prefix, number)==('GEO',5):
+        draw_section_prop(prop)
+    elif prefix=='EQ' and number in EXPEDITION_BUILDERS:
+        EXPEDITION_BUILDERS[number](prop)
+    elif prefix=='EQ' and number in GEAR_BUILDERS:
         GEAR_BUILDERS[number](prop)
     elif prefix=='PL' and 1<=number<=4:
         draw_planet(prop,number)
@@ -91,16 +111,31 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in EARLY_LABELS:
+        im=early_universe_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in ENCELADUS_LABELS:
+        stage=enceladus_stage(key,size,time)
+        label(stage,key)
+        return stage.image
     if prefix=='PL' and 1<=n<=4:
         stage=render_planet(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in EXPEDITION_LABELS:
+        stage=expedition_stage(n,size,time)
         label(stage,key)
         return stage.image
     if key in GEAR_IDS:
         stage=gear_stage(n,size,time)
         label(stage,key)
         return stage.image
+    if key in GALAXY_LABELS and prefix!='CAM':
+        im=disc_stage(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key in GIANT_LABELS:
-        from types import SimpleNamespace
         im=giant_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
         return im
@@ -171,7 +206,6 @@ def render(key, size=(448,252), time=.4):
         return sky.image
     if prefix=='CAM':
         from engine.camera import camera_image
-        from types import SimpleNamespace
         im=camera_image(n,time,size)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
         return im
