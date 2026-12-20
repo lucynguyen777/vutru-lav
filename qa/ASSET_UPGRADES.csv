@@ -1,0 +1,4 @@
+id,foundation_score,review_score,status,evidence,limitation,next_step
+AST007,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-M87-before-after.jpg,Vòng sáng giả lập không phải dữ liệu EHT,Đối chiếu tư liệu quan sát có quyền sử dụng
+SC001,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-M87-before-after.jpg,Hình tĩnh minh họa không phải mô phỏng định lượng,Kiểm chi tiết chỉ dẫn trên thiết bị di động
+GFX003,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-GFX003.jpg,Sơ đồ định tính không biểu diễn rìa chân trời sự kiện,Kiểm vùng an toàn khi đưa vào đoạn có phụ đề

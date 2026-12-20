@@ -1,0 +1,17 @@
+{
+  "source":"Nhạc tổng hợp nguyên gốc bằng hàm bed() của pipeline/pilot.py, không lấy bản ghi hoặc motif bên ngoài.",
+  "entries":[
+    {"id":"MUS001","name":"Không gian tĩnh lặng","status":"PROTOTYPE_PENDING_LISTEN"},
+    {"id":"MUS002","name":"Ánh sao xa","status":"PROTOTYPE_PENDING_LISTEN"},
+    {"id":"MUS003","name":"Hành trình qua thiên hà","status":"PROTOTYPE_PENDING_LISTEN"},
+    {"id":"MUS004","name":"Đại dương dưới băng","status":"PLANNED"},
+    {"id":"MUS005","name":"Trái Đất về đêm","status":"PLANNED"},
+    {"id":"MUS006","name":"Bình minh ngoài quỹ đạo","status":"PLANNED"},
+    {"id":"MUS007","name":"Tinh vân mờ","status":"PLANNED"},
+    {"id":"MUS008","name":"Biển cổ yên bình","status":"PLANNED"},
+    {"id":"MUS009","name":"Khu vườn sự sống","status":"PLANNED"},
+    {"id":"MUS010","name":"Chuyến du hành liên sao","status":"PLANNED"},
+    {"id":"MUS011","name":"Phòng lab về đêm","status":"PLANNED"},
+    {"id":"MUS012","name":"Kết thúc một đêm khoa học","status":"PLANNED"}
+  ]
+}

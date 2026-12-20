@@ -1,0 +1,18 @@
+{
+  "engine":"VieNeu-TTS v3 Turbo ONNX CPU",
+  "source_reference":"https://github.com/thuexemayhanoi/video-youtube/tree/97e53e55c4a26f24528f669568d63e0b865534aa/vendor/vieneu-tts",
+  "preset_policy":"Chỉ giọng preset v3 Turbo; không nhân bản, không dùng bộ v2. Bống Xinh là tên MC.",
+  "entries":[
+    {"id":"VO01","preset":"Ngọc Linh","character":"Bống Xinh","speed":0.92,"status":"PILOT_GENERATED_PENDING_LISTEN"},
+    {"id":"VO02","preset":"Ngọc Huyền","status":"PLANNED"},
+    {"id":"VO03","preset":"Mỹ Duyên","status":"PLANNED"},
+    {"id":"VO04","preset":"Quỳnh Anh","status":"PLANNED"},
+    {"id":"VO05","preset":"Thục Đoan","status":"PLANNED"},
+    {"id":"VO06","preset":"Ngọc Trân","status":"PLANNED"},
+    {"id":"VO07","preset":"Trúc Ly","status":"PLANNED"},
+    {"id":"VO08","preset":"Thiện Minh","status":"PLANNED"},
+    {"id":"VO09","preset":"Hải Đăng","status":"PLANNED"},
+    {"id":"VO10","preset":"Thiền Tâm Đức","status":"PLANNED"},
+    {"id":"VO11","preset":"Thái Sơn","status":"PLANNED"}
+  ]
+}

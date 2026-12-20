@@ -90,3 +90,12 @@ Tất cả tập đang ở bước chuẩn bị phim trường.
 Benchmark CPU tại máy Cloud, một lần dựng SC001 1280 × 720 mất 1,55 giây, RAM đỉnh tiến trình khoảng 84 MiB. Clip QA dùng 400 × 224 ở 12 fps. `qa/technical.json` ghi thông số, thời gian, dấu vân tay đầu vào và SHA-256 từng bằng chứng.
 
 Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Andromeda, VT03 mặt cắt Europa, VT04 quỹ đạo S2, VT05 các kịch bản tương tác thiên hà và VT06 cột phun Enceladus. Sau sáu tập đầu, dùng ánh xạ có sẵn của cả 50 tập để chọn cảnh và mẫu dựng. Phần việc hiện tại chưa vào sản xuất tập dài.
+
+## VT01 · Bản thử CPU 20/12/2026
+
+- Nhánh độc lập dựa trên foundation-410 @ 6dfe545. Chuẩn mới: nâng dần 410 mã lên 5/10 trở lên, ưu tiên camera và ánh sáng; xem/nghe bằng chứng trước khi chấm.
+- AST007, SC001 và GFX003: render 1280×720, đã mở ảnh kiểm. Vòng sáng bất đối xứng, bóng tách rõ, chú giải đọc được. Đạt 5/10 ở mức prototype cho ba mã; không phải phân tích định lượng hoặc điểm đạt sản xuất. Giữ bảng QA nền; xem qa/ASSET_UPGRADES.csv và JPG bằng chứng. 407 mã còn lại chưa chấm lại, gồm 40 SFX chờ nghe.
+- Đã chạy `python -m pipeline.pilot_voice ...` với VieNeu v3 Turbo ONNX offline, preset nữ Ngọc Linh dự tuyển, tốc độ 0,92. Phải trỏ đúng cache codec, bổ sung thư viện tokenizers đã cài và lấy cấu hình từ onnx_update. Không khóa giọng sản xuất trước khi nghe duyệt.
+- `python -m pipeline.pilot`: tạo 5 cảnh, 1.793 khung, 1280×720/24 fps, video 74,708 giây, âm thanh AAC 48 kHz và SRT 10 cue không chồng lấn. Container dài 74,800 giây. Ba nền ambient nguyên gốc MUS001–003 được tổng hợp; chỉ dùng MUS001 trong pilot, chưa duyệt nghe; 9 bản khác mới lên danh mục.
+- `ffprobe`, `ffmpeg -v error -xerror -i ... -f null -` và ebur128: decode hết không lỗi, -16,9 LUFS, true peak -3,4 dBTP. `python -m unittest discover -s tests -v`: 7/7 qua. Duyệt tai trên thiết bị và nội dung khoa học đầy đủ là bước riêng.
+- Không sửa tệp Excel hoặc nhánh main; không đăng YouTube. VT01 đủ 9 phút và 49 tập tiếp theo chưa dựng. Tiếp SC057, EQ009, camera cảnh VT01; duyệt giọng + nhạc, rồi hoàn chỉnh lô VT01–VT06.

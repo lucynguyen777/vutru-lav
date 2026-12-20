@@ -60,6 +60,20 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in ('AST007','SC001'):
+        from assets.m87 import overlay_ring
+        w,h=size
+        sky=Stage(size, eye=(.35,1.15,6.1),seed=74,backdrop='space',time=time)
+        factor=.245 if key=='SC001' else .262
+        im=overlay_ring(sky.image,w*.51,h*.405,min(w,h)*factor,phase=time*.45)
+        sky.image=im
+        sky.draw=ImageDraw.Draw(im)
+        if key=='SC001' and w>=640:
+            line=sky.draw
+            line.line((w*.526,h*.4,w*.61,h*.46,w*.71,h*.46),fill=(178,203,224),width=max(1,w//640))
+            line.text((w*.72,h*.436),'Bóng hố đen',font=font(w//51,True),fill=WHITE)
+        label(sky,key)
+        return im
     if prefix=='CAM':
         from engine.camera import camera_image
         from types import SimpleNamespace

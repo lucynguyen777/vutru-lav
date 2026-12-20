@@ -1,0 +1,15 @@
+{
+  "episode":"VT01",
+  "release":false,
+  "host":"Bống Xinh",
+  "preset_candidate":"Ngọc Linh",
+  "speed":0.92,
+  "title":"Vì sao chụp được hố đen khi ánh sáng không thể thoát ra?",
+  "shots":[
+    {"id":"VT01-P01","frame":"arrival","headline":"Vì sao chụp được hố đen?","label":"M87* · Minh họa khoa học","lines":[["Chào bạn, Bống Xinh đây. Đêm nay, ta sẽ nhìn thật chậm vào một vòng sáng giữa bóng tối.",null],["Nếu ánh sáng không thể thoát ra khỏi hố đen, chiếc kính đã nhìn thấy gì?","Nếu ánh sáng không thể thoát ra khỏi hố đen, chiếc kính đã nhìn thấy gì?"]]},
+    {"id":"VT01-P02","frame":"ring","headline":"Vòng sáng đến từ bên ngoài","label":"Khí nóng phát sóng vô tuyến · Minh họa","lines":[["Vòng sáng không phải ánh sáng từ bên trong hố đen. Nó đến từ vật chất nóng ở bên ngoài.",null],["Một phần tín hiệu đi được đến các kính vô tuyến trên Trái Đất, dù đường đi đã bị hấp dẫn bẻ cong.",null]]},
+    {"id":"VT01-P03","frame":"shadow","headline":"Vùng tối là bóng hố đen","label":"Không phải đường chân trời sự kiện · Minh họa","lines":[["Còn vùng tối giữa vòng sáng là bóng của hố đen. Nó hình thành vì nhiều đường đi của ánh sáng bị uốn cong hoặc bị giữ lại.",null],["Đừng nhầm rìa của bóng này với chân trời sự kiện. Hai đường ấy không có cùng kích thước.",null]]},
+    {"id":"VT01-P04","frame":"array","headline":"Nhiều kính, một phép đo","label":"Mạng kính vô tuyến EHT · Sơ đồ, không theo tỉ lệ","lines":[["Để nhận ra cấu trúc nhỏ đến vậy, các nhà thiên văn đã nối dữ liệu từ nhiều đài quan sát trên thế giới.",null],["Họ dựng lại hình ảnh từ tín hiệu vô tuyến. Màu cam giúp ta nhìn rõ nơi tín hiệu mạnh, không phải màu mắt thường sẽ thấy.",null]]},
+    {"id":"VT01-P05","frame":"closing","headline":"Ta nhìn thấy dấu vết của bóng tối","label":"Ảnh M87* công bố năm 2019 · EHT","lines":[["Vậy, chiếc kính không nhìn xuyên qua hố đen. Nó nhìn thấy ánh sáng quanh hố đen, và khoảng tối mà hố đen để lại trên nền sáng ấy.",null],["Ta sẽ dừng ở đó một chút, để vòng sáng lặng lẽ tan vào đêm.",null]]}
+  ]
+}
