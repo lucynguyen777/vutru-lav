@@ -111,3 +111,11 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Hai cánh pin của EQ003 mỗi cánh có năm tấm, mô hình giản lược theo tài liệu NASA JPL. Thêm test cho nhãn/cấu trúc hình ở kích thước thu nhỏ. Tổng 16/410 đã đạt 5/10; 354 hình/camera còn cần nâng và 40 SFX chưa nghe. Không tự chạy theo lịch, không làm phim. Tiếp CAM019 và nhóm quỹ đạo S2.
 
 - Hoàn thành thêm CAM019 và GFX007 trong cùng cụm: đã xem ba mốc quay mặt cắt hình khối, giải mã toàn clip QA, và giảm độ dài nhãn để nằm trong các ô ở bản thu nhỏ. Ba điều kiện không được diễn giải thành chứng cứ có sinh vật. Bằng chứng: qa/VT03-camera-chemistry.jpg. Tổng trên ngưỡng 5/10: **18/410**; 352 mã hình/camera chờ nâng, 40 SFX chờ nghe. Tiếp nhóm quỹ đạo Sagittarius A* và sao S2. Không có lịch tự chạy.
+
+### QA-T05 · Lô ghép lớn 20 mã, 21/12/2026
+
+- Nhóm quỹ đạo: AST008, SC002, SC003, GFX004, CAM014. Render 1280×720 và clip QA 108 khung; xem montage, xác minh nghiệm Kepler, chuyển động gần tiêu điểm và decode clip. Không dùng dữ liệu đo để giả quỹ đạo.
+- Nhóm Sao Mộc, Sao Thổ, Titan: PL005, PL006, PL012, SC024, SC025. Kiểm ảnh 720p từng mã và mở lại bảng ghép; nhấn ánh sáng mặt ngày/đêm, khe Cassini và lớp mây/sương; nguồn NASA ở qa/giants/README.md.
+- Nhóm thiết bị: EQ001, EQ002, EQ004, EQ005, EQ006. Kiểm riêng 5 ảnh và bảng ghép; render 720p, tái lập ảnh và kiểm góc máy hai mốc. Mô hình dùng lại từ cả route asset và scene. Nguồn và giới hạn ở docs/ASSET_QA_SPACE_GEAR.md.
+- Nhóm hành tinh trong: PL001, PL002, PL003, PL004, SC020. Đã xem ảnh; mở lại Jezero sau tích hợp rover EQ005 và bóng tiếp xúc, không dùng DEM/ảnh quỹ đạo. Nguồn và kiểm riêng ở qa/VT15-inner-planet-qa.md.
+- Tích hợp 13/13 unit test và git diff --check sạch. Có 38/410 mã đạt mức thử ≥5; 332 hình/bối cảnh/camera còn lại cần nâng, 40 SFX chờ nghe. Chỉ dùng nhánh asset-qa-410; không làm phim, không mở lịch tự chạy, không đưa lên YouTube.

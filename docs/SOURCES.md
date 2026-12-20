@@ -30,3 +30,11 @@ Excel gốc, sheet **Đề cương**, chứa liên kết tham khảo theo VT01�
 - [NASA JPL: Europa Clipper Spacecraft](https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/spacecraft/): hai cánh pin, mỗi cánh năm tấm, cùng đĩa liên lạc và cần đo từ trường. EQ003 thể hiện các đặc trưng nhận diện bằng hình khối giản lược, không phải bản vẽ chế tạo hoặc biểu diễn kích thước thật.
 
 Đối chiếu ngày 20/12/2026, không nhập ảnh, dữ liệu bề mặt hay mô hình bên thứ ba.
+
+## Sagittarius A* và sao S2 (lô QA VT04)
+
+- [ESO: Hành trình nghiên cứu Sagittarius A*](https://www.eso.org/public/blog/our-quest-for-sagittarius-a/): sao S2 có chu kỳ khoảng 16 năm và qua vị trí gần nhất năm 2018.
+- [EHT: Ảnh đầu tiên về Sagittarius A*](https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy): vùng trung tâm tối và cấu trúc dạng vòng phát sáng. AST008 chỉ là minh họa; độ sáng, độ hạt, kích cỡ và màu không lấy từ ảnh quan sát.
+- SC002 là sơ đồ vị trí tại trung tâm thiên hà; hình xoắn là bản vẽ tổng hợp, không phải hình chụp Ngân Hà từ bên ngoài. SC003, GFX004 và CAM014 dùng ellipse và mốc thời gian theo mô hình Kepler minh họa, không phải phép khớp astrometry, không tái tạo hướng nhìn thật hay hiệu ứng tương đối rộng.
+
+Đối chiếu ngày 21/12/2026. Không tái phân phối ảnh hoặc dữ liệu gốc.

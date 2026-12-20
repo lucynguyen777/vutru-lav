@@ -183,6 +183,9 @@ def terrain(stage, style, n):
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
     recipe=SETS[n-1]
+    if n==20 and eye is None:
+        from assets.inner_planet_qa import JEZERO_EYE, JEZERO_TARGET, JEZERO_FOV
+        eye,target,fov=JEZERO_EYE,JEZERO_TARGET,JEZERO_FOV
     stage=Stage(size,eye=eye if eye is not None else ((2.8,2.7,7.4) if recipe.space!='space' else (1.1,3.05,7.20)),
                 target=target,fov=fov or 40,seed=700+n,backdrop=recipe.space,time=time,up=up,near=near,far=far)
     return stage
@@ -191,12 +194,22 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 def draw_set(stage,n):
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
-    terrain(stage,recipe.space,n)
+    if n==20:
+        from assets.inner_planet_qa import draw_jezero
+        draw_jezero(stage)
+    else:
+        terrain(stage,recipe.space,n)
     if n==31:
         stage.sphere((-1.17,.38,-.5),.75,((91,144,182),(222,244,250)),'ice',31,phase=stage.time*.23)
     if n in (61,62,63,64,65,66):
         stage.draw.text((stage.w*.24,stage.h*.11),'Góc nhìn quỹ đạo',fill=ICE,font=font(max(8,stage.w//49)))
     for key,x,y,z,scale in recipe.props:
+        if n==20:
+            if key=='GEO007':
+                continue
+            from assets.inner_planet_qa import jezero_rover_y, jezero_contact_shadow
+            jezero_contact_shadow(stage,x,z,scale)
+            y=jezero_rover_y(x,z,scale)
         if n==7:
             t=stage.time*stage.time*(3-2*stage.time)
             x*=1.38-.60*t

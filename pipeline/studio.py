@@ -35,6 +35,14 @@ def fingerprint(key):
             files.append(f'assets/{asset_modules[prefix]}.py')
             if key in ('PL010','GEO004'):
                 files.append('assets/europa.py')
+            if key in ('PL001','PL002','PL003','PL004'):
+                files.append('assets/inner_planet_qa.py')
+            if prefix=='EQ' and key in ('EQ001','EQ002','EQ004','EQ005','EQ006'):
+                files.append('assets/space_gear_qa.py')
+            if key in ('PL005','PL006','PL012'):
+                files.append('assets/giants_qa.py')
+            if key=='AST008':
+                files.extend(['assets/sgr_a.py','assets/m87.py','assets/andromeda.py'])
             if key=='AST015':
                 files.append('assets/andromeda.py')
             if key=='AST007':

@@ -3,11 +3,25 @@ import re
 from PIL import ImageDraw
 from engine.canvas import Stage, Prop, WHITE, ICE, font
 from pipeline.inventory import inventory
+from assets.space_gear_qa import GEAR_IDS, BUILDERS as GEAR_BUILDERS, gear_stage
+from assets.inner_planet_qa import LABELS as INNER_LABELS, draw_planet, render_planet
+from assets.giants_qa import LABELS as GIANT_LABELS, giant_image
 
 NAMES = inventory()
 SCIENCE_LABELS = {
+    **GIANT_LABELS,
+    **INNER_LABELS,
+    'EQ001': 'Minh họa · Nắp ống kính ở trạng thái mở',
+    'EQ002': 'Minh họa · Gương và tấm chắn ở trạng thái triển khai',
+    'EQ004': 'Minh họa · Trước khi tàu đổ bộ Huygens tách',
+    'EQ005': 'Minh họa · Địa hình không phải ảnh chụp Sao Hỏa',
+    'EQ006': 'Minh họa · Trước khi khoang mẫu tách để về Trái Đất',
     'AST007': 'Minh họa M87* · Không phải ảnh EHT',
     'AST008': 'Minh họa Sagittarius A* · Không phải ảnh EHT',
+    'SC002': 'Vị trí tương đối · Không phải bản đồ quan sát',
+    'SC003': 'Mô hình quỹ đạo định tính, không phải dữ liệu đo',
+    'GFX004': 'Sơ đồ quỹ đạo · Không theo tỉ lệ và hướng quan sát thật',
+    'CAM014': 'Bám theo sao trong mô hình, không phải ảnh quan sát',
     'PL024': 'Minh họa giả thuyết · Chưa phát hiện',
     'AST018': 'Bản đồ màu minh họa · Không phải dữ liệu CMB',
     'AST029': 'Minh họa ứng viên · Không theo tỷ lệ',
@@ -55,7 +69,11 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if prefix in ('PL','AST'):
+    if prefix=='EQ' and number in GEAR_BUILDERS:
+        GEAR_BUILDERS[number](prop)
+    elif prefix=='PL' and 1<=number<=4:
+        draw_planet(prop,number)
+    elif prefix in ('PL','AST'):
         from assets.space import planet, astro
         (planet if prefix=='PL' else astro)(prop, number)
     elif prefix in ('EQ','GEO'):
@@ -73,6 +91,29 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if prefix=='PL' and 1<=n<=4:
+        stage=render_planet(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in GEAR_IDS:
+        stage=gear_stage(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in GIANT_LABELS:
+        from types import SimpleNamespace
+        im=giant_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in ('AST008','SC002','SC003'):
+        from assets.sgr_a import draw_sgra, draw_context, populate_orbit
+        q=Stage(size,eye=(.14,5.0,5.0),fov=37,seed=594,backdrop='space',time=time)
+        if key=='SC003':
+            populate_orbit(q,time)
+        else:
+            q.image=(draw_sgra if key=='AST008' else draw_context)(q.image)
+            q.draw=ImageDraw.Draw(q.image)
+        label(q,key)
+        return q.image
     if key in ('PL010','SC016','SC017','GEO004'):
         from assets.europa import paint_ice, layer_diagram
         backdrop='space' if key=='PL010' else 'ice'

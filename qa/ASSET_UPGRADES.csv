@@ -17,3 +17,23 @@ GEO004,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Sơ đồ ba lớ
 EQ003,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Năm tấm mỗi cánh có thể đối chiếu với NASA JPL nhưng tỷ lệ và chi tiết giản lược,Nâng cơ khí và hình chiếu từ nhiều góc
 CAM019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-camera-chemistry.jpg,Máy thay đổi góc nhìn quanh hình khối ba lớp,Kiểm lại đọc nhãn ở độ phân giải sản xuất
 GFX007,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-camera-chemistry.jpg,Ba điều kiện minh họa không chứng minh có sinh vật,Giữ tuyên bố giới hạn khi dùng khung
+AST008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT04-s2-and-camera.jpg,Vòng sáng sinh mã không mô phỏng phép đo EHT,Giữ nhãn minh họa khi tái sử dụng
+SC002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT04-s2-and-camera.jpg,Sơ đồ vùng tâm không phải hình quan sát Ngân Hà,Không dùng để suy ra vị trí hay kích thước thật
+SC003,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT04-s2-and-camera.jpg,Quỹ đạo Minh họa Kepler không phải phép khớp đo đạc,Giữ phân biệt giữa tiêu điểm và tâm ellipse
+GFX004,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT04-s2-and-camera.jpg,Các mốc cách đều thời gian giúp thấy tốc độ thay đổi,Không coi đây là các lần quan sát S2
+CAM014,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT04-s2-and-camera.jpg,Đã mở ba mốc và kiểm decode toàn clip 108 khung,Cần kiểm lại vùng an toàn khi đổi khung
+PL005,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/giants/overview.jpg,Vết Đỏ Lớn và dải mây sinh từ mã,Không quy kích thước hoặc thời tiết theo ngày
+PL006,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/giants/overview.jpg,Vành trước sau và khe Cassini minh họa,Chưa hiệu chuẩn các vành mờ
+PL012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/giants/overview.jpg,Viền sương cam không khẳng định màu bề mặt,Chưa mô phỏng tán xạ theo bước sóng
+SC024,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/giants/overview.jpg,Cận cảnh dải khí và Vết Đỏ ở vùng nhìn rõ,Đáy ra ngoài khung có chủ ý
+SC025,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/giants/overview.jpg,Góc vành khác PL006 cho thấy che khuất và khe,Bóng và tỷ lệ giải tích minh họa
+EQ001,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gear/overview.jpg,Ống quang nắp mở và hai cánh pin nhận diện được,Minh họa không phải CAD
+EQ002,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gear/overview.jpg,Gương lục giác và các lớp chắn nắng phân biệt rõ,Đối chiếu chi tiết chân đỡ nếu nâng chuẩn
+EQ004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gear/overview.jpg,Cassini cùng Huygens trước tách và đĩa liên lạc rõ,Giữ nhãn đúng giai đoạn hành trình
+EQ005,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gear/overview.jpg,Cụm bánh cột camera và tay công cụ riêng,Địa hình và cơ cấu chỉ là minh họa
+EQ006,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gear/overview.jpg,Cánh pin và tay lấy mẫu độc lập với khoang hồi quyển,Giữ nhãn trước khi khoang tách
+PL001,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Miệng hố và dải vật liệu sinh thủ tục,Không dùng thay dữ liệu MESSENGER
+PL002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Mây Venus và viền khí quyển không lộ nền,Không phải ảnh phổ hoặc màu đã hiệu chuẩn
+PL003,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Lục địa nước mây và băng cách điệu,Không dùng làm bản đồ địa lý
+PL004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Phân biệt bụi vùng tối và chỏm băng,Không phải bản đồ địa hình và khí tượng
+SC020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-inner-planet-qa.jpg,Vách trầm tích có chiều sâu rover và bóng mặt đất đã tích hợp,Không phải bản đồ Jezero và chưa mô phỏng bộ treo

@@ -163,12 +163,22 @@ def diagram(b,n):
         b.text(.615,.75,'Vùng phát xạ sáng',GOLD,anchor='lm')
         b.text(.50,.99,'Sơ đồ minh họa; không biểu diễn rìa chân trời sự kiện',WHITE)
     elif n==4:
-        circle(b,.48,.47,.30,.34,ICE)
-        b.dot(.66,.48,.073,(9,15,29),GOLD)
-        b.dot(.28,.72,.055,WHITE)
-        b.text(.24,.84,'S2')
-        b.text(.80,.48,'Sagittarius A*',GOLD)
-        b.text(.49,.94,'Minh họa quỹ đạo, không vẽ từ dữ liệu đo')
+        e=.76
+        rx=.25
+        ry=rx*(b.w/b.h)*(1-e*e)**.5
+        circle(b,.415,.48,rx,ry,GOLD)
+        for j in range(8):
+            m=j/8*TAU
+            q=m
+            for _ in range(22):
+                q-=(q-e*sin(q)-m)/(1-e*cos(q))
+            b.dot(.415+rx*cos(q),.48+ry*sin(q),.025,ICE)
+        foc=.415+rx*e
+        b.dot(foc,.48,.031,WHITE)
+        b.line([(foc,.48),(.81,.33),(.9,.33)],WHITE)
+        b.text(.84,.26,'Sgr A*')
+        b.text(.45,.96,'Các chấm cách nhau cùng khoảng thời gian',ICE)
+        b.text(.45,.055,'S2 nhanh hơn khi qua gần tiêu điểm',WHITE)
     elif n==5:
         for x,c,a in [(.30,ICE,0),(.72,GOLD,1.4)]:
             for arm in (0,TAU/2):

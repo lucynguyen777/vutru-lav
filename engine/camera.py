@@ -31,6 +31,11 @@ def moving_subject(t):
 
 
 def pose(n, time):
+    if n==14:
+        from assets.sgr_a import point_at
+        t=.16+.68*min(1.,max(0.,time))
+        x,_,z=point_at(t)
+        return Pose((.36+.30*x,4.9,4.85+.24*z),(.10+.64*x,.0,.42*z),39)
     u=easing(time)
     a=-.62+1.24*u
     mx,my,mz=moving_subject(u)
@@ -48,7 +53,6 @@ def pose(n, time):
         11:Pose((5.2*sin(a),2.61+1.44*sin(a),5.2*cos(a)),(0,0,0),38),
         12:Pose((0,5.5*sin(.22+2.52*u),5.5*cos(.22+2.52*u)),(0,0,0),37,up=(1,0,0)),
         13:Pose((mx+2.31,my+1.13,mz+4.16),(mx,my,mz),37),
-        14:Pose((mx*.61,2.81,mz+5.93),(mx*.70,my*.5,mz),39),
         15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
         16:Pose((.16*sin(u*2.7),.48,6.70-5.4*u),(0,.30,-2.0),52,near=.15),
         17:Pose((2.6-2.9*u,2.53-1.59*u,8.46-5.17*u),(-.68*u,-.20*u,.46*u),45-17*u),
@@ -76,6 +80,13 @@ def camera_stage(n,time,size,view=None):
     from assets.space import planet, rubble
     from scenes.sets import terrain, draw_set, stage_for
 
+    if n==14 and view is None:
+        from assets.sgr_a import populate_orbit
+        t=.16+.68*time
+        q=pose(n,time)
+        s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,near=q.near,
+                seed=914,backdrop='space',time=time)
+        return populate_orbit(s,t)
     q=view or pose(n,time)
     if n in (18,20,29,30):
         scene={18:65,20:89,29:25,30:27}[n]
@@ -109,16 +120,11 @@ def camera_stage(n,time,size,view=None):
     elif n in (4,5):
         biology(Prop(s,(-.70,-.22,.46),.68),30 if n==5 else 33)
         sample(Prop(s,(.93,-.35,-.32),.61),34)
-    elif n in (2,13,14,27):
+    elif n in (2,13,27):
         a=easing(time)
         center=moving_subject(a)
-        if n==14:
-            planet(Prop(s,(-.10,-.13,-.23),.68),5)
-            planet(Prop(s,center,.36),10)
-            s.line(ellipse_path(1.18,y=.18,ratio=.52),tone(ICE,.49),1)
-        else:
-            hardware(Prop(s,center,.61),3 if n!=27 else 7)
-            planet(Prop(s,(-.90,-.21,-1.35),.78),6)
+        hardware(Prop(s,center,.61),3 if n!=27 else 7)
+        planet(Prop(s,(-.90,-.21,-1.35),.78),6)
     elif n==16:
         for j in range(6):
             z=3.01-j*1.20
