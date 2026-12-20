@@ -33,6 +33,8 @@ def fingerprint(key):
                 files.append('engine/camera.py')
         else:
             files.append(f'assets/{asset_modules[prefix]}.py')
+            if key in ('PL010','GEO004'):
+                files.append('assets/europa.py')
             if key=='AST015':
                 files.append('assets/andromeda.py')
             if key=='AST007':

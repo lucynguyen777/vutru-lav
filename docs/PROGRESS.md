@@ -104,3 +104,8 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Không dùng lịch tự chạy, không sản xuất tập. Nhánh asset-qa-410: AST015, SC005, SC006, GFX001 và CAM006 lên 5/10 ở mức bản thử sau khi mở ảnh/ba mốc khung. Tổng 11/410, 359 mã hình/camera còn chờ nâng và 40 SFX chờ nghe.
 - M31 thể hiện phần phình sáng, đĩa nghiêng và bụi tối bằng hình sinh mã, không giả làm ảnh Hubble. Ba mốc thời gian lấy theo NASA và hiển thị bằng thẻ riêng không có tỷ lệ giả. CAM006 tiến thật trong tọa độ cảnh, không đổi tiêu cự. Đã nâng chủ thể nền trước để tránh dính dải chữ; clip QC 96 khung/8 giây/12 fps, FFmpeg decode hết không lỗi.
 - Đã chạy bốn lệnh render 1280×720, `python -m pipeline.media CAM --id 6`, FFmpeg kiểm decode và 9/9 unit test. Bằng chứng: qa/VT02-asset-batch03.jpg. Tiếp Europa: SC016, SC017, PL010, GEO004, EQ003.
+
+### QA-T05 lô Europa · cuối 20/12/2026
+
+- Nâng 5 mã PL010, SC016, SC017, GEO004 và EQ003. Đã mở ảnh CPU 1280×720 từng mã và xem lại sau khi tách bối cảnh dưới băng khỏi sơ đồ kỹ thuật và đưa tàu vào bố cục gần hơn. Bằng chứng qa/VT03-asset-batch04.jpg; 5/10 mức bản thử. Không dùng ảnh thật, không diễn giải màu là thành phần đã xác nhận hoặc độ dày là con số quan sát.
+- Hai cánh pin của EQ003 mỗi cánh có năm tấm, mô hình giản lược theo tài liệu NASA JPL. Thêm test cho nhãn/cấu trúc hình ở kích thước thu nhỏ. Tổng 16/410 đã đạt 5/10; 354 hình/camera còn cần nâng và 40 SFX chưa nghe. Không tự chạy theo lịch, không làm phim. Tiếp CAM019 và nhóm quỹ đạo S2.

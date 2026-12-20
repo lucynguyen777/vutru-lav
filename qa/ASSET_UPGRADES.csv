@@ -10,3 +10,8 @@ SC005,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT02-asset-batch03.jpg,Ba mốc rời kh�
 SC006,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT02-asset-batch03.jpg,Mô hình Andromeda gần cạnh đĩa không phải ảnh Hubble,Thêm lớp khảo sát bước sóng nếu cần và có nguồn
 GFX001,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT02-asset-batch03.jpg,Các thẻ ghi thời gian ánh sáng không phải thước tỷ lệ,Giữ chú giải đơn vị khoảng cách khi tái sử dụng
 CAM006,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT02-asset-batch03.jpg,Đã xem ba mốc an toàn và giải mã 96 khung ở cấu hình thử,Kiểm di chuyển với chủ thể mới ở khung 1080p
+PL010,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Bề mặt băng và vệt nâu sinh thủ tục không đại diện vị trí thật,Chỉ nhập bản đồ khi xác minh nguồn và giấy phép
+SC016,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Địa hình và kích thước Sao Mộc theo bố cục minh họa,Thêm chiều sâu địa hình có nhiều lớp
+SC017,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Lát cắt cảnh quan định tính không xác nhận nước quan sát trực tiếp,Kiểm trực quan trên màn hình độ sáng thấp
+GEO004,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Sơ đồ ba lớp không định lượng độ dày,Chuẩn bị biến thể có khoảng bất định nếu được giao
+EQ003,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Năm tấm mỗi cánh có thể đối chiếu với NASA JPL nhưng tỷ lệ và chi tiết giản lược,Nâng cơ khí và hình chiếu từ nhiều góc

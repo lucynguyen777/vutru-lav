@@ -60,7 +60,33 @@ def panel(p, start, end, z, span=.58, slant=.0):
                     (a,y+.24*cell,z-span/2)],(36+(j%2)*7,76,131),ICE)
 
 
+def europa_clipper(p):
+    # Visual identifiers from JPL: two five-panel arrays, boom and high-gain dish.
+    p.box((0,0,.03),(.88,.56,.78),(170,144,92))
+    p.box((-.08,.23,-.22),(.54,.20,.35),SLATE)
+    dish(p,0,.23,.51,.47,WHITE)
+    for side in (-1,1):
+        p.line([(side*.43,-.06,-.10),(side*.62,-.06,-.10)],WHITE,2)
+        for j in range(5):
+            a,b=side*(.63+j*.445),side*(1.03+j*.445)
+            p.poly([(a,-.06,-.65),(b,-.06,-.65),(b,-.06,.43),(a,-.06,.43)],
+                   (24+4*(j%2),66+5*(j%2),110+4*(j%2)),(99,158,191))
+            for k in range(1,4):
+                xx=a+(b-a)*k/4
+                p.line([(xx,-.054,-.64),(xx,-.054,.42)],(66,117,159),1)
+            for z in (-.35,-.07,.21):
+                p.line([(a,-.054,z),(b,-.054,z)],(60,105,151),1)
+        for x in (.99,1.56,2.12):
+            p.line([(side*x,-.06,-.28),(side*x,-.06,-.96)],(190,210,224),1)
+    p.line([(0,.04,-.34),(.08,.24,-1.72)],WHITE,2)
+    for k in range(3):
+        p.dot((.05+.016*k,.14+.043*k,-.87-.36*k),.034,GOLD)
+
+
 def hardware(p,n):
+    if n==3:
+        europa_clipper(p)
+        return
     if n not in CRAFT:
         instrument(p,n)
         return

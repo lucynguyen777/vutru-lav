@@ -22,3 +22,11 @@ Excel gốc, sheet **Đề cương**, chứa liên kết tham khảo theo VT01�
 - [NASA Science: Cosmic Distances](https://science.nasa.gov/universe/cosmic-distances/): khoảng 8 phút từ Mặt Trời; năm ánh sáng biểu thị khoảng cách. SC005/GFX001 phân biệt ba mốc bằng ô rời, không dùng trục hoặc khoảng cách vẽ để so tỷ lệ.
 
 Đối chiếu ngày 20/12/2026. Không sử dụng ảnh quan sát của bất kỳ nguồn nào cho lô này.
+
+## Europa (lô QA VT03)
+
+- [NASA: Europa Up Close](https://science.nasa.gov/mission/europa-clipper/why-europa-europa-up-close/): các đường vệt trên bề mặt băng và mô hình cấu trúc trong. PL010/SC016 là bề mặt do mã sinh, không phải ảnh viễn thám hay bản đồ thành phần. SC017/GEO004 là sơ đồ định tính, không chỉ ra độ dày theo tỷ lệ.
+- [NASA: Europa Clipper Mission Science](https://science.nasa.gov/mission/europa-clipper/mission-science/): mục tiêu đánh giá điều kiện có thể hỗ trợ sự sống, không phải trực tiếp tìm sinh vật. Đại dương là mô hình theo bằng chứng hiện có, chưa quan sát trực tiếp.
+- [NASA JPL: Europa Clipper Spacecraft](https://www.jpl.nasa.gov/press-kits/europa-clipper/mission/spacecraft/): hai cánh pin, mỗi cánh năm tấm, cùng đĩa liên lạc và cần đo từ trường. EQ003 thể hiện các đặc trưng nhận diện bằng hình khối giản lược, không phải bản vẽ chế tạo hoặc biểu diễn kích thước thật.
+
+Đối chiếu ngày 20/12/2026, không nhập ảnh, dữ liệu bề mặt hay mô hình bên thứ ba.

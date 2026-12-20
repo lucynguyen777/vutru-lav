@@ -17,6 +17,11 @@ SCIENCE_LABELS = {
     'SC006': 'Minh họa M31 nhìn gần cạnh đĩa · Không phải ảnh Hubble',
     'SC005': 'Thời gian ánh sáng đến Trái Đất · Không theo tỉ lệ',
     'GFX001': 'Năm ánh sáng là đơn vị khoảng cách',
+    'PL010': 'Bề mặt băng tổng hợp · Không phải ảnh viễn thám',
+    'SC016': 'Vệt băng minh họa · Không định danh thành phần',
+    'SC017': 'Đại dương giả định dưới băng · Không theo tỉ lệ',
+    'GEO004': 'Mô hình lớp băng, nước và đá · Không theo tỉ lệ',
+    'EQ003': 'Tàu minh họa · Không phải bản vẽ kỹ thuật',
     'CAM006': 'Dolly tiến thật trong cảnh · Không đổi tiêu cự',
     'SC001': 'Minh họa M87* · Không phải ảnh EHT',
     'SC057': 'Hai minh họa khác nhau, không phải ảnh quan sát',
@@ -68,6 +73,18 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in ('PL010','SC016','SC017','GEO004'):
+        from assets.europa import paint_ice, layer_diagram
+        backdrop='space' if key=='PL010' else 'ice'
+        sky=Stage(size,eye=(.21,1.45,6.9),seed=324,backdrop=backdrop,time=time)
+        if key=='SC016':
+            draw_asset(Prop(sky,(1.2,1.15,-6.0),.80),'PL',5)
+            sky.finish()
+        upgraded=paint_ice(sky.image,globe=key=='PL010') if key in ('PL010','SC016') else layer_diagram(sky.image,scene=key=='SC017')
+        sky.image=upgraded
+        sky.draw=ImageDraw.Draw(upgraded)
+        label(sky,key)
+        return upgraded
     if key in ('AST015','SC006'):
         from assets.andromeda import render_andromeda
         w,h=size
@@ -124,11 +141,13 @@ def render(key, size=(448,252), time=.4):
         return stage.image
     backdrop = 'space' if prefix in ('PL','AST','FX') else 'lab'
     eye = (3.2, 2, 7.1)
+    if key=='EQ003':
+        eye = (2.1,2.5,7.7)
     if key=='EQ009':
         eye = (2.6,1.72,6.85)
     if key in ('AST007','AST008','AST010','AST029','AST030'):
         eye = (.7,3.9,6.1)
-    stage = Stage(size, eye=eye, seed=n+73, backdrop=backdrop, time=time)
+    stage = Stage(size, eye=eye, seed=n+73, backdrop=backdrop, time=time, fov=30 if key=='EQ003' else 36)
     if prefix=='GFX':
         from assets.graphics import Board, diagram
         diagram(Board(stage.image),n)
