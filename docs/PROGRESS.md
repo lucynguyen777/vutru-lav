@@ -172,3 +172,11 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - **CAM012, SC013, SC052, AST006, AST026:** orbit cực, chùm quét pulsar, trường từ và magnetar minh họa. Đã mở ba khung camera, kiểm toàn bộ clip QA. Bằng chứng `qa/VT24-neutron-stars.jpg`.
 - **SC086, EQ014, GFX009:** vị trí đĩa hành tinh và đồ thị độ sáng chạy đồng bộ; cắt bổ thiết bị quang trắc minh họa. Không lấy dữ liệu thật hoặc bản vẽ kết cấu. Bằng chứng `qa/VT25-transit-review.jpg`.
 - **152/410 mã đạt bản thử từ 5/10**; còn **218 mã hình/camera** và **40 âm thanh chờ nghe**. Giữ bảng điểm gốc; không làm phim, không đặt lịch, không commit clip kiểm thử.
+
+### QA-T05 · Lô băng hà, sóng hấp dẫn, hóa thạch Devon và dữ liệu (19 mã)
+
+- **VT26 – SC031, FX016, GEO031, GFX027:** minh họa các kịch bản đóng băng, kết tinh sáu nhánh và vết xước băng hà. Sơ đồ nhiệt chỉ định tính; không quy ra nhiệt độ hoặc niên đại cụ thể. `qa/VT26-Snowball-review.jpg`.
+- **VT27 – CAM015, SC004, AST009, GFX017, EQ011:** cặp hố đen và sóng minh họa, diorama LIGO với hai nhánh đứng vuông góc. Tách số liệu GW150914 khỏi hình vẽ tổng hợp. `qa/VT27-merger.jpg` và `qa/VT27-32-observatory.jpg`.
+- **VT29 – SC033, BIO014–BIO016:** môi trường nước nông và các dạng vây, chi đã phục dựng; không ngụ ý các loài này cùng sống một nơi hoặc là tổ tiên trực tiếp của nhau. `qa/VT29-devonian-forms.jpg`.
+- **CAM025, SC068, SC088, GFX020, GFX034, GFX028:** góc pan LIGO giữ máy và tiêu cự cố định, khí quyển ngoại hành tinh tổng hợp, phòng đọc dữ liệu, đồ thị sai số và phân bố giả lập, sơ đồ vòng tuần hoàn nước. Mở đầu/giữa/cuối camera và giải mã 96 khung. `qa/VT27-32-observatory.jpg`.
+- **171/410 mã đạt bản thử từ 5/10**; còn **199 mã hình/camera** và **40 âm thanh chờ nghe**. Không đổi bảng điểm gốc, không làm phim, không đặt lịch, không commit clip kiểm thử.

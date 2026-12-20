@@ -151,3 +151,22 @@ BIO011,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Chi tiết bề 
 BIO012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Không khẳng định vỏ hóa khoáng hoặc phân loại ngành,Cải thiện độ nổi ở ảnh cận
 GEO012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Hai biến thể vây chi Devon không phải mẫu trưng bày,Chỉ dùng riêng khi bối cảnh đúng thời kỳ
 SC032,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Cảnh tổng hợp không phải địa điểm hay tầng đá thật,Thêm biến thể theo địa tầng có nguồn khi cần
+SC031,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT26-Snowball-review.jpg,"Hai kịch bản đóng băng khác nhau, không coi biển hở đã được xác nhận",Giữ nhãn kịch bản khi cắt khung
+FX016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT26-Snowball-review.jpg,"Tinh thể mọc sáu nhánh thủ tục, không mô phỏng vật lý kết tinh",Thêm biến thể môi trường khi có nguồn
+GEO031,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT26-Snowball-review.jpg,Mẫu đá minh họa với vết xước và thước quy ước,Không suy niên đại từ hình
+GFX027,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT26-Snowball-review.jpg,"Vĩ độ/giai đoạn định tính, không suy ra nhiệt độ và niên đại",Giữ chú giải tương đối khi chuyển cảnh
+CAM015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-merger.jpg,"Đường bay minh họa đã mở ba khung, kiểm decode",Không tái hiện quỹ đạo của quan sát cụ thể
+SC004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-merger.jpg,"Hợp nhất minh họa, không phải nghiệm tương đối tính",Đặt chú thích rõ ở ảnh cận
+AST009,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-merger.jpg,"Cặp hố đen tổng hợp, không phải ảnh quan sát",Không nội suy khối lượng hoặc khoảng cách
+GFX017,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-merger.jpg,"Tín hiệu vẽ giả lập, dẫn quan sát GW150914 riêng",Không dùng sóng minh họa làm dữ liệu
+EQ011,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,Diorama giao thoa kế có hai nhánh vuông góc,"Chỉ minh họa, không phải bản thiết kế"
+CAM025,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,"Pan quay hướng nhìn tại chỗ, đã giải mã đủ 96 khung",Giữ chú thích dưới bệ
+SC068,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,Viền khí quyển phóng đại trên hình minh họa,Không suy điều kiện của hành tinh thật
+SC088,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,"Phòng quan sát dựng, phổ trên ba màn hình sinh mã",Bổ sung chi tiết ghế và đèn nếu dựng cận
+GFX020,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,"Điểm và sai số giả lập, đơn vị quy ước",Không đối chiếu như phép đo
+GFX034,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,"Hai phân bố chuẩn hóa, phần chồng lấp minh họa",Chỉ đọc xác suất khi có mô hình riêng
+GFX028,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT27-32-observatory.jpg,"Sơ đồ nước bốc hơi, ngưng tụ, mưa, dòng mặt và ngầm",Không mô tả tốc độ hay lưu vực thực
+BIO014,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Tia vây và đầu dẹt là phục dựng không theo số đo mẫu,Tinh chỉnh biến thể nhìn từ đáy
+BIO015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Mẫu cá vây tay không đại diện cả nhóm vây thùy,Thêm kiểm chi tiết tia vây ở cận cảnh
+BIO016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Tư thế và mô mềm minh họa theo dáng Acanthostega,Đối chiếu các ngón ở góc từ trên
+SC033,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT29-devonian-forms.jpg,Cảnh ghép không khẳng định các dạng cùng lúc cùng nơi,Bổ sung biến thể môi trường theo địa tầng nếu có nguồn

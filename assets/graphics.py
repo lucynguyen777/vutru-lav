@@ -127,6 +127,10 @@ def light_travel_board(b):
 
 
 def diagram(b,n):
+    if n==27:
+        from assets.snowball_vt26_qa import embed_heat
+        embed_heat(b)
+        return
     if n==9:
         from assets.transit_vt25_qa import embed_curve
         embed_curve(b)

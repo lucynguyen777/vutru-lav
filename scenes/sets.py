@@ -182,6 +182,9 @@ def terrain(stage, style, n):
 
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
+    if n==33:
+        from assets.devonian_vt29_qa import scene_stage
+        return scene_stage(size,time,eye,target,fov,up,near,far)
     if n==32:
         from assets.ediacara_vt23_qa import scene_stage
         return scene_stage(size,time,eye,target,fov,up,near,far)
@@ -189,6 +192,11 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
         from assets.spectra_vt17_qa import room_stage
         return room_stage(size,time,eye,target,fov,up,near,far)
     recipe=SETS[n-1]
+    if n==31:
+        return Stage(size,eye=eye if eye is not None else (.12,.18,7.35),
+                     target=target if eye is not None else (.1,.02,0),
+                     fov=fov or 36,up=up,near=near,far=far,
+                     seed=731,backdrop='space',time=time)
     if n in (30,38):
         from assets.geology_vt13_qa import geology_scene
         return geology_scene(n,size,time,eye,target,fov,up,near,far)
@@ -222,6 +230,9 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 
 
 def draw_set(stage,n):
+    if n==33:
+        from assets.devonian_vt29_qa import populate as populate_devonian
+        return populate_devonian(stage)
     if n==32:
         from assets.ediacara_vt23_qa import populate as populate_ediacara
         return populate_ediacara(stage)
@@ -238,6 +249,9 @@ def draw_set(stage,n):
         return stage
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
+    if n==31:
+        from assets.snowball_vt26_qa import snowball_scene
+        return snowball_scene(stage)
     if n==86:
         from assets.transit_vt25_qa import compare_stage
         return compare_stage(stage)
@@ -261,9 +275,7 @@ def draw_set(stage,n):
         draw_jezero(stage)
     else:
         terrain(stage,recipe.space,n)
-    if n==31:
-        stage.sphere((-1.17,.38,-.5),.75,((91,144,182),(222,244,250)),'ice',31,phase=stage.time*.23)
-    if n in (61,62,63,64,65,66):
+    if n in (61,62,63,64,65):
         stage.draw.text((stage.w*.24,stage.h*.11),'Góc nhìn quỹ đạo',fill=ICE,font=font(max(8,stage.w//49)))
     for key,x,y,z,scale in recipe.props:
         if n==20:

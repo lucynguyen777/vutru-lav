@@ -36,6 +36,9 @@ def cassini_flyby(u):
 
 
 def pose(n, time):
+    if n==15:
+        from assets.merger_vt27_qa import merger_flyby_pose
+        return Pose(*merger_flyby_pose(time))
     if n==12:
         from assets.neutron_vt24_qa import polar_pose
         return Pose(*polar_pose(time))
@@ -80,13 +83,12 @@ def pose(n, time):
         10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
         11:Pose((6.3*sin(a),2.65+1.30*sin(a),6.3*cos(a)),(0,.31,0),39),
         13:Pose((cx+1.05-.40*u,cy+.72,cz+5.28),(cx-.52,cy+.16,cz-.35),38),
-        15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
         17:Pose((1.30-1.14*u,2.0-1.63*u,8.40-5.50*u),(0,-.13,0),39),
         19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
         21:Pose((0,7.65-.55*u,0),(0,0,0),45,up=(0,0,-1)),
         22:Pose((4.24,.47,5.01),(0,-.13,0),39),
         24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
-        25:Pose((.0,1.28,6.10),(-1.48+2.83*u,.01,.18),43),
+        25:Pose((-2.72,3.70,6.21),(-.88+1.70*u,-.12,-.73),44),
         26:Pose((-2.7,1.62,6.40),(-.54,-.29+.78*u,0),42),
         27:Pose((mx-1.68,my+.76,mz+4.48),(mx,my,mz),37),
         28:Pose((0,0,6),(0,0,0),39),
@@ -113,6 +115,9 @@ def camera_stage(n,time,size,view=None):
         from assets.titan_atmosphere_qa import horizon_stage
         return horizon_stage(size,time,view)
     q=view or pose(n,time)
+    if n==25:
+        from assets.observatory_vt27_30 import ligo_stage
+        return ligo_stage(size,time,q)
     if n==26:
         from assets.exhibit_vt16_22 import gallery
         return gallery(size,time,q)
@@ -217,6 +222,9 @@ def camera_stage(n,time,size,view=None):
 
 
 def camera_image(n,time,size):
+    if n==15:
+        from assets.merger_vt27_qa import merger_image
+        return merger_image("CAM015",size,time)
     if n==12:
         from assets.neutron_vt24_qa import neutron_image
         return neutron_image("CAM012",size,time)

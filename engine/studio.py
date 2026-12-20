@@ -57,6 +57,14 @@ from assets.neutron_vt24_qa import LABELS as NEUTRON_LABELS, neutron_image
 from assets.transit_vt25_qa import (LABELS as TRANSIT25_LABELS, curve_stage as transit_curve,
     hardware_stage as transit_hardware, draw_photometer)
 
+from assets.observatory_vt27_30 import LABELS as OBS_LABELS, observation_stage, draw_ligo
+
+from assets.snowball_vt26_qa import (LABELS as SNOW26_LABELS, standalone as snow26_standalone,
+    draw_ice_crystal, draw_striated_rock)
+from assets.merger_vt27_qa import LABELS as MERGER_LABELS, merger_image
+from assets.devonian_vt29_qa import (LABELS as DEVONIAN29_LABELS, BUILDS as DEVONIAN29_BUILDERS,
+    single_plate as devonian_plate)
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -69,6 +77,10 @@ SCIENCE_LABELS = {
     **TRAPPIST_LABELS,
     **MOON_HUBBLE_LABELS,
     **EXHIBIT_LABELS,
+    **OBS_LABELS,
+    **SNOW26_LABELS,
+    **MERGER_LABELS,
+    **DEVONIAN29_LABELS,
     **EDIACARA23_LABELS,
     **NEUTRON_LABELS,
     **TRANSIT25_LABELS,
@@ -143,7 +155,15 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if prefix=='BIO' and number in EDIACARA23_BUILDERS:
+    if (prefix,number)==('FX',16):
+        draw_ice_crystal(prop)
+    elif (prefix,number)==('GEO',31):
+        draw_striated_rock(prop)
+    elif prefix=='BIO' and number in DEVONIAN29_BUILDERS:
+        DEVONIAN29_BUILDERS[number](prop)
+    elif (prefix,number)==('EQ',11):
+        draw_ligo(prop)
+    elif prefix=='BIO' and number in EDIACARA23_BUILDERS:
         EDIACARA23_BUILDERS[number](prop)
     elif (prefix,number)==('GEO',12):
         ediacara_fossil_variants(prop)
@@ -203,6 +223,22 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in MERGER_LABELS:
+        im=merger_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in ('FX016','GEO031','GFX027'):
+        stage=snow26_standalone(key,size,time)
+        label(stage,key)
+        return stage.image
+    if prefix=='BIO' and n in DEVONIAN29_BUILDERS:
+        stage=devonian_plate(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in OBS_LABELS and prefix!='CAM':
+        stage=observation_stage(key,size,time)
+        label(stage,key)
+        return stage.image
     if key in NEUTRON_LABELS:
         im=neutron_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
