@@ -234,3 +234,8 @@ AST002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/AST002.jpg,Bề mặt sao cách 
 SC010,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/SC010.jpg,Các sao trẻ là biểu trưng nhất quán,Giữ đường chú thích khi đổi góc
 AST012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/AST012.jpg,Không biểu thị dải bước sóng hoặc mật độ,Thêm ghi chú nếu dùng bên cạnh ảnh thật
 GFX013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/GFX013.jpg,Ví dụ định tính không thể hiện tỷ lệ,Rà bố cục riêng nếu chuyển khung dọc
+CAM001,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/camera-lab/CAM001.jpg,Cảnh mô phỏng chưa duyệt khung dọc,Xem hồ sơ QA_CAMERA_LAB.md trước khi dùng trong cảnh thật
+CAM002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/camera-lab/CAM002.jpg,Cảnh mô phỏng chưa duyệt khung dọc,Xem hồ sơ QA_CAMERA_LAB.md trước khi dùng trong cảnh thật
+CAM003,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/camera-lab/CAM003.jpg,Cảnh mô phỏng chưa duyệt khung dọc,Xem hồ sơ QA_CAMERA_LAB.md trước khi dùng trong cảnh thật
+CAM009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/camera-lab/CAM009.jpg,Cảnh mô phỏng chưa duyệt khung dọc,Xem hồ sơ QA_CAMERA_LAB.md trước khi dùng trong cảnh thật
+CAM022,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/camera-lab/CAM022.jpg,Cảnh mô phỏng chưa duyệt khung dọc,Xem hồ sơ QA_CAMERA_LAB.md trước khi dùng trong cảnh thật

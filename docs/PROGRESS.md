@@ -229,3 +229,10 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - `python -m pipeline.upgrade_queue --limit 0`: **235/410 bản thử đạt**, còn **135 hình/camera chờ duyệt** và **40 SFX chờ nghe**. Không đổi Matrix, điểm nền hoặc xuất bản.
 - Kế tiếp ưu tiên các mã camera còn QUEUED, kiểm chuỗi thật khi chấm.
 - Hồi quy đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q` 125/125 PASS. `git diff --check` sạch.
+
+### QA-T10 · 5 góc máy cho cảnh thử
+
+- Từ `6ea0f86`: CAM001, CAM002, CAM003, CAM009, CAM022 đạt **5/10 bản thử**. Toàn cảnh tĩnh, bám tàu, cận cảnh dolly, nâng máy và góc xiên thấp. [Ảnh và hồ sơ kiểm](QA_CAMERA_LAB.md).
+- Render từng chuỗi 1280×720, 12 fps, 48 khung; kiểm mốc đầu / giữa / cuối, đo chuyển động và giải mã FFmpeg `-xerror`. Không commit clip thử.
+- `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **128/128 PASS**; `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **240/410** đã duyệt bản thử; **130 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Kế tiếp CAM024, CAM027 rồi các cảnh theo thứ tự hàng đợi. Không đổi điểm nền hay dữ liệu tập.

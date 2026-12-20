@@ -35,7 +35,12 @@ def cassini_flyby(u):
     return 1.09+.94*u, -.30+.62*u, .76-.90*u
 
 
+from assets.camera_lab_qa import PRESETS as LAB_PRESETS, pose_parameters, build_stage
+
+
 def pose(n, time):
+    if n in LAB_PRESETS:
+        return Pose(*pose_parameters(n, easing(time)))
     if n==5:
         from assets.microbes_vt13_33 import micro_pose
         return Pose(*micro_pose(time),near=.04)
@@ -75,21 +80,16 @@ def pose(n, time):
     mx,my,mz=moving_subject(u)
     cx,cy,cz=cassini_flyby(u)
     poses={
-        1:Pose((3.8,2.9,7.9),fov=47),
-        2:Pose((2.75,1.64,5.2),(mx,my,mz),35),
-        3:Pose((1.75-.67*u,1.07,4.2),(-.68,-.14,.39),30),
         5:Pose((-.71,.17+.17*u,2.02),(-.79,-.26,.77),19,near=.045),
         6:Pose((.45,1.48,9.2-3.25*u),(.45,.40,0),38),
         7:Pose((.18,1.16,4.06+4.58*u),(.08,.13,0),39),
         8:Pose((-1.63+1.95*u,2.78,6.37),(-1.08+1.95*u,-.28,0),40),
-        9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
         10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
         11:Pose((6.3*sin(a),2.65+1.30*sin(a),6.3*cos(a)),(0,.31,0),39),
         13:Pose((cx+1.05-.40*u,cy+.72,cz+5.28),(cx-.52,cy+.16,cz-.35),38),
         17:Pose((1.30-1.14*u,2.0-1.63*u,8.40-5.50*u),(0,-.13,0),39),
         19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
         21:Pose((0,7.65-.55*u,0),(0,0,0),45,up=(0,0,-1)),
-        22:Pose((4.24,.47,5.01),(0,-.13,0),39),
         24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
         25:Pose((-2.72,3.70,6.21),(-.88+1.70*u,-.12,-.73),44),
         26:Pose((-2.7,1.62,6.40),(-.54,-.29+.78*u,0),42),
@@ -121,6 +121,8 @@ def camera_stage(n,time,size,view=None):
         from assets.titan_atmosphere_qa import horizon_stage
         return horizon_stage(size,time,view)
     q=view or pose(n,time)
+    if n in LAB_PRESETS:
+        return build_stage(n,size,max(0.,min(1.,time)),q)
     if n==25:
         from assets.observatory_vt27_30 import ligo_stage
         return ligo_stage(size,time,q)
