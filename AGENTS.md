@@ -6,10 +6,25 @@
 - Xây một hệ thống sản xuất phim tài liệu khoa học tiếng Việt, có phim trường 3D và thư viện dùng lại được. Khán giả mục tiêu là người Việt Nam yêu thích khám phá vũ trụ, sinh học, nguồn gốc sự sống và tiến hóa.
 - Nguồn công việc chính: `Phong-Lab-Vu-Tru-50-video-dai.xlsx` ở thư mục gốc. Đọc cả 5 sheet: **50 video**, **Đề cương**, **SEO video**, **SEO kênh**, **vidIQ**.
 - Định vị trải nghiệm: **khoa học kể chuyện ban đêm cùng MC nữ Bống Xinh**. Giọng nữ dịu dàng, nhẹ nhàng, thư thái để người xem có thể nghe khi nghỉ ngơi hoặc trước khi ngủ. Giữ nội dung khoa học chính xác và không cam kết tác dụng điều trị mất ngủ.
-- Sản xuất đúng 50 tập VT01–VT50, mỗi tập 15–24 phút theo thời lượng riêng trong Excel. Tổng kế hoạch là 960 phút (16 giờ). Không tạo Shorts trong phạm vi này.
+- Sản xuất đúng 50 tập VT01–VT50, thời lượng tăng dần theo bốn đợt ở mục 1.1 và số phút riêng trong Excel. Tổng mục tiêu là 1.593 phút (26 giờ 33 phút). Không tạo Shorts trong phạm vi này.
 - 20 tập khám phá vũ trụ, 15 tập tìm sự sống ngoài Trái Đất, 10 tập Trái Đất và tiến hóa, 5 tập câu hỏi khoa học còn bỏ ngỏ. Giữ mã tập, chủ đề và ý định tìm kiếm riêng của từng tập.
-- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh, 12 bản nhạc ambient, 11 giọng đọc và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
+- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh, 12 bản nhạc ambient, 11 giọng đọc và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 6.372–9.558 cho 1.593 phút nếu mỗi cảnh trung bình 10–15 giây. Cảnh quay thư giãn có thể kéo dài hơn khi phù hợp nên đây chỉ là dự toán. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
 - Bắt đầu bằng việc kiểm kê repo và máy dựng. Những số lượng nêu ở đây là chỉ tiêu thiết kế, không phải tài sản đã hoàn thành. Không báo cáo pass khi chưa chạy và kiểm tra thật.
+
+### 1.1. Chiến thuật thời lượng theo thứ tự 50 tập
+
+| Đợt | Mã tập | Số lượng | Thời lượng mỗi tập | Tổng phút dự kiến |
+|---|---|---:|---|---:|
+| 1 | VT01–VT10 | 10 | 9–10 phút | 96 |
+| 2 | VT11–VT20 | 10 | 15–20 phút | 179 |
+| 3 | VT21–VT30 | 10 | 30–35 phút | 322 |
+| 4 | VT31–VT50 | 20 | 40–60 phút | 996 |
+| | | **50** | | **1.593** |
+
+- Bắt đầu với 10 tập ngắn để kiểm thử giọng MC Bống Xinh, nhạc nền, chủ đề và nhịp kể. Tăng dần thời lượng đúng đợt như trên để hình thành trải nghiệm nghe khoa học trước khi ngủ.
+- Khi đã phát hành và có đủ dữ liệu, so sánh tỷ lệ nhấp, thời lượng xem trung bình, phút xem, giữ chân sau 30 giây và các mốc tương ứng, cùng ý kiến về âm thanh. Không mặc định video dài hơn sẽ nhiều view hơn. Đánh giá hiệu quả theo dữ liệu thật, ghi vào checkpoint.
+- Với tập 30–60 phút, mở rộng thành nhiều lớp thông tin có liên quan, các câu chuyện và thí nghiệm, cách phát hiện, bối cảnh khoa học, giả thuyết và chứng cứ. Dẫn chuyện liền mạch để người nghe có thể nhắm mắt. Không nhồi nhạc hoặc lặp kịch bản để đủ phút. Thời lượng chính xác của từng tập lấy từ Excel.
+- Không trì hoãn sản xuất nếu chưa có dữ liệu YouTube, tiếp tục theo bốn đợt đã giao. Nếu dữ liệu khiến cần thay đổi chiến lược lớn, ghi đề xuất và trình Tổng Thống.
 
 ## 2. Kiến trúc và tiêu chuẩn kỹ thuật
 
@@ -179,7 +194,7 @@ Mục tiêu khán giả có thể nghe trọn nội dung khi nhắm mắt, thư 
 | MUS012 | Kết thúc một đêm khoa học, âm kết lắng dịu |
 
 - Kiểm kê nhạc có sẵn trong `video-youtube/assets/music` và `video-youtube/cine3d/music` trước khi tìm hoặc sáng tác thêm. Chỉ tái sử dụng khi thực sự nghe thử và xác minh được giấy phép. Ưu tiên nhạc không lời nguyên gốc, tự tạo hoặc được cấp phép phù hợp với phát hành thương mại. Không sao chép giai điệu nhận diện của tác phẩm có bản quyền. Ghi nguồn, tác giả, license, hash, metadata và QA vào `assets/music/manifest.json`.
-- Tạo tối thiểu ba bản phù hợp đã kiểm QA cho VT01–VT06 trước. Bổ sung dần tới 12 bản theo nhu cầu. Mỗi bản có đoạn mở/giữa/kết hoặc cấu trúc loop mượt để phủ thời lượng 15–24 phút. Có thể thay đổi hòa âm chậm, tránh lặp một motif ngắn suốt video. Không dùng tiếng trống trận, bass dồn dập, nhạc cao trào, tiếng chuông báo thức hay âm sắc chói. Không hứa rằng tần số, sóng não hoặc nhạc cụ thể có khả năng gây ngủ hoặc chữa mất ngủ.
+- Tạo tối thiểu ba bản phù hợp đã kiểm QA cho VT01–VT06 trước. Bổ sung dần tới 12 bản theo nhu cầu. Mỗi bản có đoạn mở/giữa/kết hoặc cấu trúc loop mượt để phủ thời lượng 9–60 phút theo đợt. Có thể thay đổi hòa âm chậm, tránh lặp một motif ngắn suốt video. Không dùng tiếng trống trận, bass dồn dập, nhạc cao trào, tiếng chuông báo thức hay âm sắc chói. Không hứa rằng tần số, sóng não hoặc nhạc cụ thể có khả năng gây ngủ hoặc chữa mất ngủ.
 - Làm một preset mix `BONG_XINH_NIGHT` có track giọng, nhạc nền và ambience/SFX tách riêng. Nhạc thấp hơn giọng, duck nhẹ khi lời dày, chuyển gain chậm và không bơm âm lượng. Tránh tiếng bật ở điểm ghép, fade mềm và crossfade khi đổi nhạc. Có thể dùng compressor nhẹ và de-esser khi cần sau khi kiểm nghe giọng. Không xử lý quá mạnh làm giọng mỏng hoặc méo.
 - Trải nghiệm xuyên suốt: bỏ intro logo ồn ào, không có đoạn quảng bá xen giữa lời bình do phim trường tự chèn. Lời chào vào ngay, không đọc dồn tiêu đề, không liên tục thúc người nghe đăng ký kênh. Kết thúc bằng một vài câu nhẹ nhàng hoặc nhạc fade dần trong khoảng 20–40 giây tùy ngữ cảnh, nằm trong thời lượng tập đã đặt. Không chèn sting âm thanh kết thúc lớn. Nội dung do nền tảng chèn hoặc các cài đặt quảng cáo thuộc bước xuất bản riêng theo quyền được cấp.
 - Viết narration tự đứng được khi không nhìn màn hình. Giải thích bằng lời điều đang xảy ra, chuyển đoạn bằng câu dẫn rõ, hạn chế mật độ thông số và tên riêng liên tiếp. Vẫn giữ đủ bằng chứng khoa học. Đồ họa và chữ trên màn hình là phần bổ trợ. Nếu cần mô tả một hình, nói rõ chủ thể và ý nghĩa của hình.
@@ -220,13 +235,13 @@ Mục tiêu khán giả có thể nghe trọn nội dung khi nhắm mắt, thư 
 
 | Mốc | Công việc |
 |---|---|
-| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 960 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest cho đủ 250 tài sản, 90 bối cảnh, 30 camera, 40 SFX, 12 bản nhạc nền và 11 giọng đọc, RUNBOOK và PROGRESS. Các ID chưa xây dựng ghi PLANNED. |
+| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 1.593 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest cho đủ 250 tài sản, 90 bối cảnh, 30 camera, 40 SFX, 12 bản nhạc nền và 11 giọng đọc, RUNBOOK và PROGRESS. Các ID chưa xây dựng ghi PLANNED. |
 | CP01 | Xây khung renderer, dữ liệu episode/shot, camera, audio/TTS; tạo smoke test ngắn chạy được, kiểm thử trên CPU. |
 | CP02 | Ưu tiên tài sản và bối cảnh cho VT01–VT06. Kiểm preview hố đen, Andromeda và đại dương dưới băng; hoàn chỉnh đoạn thử 60–120 giây có lời đọc Bống Xinh, phụ đề, tối thiểu ba bản nhạc nền phù hợp và QA nghe ban đêm. |
-| CP03 | Sản xuất đủ VT01–VT06 theo Excel; kiểm QA từng tập, ghi benchmark, sửa engine. |
-| CP04 | VT07–VT20; bổ sung tài sản và bối cảnh cần dùng, kiểm duyệt từng tập. |
-| CP05 | VT21–VT35; tiếp tục mở rộng thư viện theo đúng ID. |
-| CP06 | VT36–VT50, tổng hợp QA, rà soát toàn bộ 50 tập và metadata. Kiểm kê thư viện đã sử dụng và phần còn PLANNED, tiếp tục bổ sung dần cho các tập tương lai. Không trì hoãn 50 tập vì các ID chưa cần dùng. |
+| CP03 | Sản xuất VT01–VT10 (đợt 1, 9–10 phút), ưu tiên VT01–VT06 trước. Kiểm QA từng tập, ghi benchmark, sửa engine. |
+| CP04 | VT11–VT20 (đợt 2, 15–20 phút), bổ sung tài sản và bối cảnh cần dùng, kiểm duyệt từng tập. |
+| CP05 | VT21–VT30 (đợt 3, 30–35 phút), tiếp tục mở rộng thư viện theo đúng ID. |
+| CP06 | VT31–VT50 (đợt 4, 40–60 phút), tổng hợp QA, rà soát toàn bộ 50 tập và metadata. Kiểm kê thư viện đã sử dụng và phần còn PLANNED, tiếp tục bổ sung dần cho các tập tương lai. Không trì hoãn 50 tập vì các ID chưa cần dùng. |
 
 Chiến lược làm dần: ưu tiên đúng tài sản, bối cảnh, camera và SFX cần cho tập đang sản xuất. Sau mỗi lô, kiểm tra khả năng tái sử dụng, chất lượng và backlog. Mở rộng từng ID khi có nhu cầu thật hoặc khi tối ưu chất lượng. Giữ mục tiêu dài hạn 250/90/30/40, không yêu cầu hoàn tất toàn bộ trước khi dựng VT01 hoặc trước khi xuất bản 50 tập đạt QA.
 
