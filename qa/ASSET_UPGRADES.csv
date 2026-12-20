@@ -93,3 +93,22 @@ GEO009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Vòm và các l
 SC030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Bối cảnh định tính không dùng để suy ra nồng độ oxy,Thêm nguồn theo mốc thời gian từng kịch bản
 SC038,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Bàn khảo sát đá minh họa không phải phòng thật,Thêm góc cận cảnh từng mẫu
 CAM020,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Góc cắt đất đá minh họa không dùng để định tuổi,Kiểm vùng an toàn khi đưa vào shotlist
+SC022,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-Venus-Mercury-climate.jpg,"Viền khí quyển và đỉnh mây minh họa, không phải ảnh quan sát",Kiểm thêm biến thể ánh sáng tán xạ
+SC066,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-Venus-Mercury-climate.jpg,"Địa hình hố và bóng vành sinh mã, không phải bản đồ MESSENGER",Tăng độ nét địa hình cận
+SC084,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-Venus-Mercury-climate.jpg,Phân biệt nhiệt độ cực trị và nhiệt độ gần đúng bề mặt,Giữ nguyên đơn vị và ngữ cảnh khi cắt cảnh
+GFX025,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT15-Venus-Mercury-climate.jpg,"Phân biệt ánh sáng đến và IR phát ra theo hai phía, sơ đồ định tính",Không dùng để cân bằng năng lượng định lượng
+SC076,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-kpg.jpg,"Địa tầng minh họa tự nhiên, không tái hiện hiện trường cụ thể",Giữ trục thời gian rõ khi thêm chú thích
+FX017,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-kpg.jpg,"Hiệu ứng đá và bụi đồ họa, không mô phỏng năng lượng va chạm",Kiểm độ tương phản ở 720p
+GEO008,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-kpg.jpg,"Lớp K–Pg biểu diễn tượng trưng, không định lượng độ dày",Thêm ảnh đối chiếu có quyền nếu cần
+GEO029,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-kpg.jpg,"Mặt cắt hố gồm các lớp khái niệm, không phải dữ liệu khoan",Kiểm bố cục nhãn khi thu nhỏ
+SC023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,Bảy quỹ đạo nén khoảng cách và tô màu tượng trưng,Thêm góc nghiêng khi đặt cảnh dọc
+SC043,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,Ba vị trí cùng hành tinh với đường sáng tổng hợp,Không sử dụng làm quan sát Webb
+PL016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,"Mặt đá sinh từ mã, không phải ảnh phân giải bề mặt b",Đối chiếu hình dạng nếu có nghiên cứu mới
+PL017,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,"Màu và địa hình tượng trưng, không hàm ý có khí quyển",Tăng chi tiết bề mặt khi cần cận cảnh
+CAM021,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,"Góc nhìn vuông mặt phẳng, 72 khung giải mã đủ",Giữ vành ngoài tránh dải chú thích
+GFX011,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,"Vùng ôn hòa khái niệm, không chứng minh sự sống",Giữ cảnh báo về khí quyển
+GFX023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-trappist.jpg,"Trục AU tuyến tính và mốc làm tròn, không phải vị trí tức thời",Kiểm đọc cỡ chữ trên màn hình dọc
+GFX008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Ranh giới nhóm bước sóng gần đúng và màu ngoài vùng nhìn thấy là mã đồ họa,Kiểm chú thích và cỡ chữ với cảnh thoại thật
+GFX010,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Phổ và điểm tổng hợp không dùng xác định thành phần thật,Nếu cần thêm đối chiếu dữ liệu NASA có nguồn
+SC042,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Phòng dân sự dựng thủ tục không phải sơ đồ phòng ESO,Thêm góc cận màn hình và biến thể điều kiện ánh sáng
+SC045,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Đường cong và phổ định tính không phải một phép đo,Kiểm vùng an toàn tiêu đề phụ trong bố cục tập

@@ -182,6 +182,9 @@ def terrain(stage, style, n):
 
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
+    if n==42:
+        from assets.spectra_vt17_qa import room_stage
+        return room_stage(size,time,eye,target,fov,up,near,far)
     recipe=SETS[n-1]
     if n in (30,38):
         from assets.geology_vt13_qa import geology_scene
@@ -198,6 +201,13 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
                      target=target if eye is not None else (0,.08,0),
                      fov=fov or 40,up=up,near=near,far=far,seed=618,
                      backdrop='space',time=time)
+    if n in (22,66):
+        eye_value=(.08,.52,6.31) if n==22 else (2.45,2.21,6.31)
+        target_value=(0,.30,-.2) if n==22 else (-.29,-.65,-1.48)
+        return Stage(size,eye=eye if eye is not None else eye_value,
+                     target=target if eye is not None else target_value,
+                     fov=fov or (43 if n==22 else 46),up=up,near=near,far=far,
+                     seed=700+n,backdrop='space',time=time)
     if n==21 and eye is None:
         eye,target,fov=(2.42,.87,6.21),(-.49,.03,-3.35),44
     if n==20 and eye is None:
@@ -209,8 +219,19 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 
 
 def draw_set(stage,n):
+    if n in (42,45):
+        from PIL import ImageDraw
+        from assets.spectra_vt17_qa import control_room, spectra_image
+        if n==42:
+            return control_room(stage)
+        stage.image=spectra_image('SC045',(stage.w,stage.h))
+        stage.draw=ImageDraw.Draw(stage.image)
+        return stage
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
+    if n in (22,66,84):
+        from assets.venus_mercury_qa import venus_cloud_limb, mercury_crater_stage, temperature_board
+        return {22:venus_cloud_limb,66:mercury_crater_stage,84:temperature_board}[n](stage)
     if n in (30,38):
         from assets.geology_vt13_qa import populate_scene as populate_geology_scene
         return populate_geology_scene(stage,n)

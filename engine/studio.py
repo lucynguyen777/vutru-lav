@@ -32,6 +32,13 @@ from assets.geology_vt13_qa import LABELS as GEOLOGY13_LABELS, stromatolite, spe
 from assets.titan_atmosphere_qa import (LABELS as TITAN_ATMO_LABELS, render_static as titan_atmo_static,
                                        draw_clouds, draw_dune_sample)
 
+from assets.trappist_qa import (LABELS as TRAPPIST_LABELS, stage_for_planet as trappist_planet,
+                                 trappist_image, world_planet as draw_trappist)
+
+from assets.kpg_geology_qa import LABELS as KPG_LABELS, kpg_image
+from assets.spectra_vt17_qa import LABELS as SPECTRA17_LABELS, spectra_image
+from assets.venus_mercury_qa import LABELS as VT15_CLIMATE_LABELS, diagram_stage as greenhouse_stage
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -41,6 +48,10 @@ SCIENCE_LABELS = {
     **ENCELADUS_LABELS,
     **REFERENCE_LABELS,
     **STELLAR_LABELS,
+    **TRAPPIST_LABELS,
+    **KPG_LABELS,
+    **SPECTRA17_LABELS,
+    **VT15_CLIMATE_LABELS,
     **HOLE_LABELS,
     **GEOLOGY13_LABELS,
     **TITAN_ATMO_LABELS,
@@ -105,7 +116,9 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if (prefix,number)==('FX',11):
+    if prefix=='PL' and number in (16,17):
+        draw_trappist(prop,number)
+    elif (prefix,number)==('FX',11):
         draw_clouds(prop)
     elif (prefix,number)==('GEO',6):
         draw_dune_sample(prop)
@@ -145,6 +158,22 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key=='GFX025':
+        stage=greenhouse_stage(size,time)
+        label(stage,key)
+        return stage.image
+    if key in KPG_LABELS or key in ('GFX008','GFX010'):
+        im=kpg_image(key,size,time) if key in KPG_LABELS else spectra_image(key,size)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in ('PL016','PL017'):
+        stage=trappist_planet(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in TRAPPIST_LABELS and prefix!='CAM':
+        im=trappist_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key in HOLE_LABELS:
         im=stellar_hole_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)

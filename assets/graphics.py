@@ -271,14 +271,12 @@ def diagram(b,n):
         for x,s in [(.14,'Mặt Trời'),(.50,'Mặt Trăng'),(.82,'Trái Đất')]:
             b.text(x,.82,s)
         b.text(.50,.08,'Hình học nhật thực: bóng hướng ra xa Mặt Trời')
-    elif n in (25,26,28):
+    elif n==25:
+        from assets.venus_mercury_qa import embed_greenhouse
+        embed_greenhouse(b)
+    elif n in (26,28):
         b.line([(.10,.73),(.90,.73)],ICE,4)
-        if n==25:
-            b.arrow((.21,.17),(.38,.70),GOLD)
-            b.arrow((.43,.70),(.55,.20),PINK)
-            b.arrow((.58,.35),(.65,.67),PINK)
-            b.text(.74,.24,'Bức xạ hồng ngoại')
-        elif n==26:
+        if n==26:
             for j in range(5):
                 x=.26+j*.09
                 b.arrow((x,.68),(x+.13,.17+.033*j),ICE)

@@ -148,3 +148,11 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - **94/410 đạt mức thử từ 5/10**, còn **276 mã hình/camera cần nâng** và **40 âm thanh chờ duyệt nghe**. Sổ gốc không đổi; cập nhật qa/ASSET_UPGRADES.csv. Không làm phim, không đặt lịch; tiếp Sao Kim/Sao Thủy và nhóm địa chất K–Pg.
 
 - Tích hợp: 46/46 kiểm thử đạt. Ảnh bằng chứng đã mở; clip kiểm máy không đưa lên repo.
+
+### QA-T05 · Lô khí hậu hành tinh, K–Pg, quang phổ và TRAPPIST-1 (19 mã)
+
+- VT15 **SC022, SC066, SC084, GFX025**: kiểm mây Sao Kim, bóng vành hố Sao Thủy, bảng so sánh nhiệt độ và sơ đồ ánh sáng vào/bức xạ hồng ngoại. Nguồn NASA; tách số cực trị Sao Thủy với nhiệt độ bề mặt Sao Kim gần đúng. Xem `qa/VT15-Venus-Mercury-climate.jpg`.
+- VT16 **SC076, FX017, GEO008, GEO029**: địa tầng sau va chạm tự nhiên, lớp ranh giới K–Pg, đá bụi minh họa và mặt cắt hố. Nguồn USGS/IODP; không dùng ảnh để suy ra độ dày, năng lượng hay tọa độ quan trắc thực. Xem `qa/VT16-kpg.jpg`.
+- VT17 **SC042, SC045, GFX008, GFX010**: phòng quan sát dựng 3D, so sánh đường cong sáng với phổ, trục phổ điện từ log và đồ thị hấp thụ minh họa. Đã xem chữ và trục ở 720p. Xem `qa/VT17-spectrum-workflow.jpg`.
+- VT18 **SC023, SC043, CAM021, PL016, PL017, GFX011, GFX023**: hệ bảy hành tinh, minh họa quá cảnh, góc nhìn vuông mặt phẳng, hai bề mặt giả lập và hai bảng. Camera mở đầu/giữa/cuối, 72 khung 6 giây đã giải mã hết; đã thu vùng quỹ đạo để không lấn dải chú thích. Bề mặt b/c không phải ảnh chụp, vùng ôn hòa không chứng minh có sự sống. Xem `qa/VT18-trappist.jpg`.
+- **113/410 mã đạt mức thử từ 5/10**; còn **257 mã hình/camera** và **40 âm thanh** chờ nghe. Điểm nền giữ nguyên. Không sản xuất phim, không đặt lịch. Hàng đợi tiếp các mã TRAPPIST-1 d–h, bảo tàng hóa thạch và các mã Vũ Trụ chưa nâng.

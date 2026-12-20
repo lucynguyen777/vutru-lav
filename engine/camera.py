@@ -81,7 +81,7 @@ def pose(n, time):
         15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
         17:Pose((1.30-1.14*u,2.0-1.63*u,8.40-5.50*u),(0,-.13,0),39),
         19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
-        21:Pose((0,6.15,-.02),(0,0,0),42,up=(0,0,-1)),
+        21:Pose((0,7.65-.55*u,0),(0,0,0),45,up=(0,0,-1)),
         22:Pose((4.24,.47,5.01),(0,-.13,0),39),
         24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
         25:Pose((.0,1.28,6.10),(-1.48+2.83*u,.01,.18),43),
@@ -130,6 +130,9 @@ def camera_stage(n,time,size,view=None):
     style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
     s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
             seed=900+n,backdrop=style,time=time)
+    if n==21:
+        from assets.trappist_qa import orbit_stage
+        return orbit_stage(s,paper=True)
     if n==17:
         from assets.stellar_views import solar_approach
         return solar_approach(s)
