@@ -7,7 +7,7 @@
 - Nguồn công việc chính: `Phong-Lab-Vu-Tru-50-video-dai.xlsx` ở thư mục gốc. Đọc cả 5 sheet: **50 video**, **Đề cương**, **SEO video**, **SEO kênh**, **vidIQ**.
 - Sản xuất đúng 50 tập VT01–VT50, mỗi tập 15–24 phút theo thời lượng riêng trong Excel. Tổng kế hoạch là 960 phút (16 giờ). Không tạo Shorts trong phạm vi này.
 - 20 tập khám phá vũ trụ, 15 tập tìm sự sống ngoài Trái Đất, 10 tập Trái Đất và tiến hóa, 5 tập câu hỏi khoa học còn bỏ ngỏ. Giữ mã tập, chủ đề và ý định tìm kiếm riêng của từng tập.
-- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
+- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh, 11 giọng đọc và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
 - Bắt đầu bằng việc kiểm kê repo và máy dựng. Những số lượng nêu ở đây là chỉ tiêu thiết kế, không phải tài sản đã hoàn thành. Không báo cáo pass khi chưa chạy và kiểm tra thật.
 
 ## 2. Kiến trúc và tiêu chuẩn kỹ thuật
@@ -129,10 +129,22 @@ Lưu manifest SFX gồm nguồn, giấy phép, tần số lấy mẫu, mức âm
 2. **Mô phỏng khoa học:** chuyển động quỹ đạo, sự chiếu sáng, góc quan sát, hiện tượng thiên văn/sinh học; phân biệt mô phỏng định lượng với minh họa. Dùng đơn vị và thang đo rõ ràng, kiểm độ nhất quán.
 3. **Camera:** toàn cảnh, trung cảnh, cận cảnh, macro, quỹ đạo, fly-through, tracking và camera tĩnh đọc biểu đồ. Chuyển động mượt, an toàn clipping, có điểm nhìn chính, tránh chóng mặt.
 4. **Ánh sáng và hiệu ứng:** tương phản đủ đọc trên điện thoại, ánh sáng không gian, khí quyển, bụi, nước, băng, hiệu ứng hạt có giới hạn hợp lý. Hình ảnh điện ảnh nhưng không gây hiểu sai.
-5. **TTS:** giọng Việt tự nhiên, nhất quán qua các tập, từ điển phát âm tên khoa học, điều khiển nhịp/ngắt; căn timestamp theo audio thật. Không sao chép giọng người khác khi chưa có quyền.
+5. **TTS:** kế thừa VieNeu-TTS v3 Turbo từ repo video-youtube theo mục 5.1 bên dưới. Chuẩn bị 11 giọng Việt dùng chung, giữ giọng dẫn chính nhất quán, bổ sung từ điển phát âm tên khoa học, điều khiển nhịp/ngắt và căn timestamp theo audio thật. Không sao chép giọng người khác khi chưa có quyền.
 6. **Âm thanh:** nhạc nền có quyền sử dụng, foley/FX phù hợp; mô tả rõ âm thanh chuyển đổi dữ liệu và âm thanh nghệ thuật trong cảnh không gian. Giọng đọc phải nổi bật. Chuẩn mục tiêu khoảng -14 LUFS tích hợp và true peak không quá -1 dBTP, kiểm bằng phép đo thực tế.
 7. **Dựng phim:** ghép cảnh, ảnh quan sát, đồ họa, audio, phụ đề SRT UTF-8, metadata, thumbnail, xuất MP4 theo cấu hình thống nhất.
 8. **QA:** kiểm tra tính khoa học, quyền tài sản, lời thuyết minh, khung hình, audio, thời lượng, phụ đề, nhịp, SEO, báo cáo và checkpoint tự động.
+
+### 5.1. Kế thừa bộ 11 giọng đọc từ video-youtube
+
+- Repo nguồn đã xác minh: [thuexemayhanoi/video-youtube](https://github.com/thuexemayhanoi/video-youtube). Thư viện gốc nằm ở [vendor/vieneu-tts](https://github.com/thuexemayhanoi/video-youtube/tree/97e53e55c4a26f24528f669568d63e0b865534aa/vendor/vieneu-tts), commit tham chiếu `97e53e55c4a26f24528f669568d63e0b865534aa`. Đọc SKILL.md và references/licensing-security.md trong phiên bản này trước khi tích hợp. Ưu tiên lấy đúng bộ script, lockfile, mẫu lexicon, hướng dẫn cài đặt và cơ chế cache đã có, tránh xây TTS lại từ đầu.
+- Chỉ lấy thư mục cần thiết bằng bản sao theo commit hoặc sparse checkout. Không tải toàn bộ repo video-youtube dung lượng lớn chỉ để lấy TTS. Ghi commit nguồn, license và notice vào manifest. Dùng môi trường Python riêng hoặc môi trường VieNeu đã cài tương thích. Kiểm tra runtime bằng lệnh `doctor --smoke --verify` theo hướng dẫn của skill trước khi sản xuất.
+- Tài liệu tại repo nguồn hiện ghi **25 giọng preset v3 Turbo**. Chọn và kiểm thử **11 giọng** dùng chung cho Phòng Lab Vũ Trụ, mã VO01–VO11. Nếu tìm thấy danh sách 11 giọng đã được Tổng Thống chọn trong repo nguồn hoặc dự án liên quan, giữ đúng danh sách đó. Nếu chưa có, chạy lệnh `voices` của bộ script để lấy tên preset và thông tin thật, rồi chọn 11 giọng phù hợp giọng phim tài liệu khoa học. Không tạo tên preset giả. Hải Đăng và Ngọc Huyền là hai tên preset được nêu trong tài liệu nguồn.
+- Ghi `assets/voices/manifest.json` có 11 ID, tên preset thực tế, vai trò, giới tính/vùng giọng nếu xác minh được, model và commit, tham số tốc độ, tình trạng quyền sử dụng, sample TTS, QA. Lấy quyền dùng giọng và điều kiện phân phối từ nguồn, không tự nhân bản giọng người. Chỉ sử dụng giọng được phép cho mục đích của dự án. Không dùng 6 giọng v2 có điều khoản phi thương mại được cảnh báo trong tài liệu nguồn.
+- Chọn một giọng dẫn chính cho kênh sau khi nghe mẫu khoa học. Mười giọng còn lại dùng linh hoạt cho trích dẫn được phép, đối thoại, giải thích hoặc minh họa khi kịch bản cần. Không đổi giọng liên tục giữa các tập và không bắt buộc sử dụng cả 11 giọng trong một video.
+- Tạo sample khoảng 20–40 giây cho mỗi giọng với cùng đoạn văn chứa từ khoa học, số liệu, tên riêng quốc tế. Đánh giá sự tự nhiên, rõ chữ, cách đọc thuật ngữ, sự ổn định, âm lượng và khoảng lặng. Ghi kết quả.
+
+- Tạo audio theo từng câu/cụm câu bằng VieNeu-TTS offline CPU, dùng cache, sinh lại phần lỗi hoặc chỉnh sửa. Bổ sung lexicon cho NASA, Europa, Andromeda, Sagittarius A*, TRAPPIST-1, ký hiệu vật lý/sinh học và thuật ngữ phát sinh. Phụ đề giữ chính tả khoa học, timestamp lấy từ lời đọc thật. Dùng pipeline mix hiện có khi tương thích và kiểm tra âm lượng/true peak.
+- Tích hợp bộ TTS và kiểm thử mẫu trong CP01, bổ sung dần các giọng còn lại tới đủ 11. Không chờ đủ 11 giọng mới sản xuất tập đầu nếu giọng dẫn chính đã đạt QA. Không commit cache model, dữ liệu giọng mẫu cá nhân, file bí mật hoặc trọng số lớn lên repo công khai. Đánh dấu từng giọng PLANNED/READY/PASS/FAIL theo kiểm thử thật.
 
 ## 6. Chất lượng nội dung khoa học và tài nguyên
 
