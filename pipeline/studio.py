@@ -107,7 +107,8 @@ def main():
     if args.command=='render':
         if args.width < 240:
             parser.error('--width phải từ 240')
-        print(json.dumps(run_item(args.id,BUILD,(args.width,args.width*9//16)),ensure_ascii=False))
+        target=BUILD if args.width==SIZE[0] else BUILD/'renders'/str(args.width)
+        print(json.dumps(run_item(args.id,target,(args.width,args.width*9//16)),ensure_ascii=False))
         return
     failures = []
     for prefix in args.prefix:

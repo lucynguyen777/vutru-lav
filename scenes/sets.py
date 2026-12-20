@@ -197,6 +197,12 @@ def draw_set(stage,n):
     if n in (61,62,63,64,65,66):
         stage.draw.text((stage.w*.24,stage.h*.11),'Góc nhìn quỹ đạo',fill=ICE,font=font(max(8,stage.w//49)))
     for key,x,y,z,scale in recipe.props:
+        if n==7:
+            t=stage.time*stage.time*(3-2*stage.time)
+            x*=1.38-.60*t
+            z+=.27*t if x<0 else -.27*t
+        if n==18 and key=='EQ004':
+            x+=.53*(stage.time-.4)
         prefix,j=component_id(key)
         draw_asset(Prop(stage,(x,y,z),scale),prefix,j)
     stage.finish()

@@ -1,0 +1,291 @@
+﻿id,title,implementation,stage_unit,space,props,graphics,default_camera,duration_seconds,sample_rate,true_peak_dbtp,origin,source_reference,rights,representation,resolution,episodes,evidence,qa
+AST001,Mặt Trời,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT14 VT21,qa/AST-01.jpg,PASS
+AST002,Sao lùn đỏ,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT48,qa/AST-01.jpg,PASS
+AST003,Sao khối lượng lớn,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-01.jpg,PASS
+AST004,Sao khổng lồ đỏ,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT14,qa/AST-01.jpg,PASS
+AST005,Sao lùn trắng,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT14,qa/AST-01.jpg,PASS
+AST006,Sao neutron/pulsar,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT24,qa/AST-01.jpg,PASS
+AST007,Hố đen M87*,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT01,qa/AST-01.jpg,PASS
+AST008,Sagittarius A*,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT04,qa/AST-01.jpg,PASS
+AST009,Cặp hố đen,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT27,qa/AST-01.jpg,PASS
+AST010,Đĩa bồi tụ và tia phản lực,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-01.jpg,PASS
+AST011,Tàn dư siêu tân tinh,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT20 VT49,qa/AST-01.jpg,PASS
+AST012,Tinh vân,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT49,qa/AST-01.jpg,PASS
+AST013,Cụm sao,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-01.jpg,PASS
+AST014,Dải Ngân Hà,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT05 VT31,qa/AST-01.jpg,PASS
+AST015,Andromeda,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT02 VT05,qa/AST-01.jpg,PASS
+AST016,Cụm thiên hà,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-01.jpg,PASS
+AST017,Thấu kính hấp dẫn,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-01.jpg,PASS
+AST018,Mô hình bức xạ nền vi sóng,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT07 VT30,qa/AST-01.jpg,PASS
+AST019,Mạng vũ trụ,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT07,qa/AST-01.jpg,PASS
+AST020,Bụi và sao chổi/sao băng,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT43,qa/AST-01.jpg,PASS
+AST021,Tiền sao,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST022,Sao lùn nâu,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST023,Hệ sao đôi,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST024,Sao siêu khổng lồ xanh,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST025,Sao Wolf–Rayet,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST026,Magnetar,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT24,qa/AST-02.jpg,PASS
+AST027,Hệ hai sao lùn trắng,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST028,Hố đen khối lượng sao,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT11,qa/AST-02.jpg,PASS
+AST029,Hố đen khối lượng trung gian minh họa,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST030,Quasar,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST031,Nhân thiên hà hoạt động,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST032,Cụm sao cầu,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST033,Cụm sao mở,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST034,Thiên hà lùn,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/AST-02.jpg,PASS
+AST035,Quầng vật chất tối minh họa,assets/space.py#astro,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT10,qa/AST-02.jpg,PASS
+BIO001,Tế bào LUCA giả định,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT33,qa/BIO-01.jpg,PASS
+BIO002,Vi khuẩn,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO003,Cổ khuẩn,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO004,Vi khuẩn lam,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT13,qa/BIO-01.jpg,PASS
+BIO005,Tảo,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO006,Sinh vật đơn bào,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO007,Vi khuẩn hóa tổng hợp,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO008,Giun ống thủy nhiệt,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT46,qa/BIO-01.jpg,PASS
+BIO009,Sinh vật biển sâu,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO010,Dickinsonia,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT23,qa/BIO-01.jpg,PASS
+BIO011,Charnia,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT23,qa/BIO-01.jpg,PASS
+BIO012,Kimberella,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT23,qa/BIO-01.jpg,PASS
+BIO013,Sinh vật đáy biển cổ tổng quát,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-01.jpg,PASS
+BIO014,Tiktaalik,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT29,qa/BIO-01.jpg,PASS
+BIO015,Cá vây thùy,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT29,qa/BIO-01.jpg,PASS
+BIO016,Động vật bốn chi sớm,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT29,qa/BIO-01.jpg,PASS
+BIO017,Pakicetus,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT19,qa/BIO-01.jpg,PASS
+BIO018,Ambulocetus,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT19,qa/BIO-01.jpg,PASS
+BIO019,Basilosaurus,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT19,qa/BIO-01.jpg,PASS
+BIO020,Cá voi hiện đại có sơ đồ xương,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT19,qa/BIO-01.jpg,PASS
+BIO021,Khủng long chân thú,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT36,qa/BIO-02.jpg,PASS
+BIO022,Khủng long ăn thực vật,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO023,Chim cổ,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT36,qa/BIO-02.jpg,PASS
+BIO024,Chim hiện đại,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT36,qa/BIO-02.jpg,PASS
+BIO025,Hominin minh họa cây tiến hóa (có biến thể được kiểm chứng),assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT39,qa/BIO-02.jpg,PASS
+BIO026,Tế bào nhân thực minh họa,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT33,qa/BIO-02.jpg,PASS
+BIO027,Ty thể,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO028,Lục lạp,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO029,Màng tế bào,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO030,Mô hình DNA,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO031,Mô hình RNA,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO032,Protein gấp cuộn,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO033,Tardigrade,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO034,Trùng lỗ,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO035,Trùng roi,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO036,Bọ ba thùy,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO037,Hallucigenia,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO038,Anomalocaris,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO039,Bọt biển,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO040,Sứa,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-02.jpg,PASS
+BIO041,San hô,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO042,Ammonite,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO043,Nautilus,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO044,Cá sụn cổ,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO045,Cá phổi,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO046,Acanthostega,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO047,Ichthyostega,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO048,Lưỡng cư tổng quát,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO049,Bò sát biển cổ,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO050,Thú có vú cổ tổng quát,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO051,Archaeopteryx,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT36,qa/BIO-03.jpg,PASS
+BIO052,Velociraptor,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO053,Triceratops,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO054,Sauropod tổng quát,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO055,Pterosaur,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/BIO-03.jpg,PASS
+BIO056,Australopithecus,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT39,qa/BIO-03.jpg,PASS
+BIO057,Homo habilis,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT39,qa/BIO-03.jpg,PASS
+BIO058,Homo erectus,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT39,qa/BIO-03.jpg,PASS
+BIO059,Neanderthal,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT39,qa/BIO-03.jpg,PASS
+BIO060,Homo sapiens minh họa giải phẫu,assets/biology.py#biology,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT39,qa/BIO-03.jpg,PASS
+EQ001,Hubble,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT34 VT44,qa/EQ-01.jpg,PASS
+EQ002,James Webb,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT17 VT28 VT42,qa/EQ-01.jpg,PASS
+EQ003,Europa Clipper,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT03,qa/EQ-01.jpg,PASS
+EQ004,Cassini,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT06,qa/EQ-01.jpg,PASS
+EQ005,Perseverance,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT08 VT22,qa/EQ-01.jpg,PASS
+EQ006,OSIRIS-REx,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT09,qa/EQ-01.jpg,PASS
+EQ007,Voyager 1,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT37,qa/EQ-01.jpg,PASS
+EQ008,New Horizons,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT45,qa/EQ-01.jpg,PASS
+EQ009,Đài vô tuyến EHT,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT01,qa/EQ-01.jpg,PASS
+EQ010,Đài quang học quan sát quỹ đạo sao,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT04,qa/EQ-01.jpg,PASS
+EQ011,Thiết bị LIGO,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT27,qa/EQ-01.jpg,PASS
+EQ012,Kính thiên văn vô tuyến SETI,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT35 VT40,qa/EQ-01.jpg,PASS
+EQ013,Máy quang phổ,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT42,qa/EQ-01.jpg,PASS
+EQ014,Thiết bị đo quá cảnh,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT25,qa/EQ-01.jpg,PASS
+EQ015,Khoang lấy/trả mẫu,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT09,qa/EQ-01.jpg,PASS
+EQ016,Juno,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-01.jpg,PASS
+EQ017,Galileo,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-01.jpg,PASS
+EQ018,Mars Reconnaissance Orbiter,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-01.jpg,PASS
+EQ019,Curiosity,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-01.jpg,PASS
+EQ020,MAVEN,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT38,qa/EQ-01.jpg,PASS
+EQ021,Kepler,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-02.jpg,PASS
+EQ022,TESS,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-02.jpg,PASS
+EQ023,Chandra,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-02.jpg,PASS
+EQ024,XMM-Newton,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-02.jpg,PASS
+EQ025,Gaia,assets/hardware.py#hardware,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/EQ-02.jpg,PASS
+FX001,Trường hạt bụi không gian,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT37,qa/FX-01.jpg,PASS
+FX002,Bụi bề mặt hành tinh,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX003,Vệt sao băng,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT43,qa/FX-01.jpg,PASS
+FX004,Dòng vật chất bồi tụ,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX005,Tia phản lực có tham số,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX006,Luồng plasma minh họa,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT38,qa/FX-01.jpg,PASS
+FX007,Lớp khí quyển tán xạ ánh sáng,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT38,qa/FX-01.jpg,PASS
+FX008,Cực quang,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT44,qa/FX-01.jpg,PASS
+FX009,Cột phun băng/hơi nước,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT06,qa/FX-01.jpg,PASS
+FX010,Phun trào núi lửa,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX011,Mây và thời tiết,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT12 VT34,qa/FX-01.jpg,PASS
+FX012,Mưa chất lỏng theo bối cảnh,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT12,qa/FX-01.jpg,PASS
+FX013,Sóng nước,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX014,Hạt chất lơ lửng dưới biển,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX015,Bong bóng và đối lưu thủy nhiệt,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT46,qa/FX-01.jpg,PASS
+FX016,Băng kết tinh,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT26 VT45,qa/FX-01.jpg,PASS
+FX017,Đá vỡ và ejecta,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT16,qa/FX-01.jpg,PASS
+FX018,Mô phỏng trường thấu kính,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT10,qa/FX-01.jpg,PASS
+FX019,Chuyển động hạt vi mô,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+FX020,Bộ hiệu ứng chuyển lớp cắt khoa học,assets/effects.py#effects,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/FX-01.jpg,PASS
+GEO001,Đá trầm tích Sao Hỏa,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT08 VT22,qa/GEO-01.jpg,PASS
+GEO002,Mẫu Bennu,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT09,qa/GEO-01.jpg,PASS
+GEO003,Lõi băng,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT41,qa/GEO-01.jpg,PASS
+GEO004,Mặt cắt Europa,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT03,qa/GEO-01.jpg,PASS
+GEO005,Mặt cắt Enceladus,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT06,qa/GEO-01.jpg,PASS
+GEO006,Trầm tích Titan,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT12,qa/GEO-01.jpg,PASS
+GEO007,Miệng hố va chạm,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT08,qa/GEO-01.jpg,PASS
+GEO008,Lớp ranh giới địa chất K–Pg,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT16,qa/GEO-01.jpg,PASS
+GEO009,Stromatolite,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT13,qa/GEO-01.jpg,PASS
+GEO010,Đá và mạch khoáng thủy nhiệt,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO011,Mẫu đá Trái Đất cổ,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO012,Hóa thạch cá/chi (biến thể),assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT23 VT29,qa/GEO-01.jpg,PASS
+GEO013,Bộ mẫu xương hóa thạch,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT19,qa/GEO-01.jpg,PASS
+GEO014,Kính hiển vi,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO015,Bộ ống nghiệm/khay mẫu,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO016,Bazan,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO017,Granit,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO018,Đá phiến sét,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO019,Sa thạch,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO020,Đá vôi,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-01.jpg,PASS
+GEO021,Thiên thạch chondrite carbon,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO022,Olivin,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO023,Pyrit,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO024,Magnetit,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO025,Hematit,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO026,Hóa thạch ammonite,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO027,Hóa thạch bọ ba thùy,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO028,Hóa thạch phân,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO029,Mặt cắt miệng hố va chạm,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT16,qa/GEO-02.jpg,PASS
+GEO030,Ống khói thủy nhiệt,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT46,qa/GEO-02.jpg,PASS
+GEO031,Đá có vết băng hà,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT26,qa/GEO-02.jpg,PASS
+GEO032,Thiết bị khoan mẫu,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO033,Máy phân tích mẫu phổ cầm tay,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT22,qa/GEO-02.jpg,PASS
+GEO034,Lam kính mẫu vi sinh,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GEO035,Bộ dụng cụ tách DNA minh họa,assets/hardware.py#sample,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GEO-02.jpg,PASS
+GFX001,Thước năm ánh sáng,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT02,qa/GFX-01.jpg,PASS
+GFX002,Lịch vũ trụ,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT07,qa/GFX-01.jpg,PASS
+GFX003,Sơ đồ bóng hố đen,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT01 VT11,qa/GFX-01.jpg,PASS
+GFX004,Quỹ đạo sao S2,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT04,qa/GFX-01.jpg,PASS
+GFX005,Va chạm thiên hà,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT05,qa/GFX-01.jpg,PASS
+GFX006,Mặt cắt nội thất hành tinh,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GFX-01.jpg,PASS
+GFX007,Sơ đồ năng lượng và hóa học,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT03,qa/GFX-01.jpg,PASS
+GFX008,Phổ điện từ,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT17,qa/GFX-01.jpg,PASS
+GFX009,Đường cong ánh sáng quá cảnh,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT25,qa/GFX-01.jpg,PASS
+GFX010,Phổ hấp thụ khí quyển,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT17 VT28 VT42,qa/GFX-01.jpg,PASS
+GFX011,Vùng có thể ở được,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18 VT32 VT48,qa/GFX-01.jpg,PASS
+GFX012,Chu kỳ sao,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT14,qa/GFX-01.jpg,PASS
+GFX013,Sơ đồ tiến hóa nguyên tố,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT49,qa/GFX-01.jpg,PASS
+GFX014,Dòng thời gian địa chất,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT13 VT23,qa/GFX-01.jpg,PASS
+GFX015,Cây tiến hóa,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT33 VT39,qa/GFX-01.jpg,PASS
+GFX016,So sánh giải phẫu,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT19 VT29 VT36,qa/GFX-01.jpg,PASS
+GFX017,Sóng hấp dẫn,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT27,qa/GFX-01.jpg,PASS
+GFX018,Đồ thị Hubble,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT20 VT30,qa/GFX-01.jpg,PASS
+GFX019,Bản đồ có chú giải,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT10 VT31,qa/GFX-01.jpg,PASS
+GFX020,Đồ thị sai số/so sánh dữ liệu,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT30,qa/GFX-01.jpg,PASS
+GFX021,Chú giải phép đo và đơn vị,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GFX-02.jpg,PASS
+GFX022,So sánh kích thước hành tinh,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GFX-02.jpg,PASS
+GFX023,So sánh khoảng cách và quỹ đạo,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18 VT25 VT37 VT41 VT43 VT50,qa/GFX-02.jpg,PASS
+GFX024,Hình học pha Mặt Trăng và nhật thực,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT21 VT47,qa/GFX-02.jpg,PASS
+GFX025,Sơ đồ khí nhà kính,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT15 VT32,qa/GFX-02.jpg,PASS
+GFX026,Mô hình thoát khí quyển,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT38 VT48,qa/GFX-02.jpg,PASS
+GFX027,Bản đồ nhiệt theo thời gian,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT26,qa/GFX-02.jpg,PASS
+GFX028,Mô hình tuần hoàn thủy văn,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT32,qa/GFX-02.jpg,PASS
+GFX029,Sơ đồ phản ứng hóa tổng hợp,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT28 VT46,qa/GFX-02.jpg,PASS
+GFX030,Cấu trúc phân tử và liên kết,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GFX-02.jpg,PASS
+GFX031,Dòng năng lượng hệ sinh thái,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GFX-02.jpg,PASS
+GFX032,Mặt cắt địa tầng có tuổi,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/GFX-02.jpg,PASS
+GFX033,So sánh dữ liệu quan sát và mô phỏng,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT20 VT35,qa/GFX-02.jpg,PASS
+GFX034,Biểu đồ xác suất và độ bất định,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT30 VT40,qa/GFX-02.jpg,PASS
+GFX035,Bảng kiểm chứng giả thuyết,assets/graphics.py#diagram,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT22 VT28 VT40 VT50,qa/GFX-02.jpg,PASS
+PL001,Sao Thủy,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT15,qa/PL-01.jpg,PASS
+PL002,Sao Kim,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT15,qa/PL-01.jpg,PASS
+PL003,Trái Đất,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT21 VT26 VT47,qa/PL-01.jpg,PASS
+PL004,Sao Hỏa,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-01.jpg,PASS
+PL005,Sao Mộc,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT34,qa/PL-01.jpg,PASS
+PL006,Sao Thổ,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT41,qa/PL-01.jpg,PASS
+PL007,Sao Thiên Vương,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-01.jpg,PASS
+PL008,Sao Hải Vương,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-01.jpg,PASS
+PL009,Mặt Trăng,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT21 VT47,qa/PL-01.jpg,PASS
+PL010,Europa,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT03,qa/PL-01.jpg,PASS
+PL011,Enceladus,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT06,qa/PL-01.jpg,PASS
+PL012,Titan,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT12,qa/PL-01.jpg,PASS
+PL013,Ganymede,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT44,qa/PL-01.jpg,PASS
+PL014,Sao Diêm Vương,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT45 VT50,qa/PL-01.jpg,PASS
+PL015,Bennu,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT09,qa/PL-01.jpg,PASS
+PL016,TRAPPIST-1 b,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-01.jpg,PASS
+PL017,TRAPPIST-1 c,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-01.jpg,PASS
+PL018,TRAPPIST-1 d,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-01.jpg,PASS
+PL019,TRAPPIST-1 e,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-01.jpg,PASS
+PL020,TRAPPIST-1 f,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-01.jpg,PASS
+PL021,TRAPPIST-1 g,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-02.jpg,PASS
+PL022,TRAPPIST-1 h,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT18,qa/PL-02.jpg,PASS
+PL023,Proxima Centauri b,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT35 VT48,qa/PL-02.jpg,PASS
+PL024,Hành tinh thứ chín giả định,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,VT50,qa/PL-02.jpg,PASS
+PL025,Ngoại hành tinh đá tổng quát,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL026,Io,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL027,Callisto,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL028,Triton,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL029,Charon,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL030,Mimas,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL031,Tethys,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL032,Dione,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL033,Rhea,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL034,Hyperion,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL035,Iapetus,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL036,Ceres,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL037,Vesta,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL038,Ryugu,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL039,Sao chổi 67P,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+PL040,Ngoại hành tinh khí khổng lồ tổng quát,assets/space.py#planet,đơn vị sân khấu,,,,,,,,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,Tái dựng bằng mã,Ảnh thử 448 × 252,,qa/PL-02.jpg,PASS
+SFX001,Nền không gian trừu tượng nhẹ,assets/sound.py#synthesize,s,,,,,3.2,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT01 VT31,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX002,Chuyển cảnh quy mô vũ trụ,assets/sound.py#synthesize,s,,,,,2.5,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT02 VT15,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX003,Tín hiệu điện tử ngắn,assets/sound.py#synthesize,s,,,,,0.76,48000,-18.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT18 VT27,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX004,Nhịp căng thẳng thấp,assets/sound.py#synthesize,s,,,,,2.9,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX005,Âm dâng mở cảnh,assets/sound.py#synthesize,s,,,,,2.4,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT07 VT14 VT49,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX006,Âm trầm minh họa thiên thể,assets/sound.py#synthesize,s,,,,,2.6,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT11 VT48,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX007,Xung nhịp dữ liệu,assets/sound.py#synthesize,s,,,,,1.21,48000,-17.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT04 VT10 VT20 VT24 VT30,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX008,Quét phổ,assets/sound.py#synthesize,s,,,,,1.77,48000,-17.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT17 VT25 VT28 VT42,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX009,Điểm báo dữ liệu,assets/sound.py#synthesize,s,,,,,0.66,48000,-19.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX010,Âm nhấn xuất hiện chú giải,assets/sound.py#synthesize,s,,,,,0.9,48000,-19.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT21 VT32 VT47,qa/SFX-analysis-01.jpg,HOLD_LISTEN
+SFX011,Gió nhẹ,assets/sound.py#synthesize,s,,,,,4.0,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX012,Gió mạnh có bối cảnh khí quyển,assets/sound.py#synthesize,s,,,,,3.8,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT38,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX013,Mưa,assets/sound.py#synthesize,s,,,,,3.6,48000,-17.9,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT12,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX014,Sóng nước,assets/sound.py#synthesize,s,,,,,4.2,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX015,Dòng nước chảy,assets/sound.py#synthesize,s,,,,,3.8,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT29,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX016,Lách tách băng,assets/sound.py#synthesize,s,,,,,1.7,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT26 VT41,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX017,Băng nứt,assets/sound.py#synthesize,s,,,,,2.06,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT45,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX018,Bọt khí dưới nước,assets/sound.py#synthesize,s,,,,,2.4,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT06 VT44,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX019,Dòng nước thủy nhiệt,assets/sound.py#synthesize,s,,,,,4.0,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT03 VT13 VT46,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX020,Chuyển động trầm tích,assets/sound.py#synthesize,s,,,,,3.0,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT08,qa/SFX-analysis-02.jpg,HOLD_LISTEN
+SFX021,Đá lăn,assets/sound.py#synthesize,s,,,,,2.5,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX022,Đá vỡ,assets/sound.py#synthesize,s,,,,,1.43,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT16,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX023,Địa hình rung minh họa,assets/sound.py#synthesize,s,,,,,3.1,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX024,Phun trào minh họa,assets/sound.py#synthesize,s,,,,,3.1,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX025,Va chạm nhẹ,assets/sound.py#synthesize,s,,,,,0.94,48000,-18.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT43,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX026,Tiếng thiết bị cơ khí,assets/sound.py#synthesize,s,,,,,1.6,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX027,Servo robot,assets/sound.py#synthesize,s,,,,,1.65,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX028,Động cơ phòng lab,assets/sound.py#synthesize,s,,,,,3.8,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX029,Tiếng nút bấm thiết bị,assets/sound.py#synthesize,s,,,,,0.56,48000,-21.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX030,Máy phân tích mẫu,assets/sound.py#synthesize,s,,,,,1.95,48000,-18.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT22,qa/SFX-analysis-03.jpg,HOLD_LISTEN
+SFX031,Kính hiển vi điều chỉnh,assets/sound.py#synthesize,s,,,,,1.41,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT33,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX032,Tiếng đặt lọ mẫu,assets/sound.py#synthesize,s,,,,,0.94,48000,-19.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT09,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX033,Âm mở cơ cấu tàu minh họa,assets/sound.py#synthesize,s,,,,,2.1,48000,-15.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT37,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX034,Âm tín hiệu liên lạc mô phỏng,assets/sound.py#synthesize,s,,,,,2.1,48000,-20.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT35 VT40,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX035,Bầu không khí rừng cổ minh họa,assets/sound.py#synthesize,s,,,,,4.0,48000,-19.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT36 VT39,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX036,Nền sinh cảnh biển cổ minh họa,assets/sound.py#synthesize,s,,,,,4.2,48000,-18.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT19 VT23,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX037,Âm dẫn sang câu hỏi,assets/sound.py#synthesize,s,,,,,1.86,48000,-19.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT50,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX038,Âm nhấn phát hiện,assets/sound.py#synthesize,s,,,,,1.37,48000,-18.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT34,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX039,Chuyển chương nhẹ,assets/sound.py#synthesize,s,,,,,2.35,48000,-18.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,VT05,qa/SFX-analysis-04.jpg,HOLD_LISTEN
+SFX040,Âm kết tập,assets/sound.py#synthesize,s,,,,,3.1,48000,-19.0,Tạo thủ tục trong repo,docs/SOURCES.md,docs/LICENSES.md,"SFX tổng hợp, không phải chuyển âm dữ liệu",,,qa/SFX-analysis-04.jpg,HOLD_LISTEN

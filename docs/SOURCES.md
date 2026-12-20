@@ -1,0 +1,16 @@
+# Nguồn khoa học
+
+Excel gốc, sheet **Đề cương**, chứa liên kết tham khảo theo VT01–VT50. Tài liệu sau bổ sung mốc đối chiếu theo nhóm. Khung thử dùng hình tạo bằng mã, màu minh họa và đơn vị sân khấu quy ước, trừ nhãn vật lý có ghi đơn vị. Tất cả đồ thị mẫu được dựng độc lập với dữ liệu quan sát.
+
+| Nhóm | Nguồn tham khảo |
+|---|---|
+| PL, bề mặt và hệ hành tinh | [NASA Solar System](https://science.nasa.gov/solar-system/), [NASA Europa](https://science.nasa.gov/jupiter/moons/europa/), [NASA Enceladus](https://science.nasa.gov/saturn/moons/enceladus/), [NASA Exoplanets](https://science.nasa.gov/exoplanets/) |
+| AST, hố đen và thiên hà | [NASA Black Hole Anatomy](https://science.nasa.gov/universe/black-holes/anatomy/), [EHT](https://eventhorizontelescope.org/), [NASA M31](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/), [NASA Big Bang](https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/) |
+| EQ, hình học thiết bị | [NASA Missions](https://science.nasa.gov/missions/), [ESA Science](https://www.esa.int/Science_Exploration/Space_Science), [LIGO](https://www.ligo.caltech.edu/) |
+| BIO, các sơ đồ tế bào và phục dựng cổ sinh | [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e), [UCMP](https://ucmp.berkeley.edu/), [Smithsonian Human Origins](https://humanorigins.si.edu/evidence/human-fossils/species), [Smithsonian Ocean, whale evolution](https://ocean.si.edu/through-time/ocean-through-time/whales-giants-deep) |
+| GEO, mẫu và địa tầng | [USGS Geology](https://www.usgs.gov/programs/geology-and-ecology-of-national-parks), [International Commission on Stratigraphy](https://stratigraphy.org/chart), [NASA Solar System](https://science.nasa.gov/solar-system/) |
+| GFX, phép đo và sơ đồ | [NASA Exoplanet discovery](https://science.nasa.gov/exoplanets/how-we-find-and-characterize/), [LIGO](https://www.ligo.caltech.edu/), [NASA Eclipses](https://science.nasa.gov/eclipses/), [OpenStax Astronomy](https://openstax.org/details/books/astronomy-2e) |
+| FX và SC, hiện tượng | Các nguồn theo nhóm ở trên. Hạt, plasma, thấu kính, địa hình, sơ đồ và quỹ đạo dùng để minh họa trực quan. |
+| CAM và SFX | Camera thử trên mô hình tổng hợp. Âm thanh tổng hợp thủ tục, dùng như thiết kế âm thanh dựng phim hoặc foley trong môi trường phù hợp. |
+
+Ưu tiên VT01–VT06 dùng các nguồn ngay ở cột H của **Đề cương**. Các hướng cải tiến trong danh mục cần kiểm từng mệnh đề, tỷ lệ, thời điểm và quyền nguồn trước khi dựng bản phát hành. Các bề mặt ngoại hành tinh, Hành tinh thứ chín, LUCA, nội thất Europa/Enceladus và chuyển động thiên hà dùng giả định hoặc sơ đồ bổ trợ có nhãn.

@@ -25,3 +25,68 @@ Lệnh `python -m pipeline.studio batch SC --sheets qa`. Ánh xạ cho VT01–VT
 Đã sinh 40/40 WAV stereo PCM 48 kHz, kiểm FFprobe và đo true peak qua FFmpeg. Đã xem dạng sóng và phổ từng tệp, lưu bốn MP3 nghe thử kèm timecode. Phiên hiện tại không có đầu vào nghe để xác nhận chất âm bằng tai. Giữ trạng thái chờ nghe cho 40 SFX.
 
 Lệnh `python -m pipeline.studio batch CAM --sheets qa`, `python -m pipeline.media CAM --evidence qa` và `python -m pipeline.media SFX --evidence qa`. Bằng chứng nằm ở `qa/CAM-motion-*.jpg`, `qa/SFX-analysis-*.jpg` và `qa/SFX-listen-*.mp3`.
+
+## Ánh xạ tập và trạng thái
+
+Tất cả tập đang ở bước chuẩn bị phim trường.
+
+| Tập | Phút | Bối cảnh ưu tiên |
+|---|---:|---|
+| VT01 | 9 | SC001 SC057 |
+| VT02 | 9 | SC005 SC006 |
+| VT03 | 10 | SC016 SC017 |
+| VT04 | 9 | SC002 SC003 |
+| VT05 | 10 | SC006 SC007 SC050 |
+| VT06 | 10 | SC018 |
+| VT07 | 10 | SC009 SC044 |
+| VT08 | 9 | SC020 SC021 |
+| VT09 | 10 | SC058 SC079 |
+| VT10 | 10 | SC008 SC055 |
+| VT11 | 20 | SC001 SC057 |
+| VT12 | 17 | SC019 |
+| VT13 | 18 | SC030 SC038 |
+| VT14 | 16 | SC011 SC014 |
+| VT15 | 15 | SC022 SC066 SC084 |
+| VT16 | 19 | SC035 SC041 SC076 |
+| VT17 | 18 | SC042 SC045 |
+| VT18 | 19 | SC023 SC043 |
+| VT19 | 17 | SC034 SC041 |
+| VT20 | 20 | SC012 SC049 |
+| VT21 | 30 | SC043 |
+| VT22 | 34 | SC020 SC021 SC038 |
+| VT23 | 31 | SC032 SC041 |
+| VT24 | 31 | SC013 SC052 |
+| VT25 | 32 | SC045 SC086 |
+| VT26 | 33 | SC031 SC084 |
+| VT27 | 33 | SC004 |
+| VT28 | 32 | SC045 SC068 SC087 |
+| VT29 | 31 | SC033 SC041 |
+| VT30 | 35 | SC049 SC088 |
+| VT31 | 45 | SC002 SC006 SC047 |
+| VT32 | 42 | SC023 SC068 SC084 |
+| VT33 | 55 | SC029 SC048 SC069 |
+| VT34 | 44 | SC024 SC067 |
+| VT35 | 50 | SC042 SC083 SC088 |
+| VT36 | 50 | SC035 SC075 |
+| VT37 | 50 | SC015 SC059 |
+| VT38 | 55 | SC021 SC085 |
+| VT39 | 58 | SC036 SC048 SC078 |
+| VT40 | 60 | SC042 SC050 SC083 |
+| VT41 | 45 | SC025 |
+| VT42 | 50 | SC045 SC082 SC086 |
+| VT43 | 40 | SC014 SC058 |
+| VT44 | 48 | SC026 |
+| VT45 | 42 | SC027 |
+| VT46 | 55 | SC037 SC087 |
+| VT47 | 40 | SC043 |
+| VT48 | 52 | SC023 SC060 SC085 |
+| VT49 | 55 | SC010 SC011 SC012 |
+| VT50 | 60 | SC050 SC059 |
+
+## Tổng hợp QA nền móng
+
+Điểm tách theo kiểm tra kỹ thuật và duyệt nội dung. Bảng `MASTER_ASSET_QA.csv` chứa đủ 410 ID cùng tệp, bằng chứng, lỗi và kế hoạch nâng chất lượng. Đã duyệt ảnh/khung hình và xác nhận 370 mục hình ảnh ở mức 3–4/10. Với 40 SFX, mức kỹ thuật tạm là 3/10, đỉnh thực đo từ −21 đến −15 dBTP, điểm nghe cuối để trống. Điểm thị giác dựa trên ảnh thử và ba mốc clip, ưu tiên độ đọc và đúng chức năng hơn độ hoàn thiện.
+
+Benchmark CPU tại máy Cloud, một lần dựng SC001 1280 × 720 mất 1,55 giây, RAM đỉnh tiến trình khoảng 84 MiB. Clip QA dùng 400 × 224 ở 12 fps. `qa/technical.json` ghi thông số, thời gian, dấu vân tay đầu vào và SHA-256 từng bằng chứng.
+
+Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Andromeda, VT03 mặt cắt Europa, VT04 quỹ đạo S2, VT05 các kịch bản tương tác thiên hà và VT06 cột phun Enceladus. Sau sáu tập đầu, dùng ánh xạ có sẵn của cả 50 tập để chọn cảnh và mẫu dựng. Phần việc hiện tại chưa vào sản xuất tập dài.
