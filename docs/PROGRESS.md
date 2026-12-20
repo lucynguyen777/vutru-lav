@@ -215,3 +215,10 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -p test_vt44_45_qa.py -v`: 3/3 PASS. `python -m pipeline.upgrade_queue --limit 0`: **225/410 đạt bản thử**, **145 hình/camera chờ duyệt**, **40 âm thanh chờ nghe**.
 - Tiếp từ hàng đợi thật; không làm lại các mã trên, không phim, không đổi lịch đăng hay điểm nền.
 - Hồi quy đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q` 119/119 PASS; `git diff --check` sạch.
+
+### QA-T08 · Sao Diêm Vương và bối cảnh thủy nhiệt (5 mã)
+
+- Từ `0e48e40`: PL014, SC037, FX015, GEO030, BIO008 đạt 5/10 bản thử. Xem ảnh 1280×720 và kiểm ba mốc thử FX015, giải mã 48 khung. [Nguồn và hình](QA_VT45_46.md).
+- `python -m pipeline.upgrade_queue --limit 0`: **230/410 bản thử đạt**, **140 hình/camera còn chờ**, **40 SFX chờ nghe**. Không đổi điểm nền, Matrix, lịch đăng hoặc dựng phim.
+- Kế tiếp: kiểm QUEUED theo HEAD thật; mốc tiếp gồm SC060, AST002, SC010, AST012, GFX013.
+- Hồi quy đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q` 122/122 PASS. FX015: FFmpeg `-xerror` giải mã hết, FFprobe xác nhận 1280×720, 12 fps, 48 khung. `git diff --check` sạch.

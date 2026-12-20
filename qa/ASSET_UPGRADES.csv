@@ -224,3 +224,8 @@ FX008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/FX008.jpg,Cực quang và màu mi
 PL013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/PL013.jpg,Rãnh và hố không theo tọa độ quan sát,Thêm góc thứ hai nếu cần cho tập
 CAM030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/CAM030.jpg,Cả đầu và đích đều CGI,Thử dùng ảnh quan sát có quyền nếu sản xuất
 SC027,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt44-45/SC027.jpg,Đồng bằng và bề mặt không phải bản đồ,Đối chiếu hình học nếu cần mô phỏng chính xác
+PL014,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/PL014.jpg,Bề mặt CGI không theo bản đồ,Đối chiếu hướng sáng với cảnh liền kề
+SC037,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/SC037.jpg,Bố cục giả lập không phải địa điểm mẫu,Kiểm phân lớp khi ghép nguồn sáng khác
+FX015,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/FX015.jpg,Không mô phỏng động lực chất lưu định lượng,Kiểm hạt trên nền khác khi ghép
+GEO030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/GEO030.jpg,Màu không xác định khoáng vật,Thêm biến thể kích thước nếu tập yêu cầu
+BIO008,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/BIO008.jpg,Tái hiện ngoài không theo tỉ lệ,Thử cận hình thái nếu dùng nhân vật chính
