@@ -33,6 +33,8 @@ def fingerprint(key):
                 files.append('engine/camera.py')
         else:
             files.append(f'assets/{asset_modules[prefix]}.py')
+            if key=='AST007':
+                files.append('assets/m87.py')
             if prefix in ('EQ','GEO','FX'):
                 files.append('assets/space.py')
     digest = hashlib.sha256(key.encode())

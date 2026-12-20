@@ -14,6 +14,9 @@ SCIENCE_LABELS = {
     'AST035': 'Sơ đồ giả thuyết · Không quan sát trực tiếp',
     'BIO001': 'Giả thuyết về LUCA · Hình thái chưa biết',
     'SC001': 'Minh họa M87* · Không phải ảnh EHT',
+    'SC057': 'Hai minh họa khác nhau, không phải ảnh quan sát',
+    'EQ009': 'Cụm kính minh họa · Không phải bản dựng một trạm thật',
+    'CAM010': 'Orbit cụm kính minh họa · Điểm nhìn cố định',
     'SC050': 'Mô hình minh họa · Không dự báo xác suất',
     'CAM030': 'Ảnh thử tổng hợp → mô hình · Không phải ảnh quan sát',
 }
@@ -60,6 +63,37 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in ('AST007','SC001'):
+        from assets.m87 import overlay_ring
+        w,h=size
+        sky=Stage(size, eye=(.35,1.15,6.1),seed=74,backdrop='space',time=time)
+        factor=.245 if key=='SC001' else .262
+        im=overlay_ring(sky.image,w*.51,h*.405,min(w,h)*factor,phase=time*.45)
+        sky.image=im
+        sky.draw=ImageDraw.Draw(im)
+        if key=='SC001' and w>=640:
+            line=sky.draw
+            line.line((w*.526,h*.4,w*.61,h*.46,w*.71,h*.46),fill=(178,203,224),width=max(1,w//640))
+            line.text((w*.72,h*.436),'Bóng hố đen',font=font(w//51,True),fill=WHITE)
+        label(sky,key)
+        return im
+    if key=='SC057':
+        from assets.m87 import overlay_ring
+        w,h=size
+        sky=Stage(size,seed=392,backdrop='space',time=time)
+        left=Stage((w//2,h),seed=390,backdrop='space',time=time)
+        right=Stage((w-w//2,h),eye=(.45,2.4+1.42*time,6.9),seed=391,backdrop='space',time=time)
+        illustrative=overlay_ring(left.image,left.w*.50,h*.375,min(h,left.w)*.25)
+        sky.image.paste(illustrative,(0,0))
+        from assets.space import disk
+        disk(Prop(right),scale=1.01,jet=False,asymmetric=True)
+        right.finish()
+        sky.image.paste(right.image,(w//2,0))
+        sky.draw.line((w//2,h*.11,w//2,h*.76),fill=(46,81,109))
+        for x,title in ((w*.25,'Vòng sáng minh họa'),(w*.75,'Sơ đồ đĩa bồi tụ')):
+            sky.draw.text((x,h*.69),title,font=font(max(10,w//48)),fill=WHITE,anchor='mm')
+        label(sky,key)
+        return sky.image
     if prefix=='CAM':
         from engine.camera import camera_image
         from types import SimpleNamespace
@@ -73,6 +107,8 @@ def render(key, size=(448,252), time=.4):
         return stage.image
     backdrop = 'space' if prefix in ('PL','AST','FX') else 'lab'
     eye = (3.2, 2, 7.1)
+    if key=='EQ009':
+        eye = (2.6,1.72,6.85)
     if key in ('AST007','AST008','AST010','AST029','AST030'):
         eye = (.7,3.9,6.1)
     stage = Stage(size, eye=eye, seed=n+73, backdrop=backdrop, time=time)

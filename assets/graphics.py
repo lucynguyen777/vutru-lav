@@ -127,11 +127,16 @@ def diagram(b,n):
             b.text(x,.65,c,ICE)
         b.text(.50,.88,'Các mốc cách đều để dễ đọc' if n!=21 else 'Ví dụ đơn vị đo')
     elif n==3:
-        b.dot(.47,.46,.42,GOLD)
-        b.dot(.47,.46,.29,(9,15,29))
-        b.line([(.49,.44),(.68,.26),(.77,.26)],ICE)
-        b.text(.80,.20,'Bóng')
-        b.text(.24,.87,'Vùng phát xạ sáng',GOLD)
+        # Qualitative brightness profile: not an angular diameter measurement.
+        cx, cy = .34, .47
+        for j in range(8):
+            b.dot(cx,cy,.38-j*.014,tone(GOLD,.31+j*.08))
+        b.dot(cx,cy,.26,(10,16,29))
+        b.line([(.345,.46),(.475,.28),(.59,.28)],ICE,width=2)
+        b.text(.615,.28,'Bóng hố đen',ICE,anchor='lm')
+        b.line([(.43,.655),(.51,.75),(.59,.75)],GOLD,width=2)
+        b.text(.615,.75,'Vùng phát xạ sáng',GOLD,anchor='lm')
+        b.text(.50,.99,'Sơ đồ minh họa; không biểu diễn rìa chân trời sự kiện',WHITE)
     elif n==4:
         circle(b,.48,.47,.30,.34,ICE)
         b.dot(.66,.48,.073,(9,15,29),GOLD)

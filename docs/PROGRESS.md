@@ -90,3 +90,11 @@ Tất cả tập đang ở bước chuẩn bị phim trường.
 Benchmark CPU tại máy Cloud, một lần dựng SC001 1280 × 720 mất 1,55 giây, RAM đỉnh tiến trình khoảng 84 MiB. Clip QA dùng 400 × 224 ở 12 fps. `qa/technical.json` ghi thông số, thời gian, dấu vân tay đầu vào và SHA-256 từng bằng chứng.
 
 Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Andromeda, VT03 mặt cắt Europa, VT04 quỹ đạo S2, VT05 các kịch bản tương tác thiên hà và VT06 cột phun Enceladus. Sau sáu tập đầu, dùng ánh xạ có sẵn của cả 50 tập để chọn cảnh và mẫu dựng. Phần việc hiện tại chưa vào sản xuất tập dài.
+
+## QA-T05 · Nâng tài sản, không sản xuất phim
+
+- Chỉ thị mới nhất: nâng dần đủ 410 mã lên ≥5/10; ưu tiên camera và ánh sáng. Không làm phim, không viết thêm lời dẫn, không đăng YouTube. Nhánh asset-qa-410 tách từ foundation-410, không chứa mã/tệp sản xuất tập.
+- Đã render và mở ảnh AST007, SC001, GFX003, EQ009, SC057. Đã mở ba mốc CAM010, chạy FFmpeg decode toàn clip kiểm và xác minh camera di chuyển thật quanh cụm kính. Clip QA 120 khung/10 giây/12 fps, không phải phim. Trạng thái 6/410 đã chấm 5/10 ở mức thử; 404 chưa đạt mốc mới, gồm 40 SFX chờ duyệt nghe. Giữ nguyên bảng gốc.
+- Hình EQ009 phân biệt chảo thu, chân đỡ, cụm thu và bệ; không tự nhận tái hiện trạm có thật. SC057 là hai minh họa khác nhau, không phải phép chiếu vật lý cùng một quan sát.
+- Lệnh kiểm: `python -m pipeline.upgrade_queue --json build/asset-queue.json`; `python -m pipeline.studio render <ID> --width 1280`; `python -m pipeline.media CAM --id 10`; `python -m unittest discover -s tests -v`. Bằng chứng và điểm trong qa/ASSET_UPGRADES.csv.
+- Tiếp lô SC005, SC006, AST015, GFX001; ưu tiên chiều sâu thiên hà Andromeda, tương phản màn hình nhỏ và bố cục khoảng cách ánh sáng. SFX001 chỉ nâng khi có thể nghe bản thực; báo HOLD thay cho đoán.

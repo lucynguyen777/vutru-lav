@@ -1,0 +1,7 @@
+id,foundation_score,review_score,status,evidence,limitation,next_step
+AST007,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-M87-before-after.jpg,Vòng sáng giả lập không phải dữ liệu EHT,Đối chiếu tư liệu quan sát có quyền sử dụng
+SC001,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-M87-before-after.jpg,Hình tĩnh minh họa không phải mô phỏng định lượng,Kiểm chi tiết chỉ dẫn trên thiết bị di động
+GFX003,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-GFX003.jpg,Sơ đồ định tính không biểu diễn rìa chân trời sự kiện,Kiểm vùng an toàn khi đưa vào đoạn có phụ đề
+EQ009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-asset-batch02.jpg,Hình học minh họa không phải bản dựng một đài thật,Thêm chi tiết cấu trúc và vật liệu ở mốc cao hơn
+SC057,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-asset-batch02.jpg,Hai panel định tính không phải hai góc của cùng phép đo,So sánh mô hình nguồn khi cần định lượng
+CAM010,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT01-asset-batch02.jpg,Đã so ba mốc và kiểm quỹ đạo 120 khung ở cấu hình proof,Kiểm lại vùng an toàn khi đổi chủ thể và 1080p

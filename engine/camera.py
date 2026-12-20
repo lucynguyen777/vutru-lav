@@ -44,7 +44,7 @@ def pose(n, time):
         7:Pose((1.28,1.21,4.52+3.68*u),(-.12,0,0),38),
         8:Pose((-2.5+4.8*u,1.36,6.12),(.0,-.10,.1),38),
         9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
-        10:Pose((5.9*sin(a),1.56,5.9*cos(a)),(0,0,0),38),
+        10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
         11:Pose((5.2*sin(a),2.61+1.44*sin(a),5.2*cos(a)),(0,0,0),38),
         12:Pose((0,5.5*sin(.22+2.52*u),5.5*cos(.22+2.52*u)),(0,0,0),37,up=(1,0,0)),
         13:Pose((mx+2.31,my+1.13,mz+4.16),(mx,my,mz),37),
@@ -86,7 +86,9 @@ def camera_stage(n,time,size,view=None):
     if n==28:
         diagram(Board(s.image),20)
         return s
-    if n in (4,5):
+    if n==10:
+        hardware(Prop(s),9)
+    elif n in (4,5):
         biology(Prop(s,(-.70,-.22,.46),.68),30 if n==5 else 33)
         sample(Prop(s,(.93,-.35,-.32),.61),34)
     elif n in (2,13,14,27):

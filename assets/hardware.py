@@ -133,14 +133,30 @@ def hardware(p,n):
             tube(p,0,0,-.38+j*.29,-.29+j*.29,.49,GOLD)
 
 
+def radio_array_platform(p):
+    # Three illustrative elements, not the geographical EHT station layout.
+    p.box((0,-1.025,-.1),(4.0,.16,2.9),(23,38,58))
+    for x,z in [(-1.55,1.18),(1.55,1.18),(-1.55,-1.36),(1.55,-1.36)]:
+        p.box((x,-.87,z),(.22,.19,.22),SLATE)
+        p.dot((x,-.752,z),.047,GOLD)
+    for x,y,z,r in ((0,.24,.18,.97),(-1.32,-.06,-.68,.48),(1.32,-.06,-.68,.48)):
+        p.box((x,-.87,z-.27),(.6*r,.19,1.08*r),SLATE)
+        for side in (-1,1):
+            p.line([(x+side*.33*r,-.83,z-.20),(x+side*.22*r,y-.19*r,z-.47*r)],
+                   (83,111,140),4)
+        tube(p,x,y-.13*r,z-.72*r,z-.42*r,.25*r,(145,168,184))
+        dish(p,x,y,z,r,(197,221,235))
+        p.dot((x,y,z+.35*r),.07*r,GOLD)
+    for x in (-1.52,1.52):
+        p.line([(x,-.94,-1.45),(x,-.94,1.33)],(77,113,153),1)
+
+
 def instrument(p,n):
-    if n in (9,12):
+    if n==9:
+        radio_array_platform(p)
+    elif n==12:
         p.box((0,-.61,-.27),(.75,.88,.54),SLATE)
-        dish(p,0,.22,.13,1.05 if n==12 else 1.02)
-        if n==9:
-            for x,z in ((-1.24,-.67),(1.15,-.86)):
-                p.box((x,-.62,z),(.31,.55,.38),SLATE)
-                dish(p,x,-.15,z+.14,.42)
+        dish(p,0,.22,.13,1.05)
     elif n==10:
         p.box((0,-.61,0),(2.17,.66,1.45),SLATE)
         p.sphere((0,.01,0),.95,((72,88,109),(192,217,224)),'rock',10,flatten=.65)
