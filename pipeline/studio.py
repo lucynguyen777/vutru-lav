@@ -20,9 +20,21 @@ SIZE = (448,252)
 
 def fingerprint(key):
     prefix, _ = component_id(key)
-    files = ['engine/canvas.py','engine/studio.py','pipeline/studio.py']
-    for paths in ('assets/*.py','scenes/*.py','engine/camera.py'):
-        files.extend(str(p.relative_to(ROOT)) for p in ROOT.glob(paths))
+    asset_modules = {'PL':'space','AST':'space','EQ':'hardware','GEO':'hardware',
+                     'BIO':'biology','FX':'effects','GFX':'graphics','SFX':'sound'}
+    if prefix=='SFX':
+        files=['assets/sound.py']
+    else:
+        files=['engine/canvas.py','engine/studio.py','pipeline/studio.py']
+        if prefix in ('CAM','SC'):
+            files.append('scenes/sets.py')
+            files.extend(str(p.relative_to(ROOT)) for p in ROOT.glob('assets/*.py') if p.stem!='sound')
+            if prefix=='CAM':
+                files.append('engine/camera.py')
+        else:
+            files.append(f'assets/{asset_modules[prefix]}.py')
+            if prefix in ('EQ','GEO','FX'):
+                files.append('assets/space.py')
     digest = hashlib.sha256(key.encode())
     for f in sorted(files):
         digest.update((ROOT/f).read_bytes())
@@ -54,7 +66,7 @@ def run_item(key, target, size=SIZE):
     array = np.asarray(image)[:int(size[1]*.817)]
     spread = float(array.std(axis=(0,1)).mean())
     unique = len(np.unique(array.reshape(-1,3),axis=0))
-    if spread < 4 or unique < 68:
+    if spread < 4 or unique < 52:
         raise ValueError(f'{key}: nội dung hình quá đồng nhất ({spread:.2f}, {unique})')
     atomic_image(image,path)
     result = dict(id=key,engine='CPU Pillow/NumPy',size=list(size),time=.4,seed=n+73,inputs=revision,

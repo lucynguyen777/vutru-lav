@@ -1,5 +1,6 @@
 """Public rendering entry point for a named asset, scene, or camera."""
 import re
+from PIL import ImageDraw
 from engine.canvas import Stage, Prop, WHITE, ICE, font
 from pipeline.inventory import inventory
 
@@ -59,6 +60,12 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if prefix=='CAM':
+        from engine.camera import camera_image
+        from types import SimpleNamespace
+        im=camera_image(n,time,size)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if prefix=='SC':
         from scenes.sets import stage_for, draw_set
         stage=draw_set(stage_for(n,size,time),n)

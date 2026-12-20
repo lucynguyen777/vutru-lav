@@ -163,11 +163,14 @@ def astro(p, n):
         if n==28:
             star(p,(-1.35,.42,.1),.42,ICE,21)
     elif n==9:
-        sep=1.15-.43*p.time
-        disk(p,(-sep,.05,.1),.66)
-        disk(p,(sep,-.05,-.1),.55)
+        if p.time<.69:
+            sep=1.15-.86*p.time/.69
+            disk(p,(-sep,.05,.1),.66)
+            disk(p,(sep,-.05,-.1),.55)
+        else:
+            disk(p,scale=.76+.20*(p.time-.69)/.31)
         for r in (1.60,1.85,2.1):
-            p.line(ellipse_path(r),tone(PINK,.46),1)
+            p.line(ellipse_path(r+.34*p.time),tone(PINK,.46),1)
     elif n in (11,12,21):
         for j in range(4):
             a=j*TAU/4
@@ -182,7 +185,7 @@ def astro(p, n):
             for q in ((-.95,-.42,.3),(.6,.75,-.1),(.72,-.35,.4)):
                 p.dot(q,.068,ICE)
     elif n in (14,15,34):
-        galaxy(p,arms=4 if n==14 else 2,count=430 if n==34 else 1150,tilt=.34 if n==15 else .64,
+        galaxy(p,arms=4 if n==14 else 2,count=430 if n==34 else 1150,tilt=.57 if n==15 else .64,
                bulge=.27 if n==15 else .14,color=PINK if n==34 else ICE)
         if n==14:
             p.line([(-.42,0,0),(.42,0,0)],GOLD,5)
