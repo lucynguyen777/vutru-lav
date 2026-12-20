@@ -132,3 +132,22 @@ BIO020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Cá voi khái q
 GEO013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Khay xương và vạch tỷ lệ minh họa không phải vật thật,Thêm đo chuẩn nếu có mẫu công khai
 GFX016,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Sơ đồ xương định tính không theo tỷ lệ,Tối ưu lại nhãn khi có khung hình tập
 SC034,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Bốn ô không ngụ ý một dòng tổ tiên trực tiếp,Thêm bối cảnh theo địa tầng khi có tập thật
+SC035,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-22-exhibit.jpg,"Cảnh bãi bồi và Triceratops dựng thủ tục, không mô phỏng hiện trường",Thêm chi tiết thực vật có nguồn
+SC041,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-22-exhibit.jpg,"Trưng bày sọ 3D hư cấu, không phải ảnh hiện vật",Tăng cấu trúc bên trong sọ khi dựng cận
+BIO053,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-22-exhibit.jpg,"Màu da giả lập, kiểm hai sừng mắt và sừng mũi riêng",Bổ sung biến thể hình thể khi đủ nguồn
+CAM026,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-22-exhibit.jpg,"Tilt máy đứng nguyên, 96 khung giải mã đủ",Kiểm vùng nhãn khi ghép màn dọc
+GEO033,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-22-exhibit.jpg,"Đạo cụ máy phổ phản xạ, không phải thiết bị thật",Thêm nhãn đơn vị khi dùng dữ liệu
+GFX035,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT16-22-exhibit.jpg,"Ví dụ phân biệt quan sát, giả thuyết và kiểm chứng",Giữ cảnh báo hỗn hợp và sai số
+CAM012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT24-neutron-stars.jpg,"Orbit cực có mở ba khung, không phải góc quan sát thật",Kiểm cắt dải minh họa theo khung dọc
+SC013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT24-neutron-stars.jpg,"Chùm quét minh họa như đèn hải đăng, không suy ra chu kỳ thật",Kiểm vùng nhãn ở kích thước nhỏ
+SC052,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT24-neutron-stars.jpg,"Đường trường minh họa, không theo đo đạc",Đối chiếu nhãn trục từ trường
+AST006,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT24-neutron-stars.jpg,"Sao neutron trình bày định tính, không suy kích thước/màu vật lý",Tách chú giải khi xuất ảnh
+AST026,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT24-neutron-stars.jpg,"Magnetar dạng minh họa, không dùng để đo cường độ",Ghi rõ màu tượng trưng
+SC086,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT25-transit-review.jpg,Vị trí hành tinh đồng bộ đường cong sáng sinh mã,Không suy độ sâu thực trên ngoại hành tinh bất kỳ
+EQ014,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT25-transit-review.jpg,"Quang trắc CCD dạng cắt bổ, không phải thiết kế phần cứng",Kiểm chú thích các bộ phận
+GFX009,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT25-transit-review.jpg,Đồ thị ánh sáng chuẩn hóa với ví dụ độ sụt tổng hợp,Ghi rõ trục/tỷ lệ và nguồn
+BIO010,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Dáng dẹt và gờ phục dựng không phải ảnh mẫu thật,Thêm đối chiếu ảnh dấu hóa thạch có quyền dùng
+BIO011,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Chi tiết bề mặt và trạng thái dựng đứng chỉ minh họa,Thêm biến thể dấu in mặt bên
+BIO012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Không khẳng định vỏ hóa khoáng hoặc phân loại ngành,Cải thiện độ nổi ở ảnh cận
+GEO012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Hai biến thể vây chi Devon không phải mẫu trưng bày,Chỉ dùng riêng khi bối cảnh đúng thời kỳ
+SC032,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT23-ediacara-forms.jpg,Cảnh tổng hợp không phải địa điểm hay tầng đá thật,Thêm biến thể theo địa tầng có nguồn khi cần

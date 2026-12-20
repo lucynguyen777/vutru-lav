@@ -127,7 +127,10 @@ def light_travel_board(b):
 
 
 def diagram(b,n):
-    if n in (9,10,17,18,20,33,34):
+    if n==9:
+        from assets.transit_vt25_qa import embed_curve
+        embed_curve(b)
+    elif n in (10,17,18,20,33,34):
         chart(b,n)
     elif n==1:
         light_travel_board(b)

@@ -36,6 +36,9 @@ def cassini_flyby(u):
 
 
 def pose(n, time):
+    if n==12:
+        from assets.neutron_vt24_qa import polar_pose
+        return Pose(*polar_pose(time))
     if n==16:
         from assets.stellar_hole_qa import fly_pose
         eye,target,fov,near,far=fly_pose(time)
@@ -76,7 +79,6 @@ def pose(n, time):
         9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
         10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
         11:Pose((6.3*sin(a),2.65+1.30*sin(a),6.3*cos(a)),(0,.31,0),39),
-        12:Pose((0,5.5*sin(.22+2.52*u),5.5*cos(.22+2.52*u)),(0,0,0),37,up=(1,0,0)),
         13:Pose((cx+1.05-.40*u,cy+.72,cz+5.28),(cx-.52,cy+.16,cz-.35),38),
         15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
         17:Pose((1.30-1.14*u,2.0-1.63*u,8.40-5.50*u),(0,-.13,0),39),
@@ -85,7 +87,7 @@ def pose(n, time):
         22:Pose((4.24,.47,5.01),(0,-.13,0),39),
         24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
         25:Pose((.0,1.28,6.10),(-1.48+2.83*u,.01,.18),43),
-        26:Pose((.0,1.18,6.10),(.0,-1.02+2.16*u,0),43),
+        26:Pose((-2.7,1.62,6.40),(-.54,-.29+.78*u,0),42),
         27:Pose((mx-1.68,my+.76,mz+4.48),(mx,my,mz),37),
         28:Pose((0,0,6),(0,0,0),39),
         29:Pose((2.99,2.69,6.59),(0,0,0),45),
@@ -111,6 +113,9 @@ def camera_stage(n,time,size,view=None):
         from assets.titan_atmosphere_qa import horizon_stage
         return horizon_stage(size,time,view)
     q=view or pose(n,time)
+    if n==26:
+        from assets.exhibit_vt16_22 import gallery
+        return gallery(size,time,q)
     if n==18:
         from assets.mars_vt08_qa import ascent_stage
         return ascent_stage(size,time,view)
@@ -127,7 +132,7 @@ def camera_stage(n,time,size,view=None):
         samples(Prop(s))
         s.finish()
         return s
-    style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
+    style='board' if n==28 else ('ice' if n in (16,22,23) else 'space')
     s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
             seed=900+n,backdrop=style,time=time)
     if n==21:
@@ -191,11 +196,11 @@ def camera_stage(n,time,size,view=None):
                 rubble(Prop(s),(x,-.36,z),.52,((76,87,107),(145,166,182)),4+j)
         planet(Prop(s,(.02,.38,-2.8),.77),9)
     else:
-        if n in (22,23,26):
+        if n in (22,23):
             terrain(s,style,n)
         planet(Prop(s,(-.67,-.08,.63),.62),10)
         hardware(Prop(s,(.82,.05,-.25),.66),3)
-        if n in (3,15,21,22,23,25,26):
+        if n in (3,15,21,22,23,25):
             for j in range(5):
                 p=Prop(s,((j-2)*.64,-.51,-.91+.18*cos(j*2)),.17+.065*(j%3))
                 planet(p,15 if j%2 else 27)
@@ -212,6 +217,9 @@ def camera_stage(n,time,size,view=None):
 
 
 def camera_image(n,time,size):
+    if n==12:
+        from assets.neutron_vt24_qa import neutron_image
+        return neutron_image("CAM012",size,time)
     if n==16:
         from assets.stellar_hole_qa import stellar_hole_image
         return stellar_hole_image('CAM016',size,time)

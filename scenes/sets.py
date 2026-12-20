@@ -182,6 +182,9 @@ def terrain(stage, style, n):
 
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
+    if n==32:
+        from assets.ediacara_vt23_qa import scene_stage
+        return scene_stage(size,time,eye,target,fov,up,near,far)
     if n==42:
         from assets.spectra_vt17_qa import room_stage
         return room_stage(size,time,eye,target,fov,up,near,far)
@@ -219,6 +222,9 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 
 
 def draw_set(stage,n):
+    if n==32:
+        from assets.ediacara_vt23_qa import populate as populate_ediacara
+        return populate_ediacara(stage)
     if n==34:
         from assets.whale_vt19_qa import evolution_scene
         return evolution_scene(stage)
@@ -232,6 +238,9 @@ def draw_set(stage,n):
         return stage
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
+    if n==86:
+        from assets.transit_vt25_qa import compare_stage
+        return compare_stage(stage)
     if n in (22,66,84):
         from assets.venus_mercury_qa import venus_cloud_limb, mercury_crater_stage, temperature_board
         return {22:venus_cloud_limb,66:mercury_crater_stage,84:temperature_board}[n](stage)

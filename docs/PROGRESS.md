@@ -164,3 +164,11 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - SC012, AST011, SC049, GFX033: mặt sóng nở, tàn dư dạng sợi, minh họa sai số và bảng phân biệt quan sát được mô tả từ NASA với hình tổng hợp. Bằng chứng `qa/VT20-supernova.jpg`.
 - GFX018, PL009, GFX024: đồ thị Hubble–Lemaître với điểm tổng hợp, Mặt Trăng với đồng bằng bazan minh họa, và bốn mốc pha kèm điều kiện nhật thực. Bằng chứng `qa/VT20-21-moon-hubble.jpg`.
 - **133/410 mã đạt bản thử từ 5/10**; còn **237 mã hình/camera đánh giá tiếp**, **40 âm thanh chờ nghe**. Không đổi bảng điểm gốc và không đưa clip QA lên repo. Không dựng phim, không đặt lịch.
+
+### QA-T05 · Lô hóa thạch, sao neutron và đo quá cảnh (19 mã)
+
+- **SC035, SC041, BIO053, CAM026, GEO033, GFX035:** dựng Triceratops, phòng trưng bày sọ, góc ngẩng từ bệ trưng bày, đạo cụ máy đọc phổ và bảng kiểm chứng. Kiểm hai sừng mắt và sừng mũi riêng; hình làm bằng mã, không phải ảnh hiện vật hoặc kết quả đo. Bằng chứng `qa/VT16-22-exhibit.jpg`.
+- **SC032, GEO012, BIO010–BIO012:** biển Ediacara và ba nhóm hình thể đã phục dựng; đặt mẫu vây/chi Devon riêng, không trộn thời kỳ. Đã mở ảnh 720p và mô tả giới hạn kiến thức. Bằng chứng `qa/VT23-ediacara-forms.jpg`.
+- **CAM012, SC013, SC052, AST006, AST026:** orbit cực, chùm quét pulsar, trường từ và magnetar minh họa. Đã mở ba khung camera, kiểm toàn bộ clip QA. Bằng chứng `qa/VT24-neutron-stars.jpg`.
+- **SC086, EQ014, GFX009:** vị trí đĩa hành tinh và đồ thị độ sáng chạy đồng bộ; cắt bổ thiết bị quang trắc minh họa. Không lấy dữ liệu thật hoặc bản vẽ kết cấu. Bằng chứng `qa/VT25-transit-review.jpg`.
+- **152/410 mã đạt bản thử từ 5/10**; còn **218 mã hình/camera** và **40 âm thanh chờ nghe**. Giữ bảng điểm gốc; không làm phim, không đặt lịch, không commit clip kiểm thử.

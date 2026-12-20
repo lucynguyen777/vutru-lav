@@ -49,6 +49,14 @@ def fingerprint(key):
                 files.append('assets/enceladus_qa.py')
             if key in ('AST018','AST019','GFX002'):
                 files.append('assets/early_universe_qa.py')
+            if key in ('GEO012','BIO010','BIO011','BIO012'):
+                files.append('assets/ediacara_vt23_qa.py')
+            if key in ('AST006','AST026'):
+                files.append('assets/neutron_vt24_qa.py')
+            if key in ('EQ014','GFX009'):
+                files.extend(['assets/transit_vt25_qa.py','assets/space_gear_qa.py'])
+            if key in ('BIO053','GEO033','GFX035'):
+                files.append('assets/exhibit_vt16_22.py')
             if key in ('PL018','PL019','PL020','PL021','PL022'):
                 files.extend(['assets/trappist_outer_qa.py','assets/trappist_qa.py','assets/stellar_views.py'])
             if key in ('GEO013','GFX016','BIO017','BIO018','BIO019','BIO020'):

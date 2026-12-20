@@ -48,6 +48,15 @@ from assets.whale_vt19_qa import (LABELS as WHALE19_LABELS, BUILDS as WHALE19_BU
     contrast_modern as whale_contrast, compare_limb as whale_limbs)
 from assets.supernova_vt20_qa import LABELS as SN_LABELS, supernova_image
 
+from assets.exhibit_vt16_22 import (LABELS as EXHIBIT_LABELS, exhibit_stage,
+                                     triceratops, spectrometer)
+
+from assets.ediacara_vt23_qa import (LABELS as EDIACARA23_LABELS, BUILDS as EDIACARA23_BUILDERS,
+    fossil_comparison as ediacara_fossil_variants, plate as ediacara_plate)
+from assets.neutron_vt24_qa import LABELS as NEUTRON_LABELS, neutron_image
+from assets.transit_vt25_qa import (LABELS as TRANSIT25_LABELS, curve_stage as transit_curve,
+    hardware_stage as transit_hardware, draw_photometer)
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -59,6 +68,10 @@ SCIENCE_LABELS = {
     **STELLAR_LABELS,
     **TRAPPIST_LABELS,
     **MOON_HUBBLE_LABELS,
+    **EXHIBIT_LABELS,
+    **EDIACARA23_LABELS,
+    **NEUTRON_LABELS,
+    **TRANSIT25_LABELS,
     **TRAPPIST_OUTER_LABELS,
     **WHALE19_LABELS,
     **SN_LABELS,
@@ -130,7 +143,17 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if prefix=='BIO' and number in WHALE19_BUILDERS:
+    if prefix=='BIO' and number in EDIACARA23_BUILDERS:
+        EDIACARA23_BUILDERS[number](prop)
+    elif (prefix,number)==('GEO',12):
+        ediacara_fossil_variants(prop)
+    elif (prefix,number)==('EQ',14):
+        draw_photometer(prop)
+    elif (prefix,number)==('BIO',53):
+        triceratops(prop)
+    elif (prefix,number)==('GEO',33):
+        spectrometer(prop)
+    elif prefix=='BIO' and number in WHALE19_BUILDERS:
         WHALE19_BUILDERS[number](prop)
     elif (prefix,number)==('GEO',13):
         whale_fossil_tray(prop)
@@ -180,6 +203,26 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in NEUTRON_LABELS:
+        im=neutron_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key=='EQ014':
+        stage=transit_hardware(size,time)
+        label(stage,key)
+        return stage.image
+    if key=='GFX009':
+        stage=transit_curve(Stage(size,seed=2509,backdrop='board',time=time))
+        label(stage,key)
+        return stage.image
+    if (prefix=='BIO' and n in EDIACARA23_BUILDERS) or key=='GEO012':
+        stage=ediacara_plate(key,size,time)
+        label(stage,key)
+        return stage.image
+    if key in EXHIBIT_LABELS and prefix!='CAM':
+        stage=exhibit_stage(key,size,time)
+        label(stage,key)
+        return stage.image
     if key in SN_LABELS or key=='GFX016':
         im=supernova_image(key,size,time) if key in SN_LABELS else whale_limbs(size)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
