@@ -229,3 +229,8 @@ SC037,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/SC037.jpg,Bố cục giả lập 
 FX015,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/FX015.jpg,Không mô phỏng động lực chất lưu định lượng,Kiểm hạt trên nền khác khi ghép
 GEO030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/GEO030.jpg,Màu không xác định khoáng vật,Thêm biến thể kích thước nếu tập yêu cầu
 BIO008,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt45-46/BIO008.jpg,Tái hiện ngoài không theo tỉ lệ,Thử cận hình thái nếu dùng nhân vật chính
+SC060,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/SC060.jpg,Hệ sao và quỹ đạo định tính,Rà lề nếu cần bản dọc
+AST002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/AST002.jpg,Bề mặt sao cách điệu không có dữ liệu đo,So với nguồn nếu thêm dải phổ
+SC010,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/SC010.jpg,Các sao trẻ là biểu trưng nhất quán,Giữ đường chú thích khi đổi góc
+AST012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/AST012.jpg,Không biểu thị dải bước sóng hoặc mật độ,Thêm ghi chú nếu dùng bên cạnh ảnh thật
+GFX013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt47-50/GFX013.jpg,Ví dụ định tính không thể hiện tỷ lệ,Rà bố cục riêng nếu chuyển khung dọc

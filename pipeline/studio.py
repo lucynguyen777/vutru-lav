@@ -26,6 +26,8 @@ def fingerprint(key):
         files=['assets/sound.py']
     else:
         files=['engine/canvas.py','engine/studio.py','pipeline/studio.py']
+        if key in ('SC060','AST002','SC010','AST012','GFX013'):
+            files.append('assets/vt47_50_qa.py')
         if key in ('PL014','SC037','FX015','GEO030','BIO008'):
             files.extend(['assets/vt45_46_qa.py','assets/vt44_45_qa.py'])
         if key in ('SC026','FX008','PL013','CAM030','SC027'):

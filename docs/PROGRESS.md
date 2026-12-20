@@ -222,3 +222,10 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - `python -m pipeline.upgrade_queue --limit 0`: **230/410 bản thử đạt**, **140 hình/camera còn chờ**, **40 SFX chờ nghe**. Không đổi điểm nền, Matrix, lịch đăng hoặc dựng phim.
 - Kế tiếp: kiểm QUEUED theo HEAD thật; mốc tiếp gồm SC060, AST002, SC010, AST012, GFX013.
 - Hồi quy đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q` 122/122 PASS. FX015: FFmpeg `-xerror` giải mã hết, FFprobe xác nhận 1280×720, 12 fps, 48 khung. `git diff --check` sạch.
+
+### QA-T09 · Sao lùn đỏ, tinh vân và nguyên tố (5 mã)
+
+- Từ `5a9aee8`: SC060, AST002, SC010, AST012, GFX013 đạt 5/10 bản thử. Đã xem 5 ảnh 1280×720; chỉnh quỹ đạo có lớp trước/sau để không vẽ xuyên toàn bộ đĩa sao. [Nguồn và ảnh QA](QA_VT47_50.md).
+- `python -m pipeline.upgrade_queue --limit 0`: **235/410 bản thử đạt**, còn **135 hình/camera chờ duyệt** và **40 SFX chờ nghe**. Không đổi Matrix, điểm nền hoặc xuất bản.
+- Kế tiếp ưu tiên các mã camera còn QUEUED, kiểm chuỗi thật khi chấm.
+- Hồi quy đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q` 125/125 PASS. `git diff --check` sạch.

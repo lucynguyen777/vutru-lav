@@ -87,6 +87,8 @@ from assets.vt44_45_qa import LABELS as LABELS_4445, outer_image
 
 from assets.vt45_46_qa import TITLES as TITLES_4546, preview as preview_4546
 
+from assets.vt47_50_qa import TITLES as TITLES_4750, preview as preview_4750
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **ATM_LIMB_LABELS,
@@ -259,6 +261,8 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in TITLES_4750:
+        return preview_4750(key,size,time)
     if key in TITLES_4546:
         return preview_4546(key, size, time)
     if key in LABELS_4445:
