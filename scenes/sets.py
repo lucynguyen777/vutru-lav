@@ -183,6 +183,9 @@ def terrain(stage, style, n):
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
     recipe=SETS[n-1]
+    if n in (30,38):
+        from assets.geology_vt13_qa import geology_scene
+        return geology_scene(n,size,time,eye,target,fov,up,near,far)
     if n in (58,79):
         from assets.bennu_qa import bennu_camera
         default_eye,default_target,default_fov,backdrop=bennu_camera(f'SC{n:03}',time)
@@ -208,6 +211,9 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 def draw_set(stage,n):
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
+    if n in (30,38):
+        from assets.geology_vt13_qa import populate_scene as populate_geology_scene
+        return populate_geology_scene(stage,n)
     if n in (58,79):
         from assets.bennu_qa import populate_bennu
         return populate_bennu(f'SC{n:03}',stage)

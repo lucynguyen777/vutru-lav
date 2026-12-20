@@ -138,3 +138,13 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Bảng dữ liệu CAM028 giữ góc cố định. SC019 và FX012 minh họa bờ hồ hydrocarbon và hai trạng thái mưa methane trên Titan. Đã xem ảnh và kiểm nền ổn định; bằng chứng `qa/VT12-titan-rain.jpg`.
 - Tích hợp: 34/34 kiểm thử đạt. Tạo clip QA cho CAM004/018/028/029 và giải mã đủ 84/144/72/96 khung ở 12 fps không lỗi. Không commit clip. `git diff --check` sạch.
 - **77/410 mã đạt mức thử từ 5/10**; còn **293 mã hình/camera cần nâng**, **40 âm thanh chờ duyệt nghe**. Giữ nguyên bảng điểm nền, chỉ cập nhật sổ nâng cấp. Tiếp CAM016, AST028, CAM023, FX011, GEO006. Không làm phim, không đặt lịch.
+
+### QA-T05 · Lô hố đen, Titan, địa tầng và tiến hóa sao (17 mã)
+
+- AST028/CAM016: đĩa bồi tụ có che khuất chiều sâu, đường bay góc máy có biên an toàn. Không phải ảnh hố đen thật hoặc phép dò tia tương đối tính. Bằng chứng `qa/VT11-stellar-hole.jpg`.
+- CAM023, FX011 và GEO006: góc ngang giữ đường chân trời, mây có chuyển động và mặt cắt cát xiên giả lập; không quy màu/thành phần từ mẫu thật. Bằng chứng `qa/VT12-Titan-weather-review.jpg`.
+- CAM020, SC030, SC038, GEO009 và GFX014: góc trượt dọc địa tầng và minh họa đá phân lớp, stromatolite, phòng mẫu và thang thời gian địa chất. Không phải hiện trường hoặc quy trình làm thí nghiệm. Bằng chứng `qa/VT13-strata-workflow.jpg` và `qa/VT13-14-stellar-geology.jpg`.
+- CAM017, SC011, SC014, AST001, AST004, AST005, GFX012: ghép được ảnh quang cầu, sao khổng lồ đỏ, lõi sao lùn trắng, vòng đời sao giống Mặt Trời và sơ đồ tám quỹ đạo. CAMERA tiến vào một chủ thể với FOV giữ nguyên; đã chỉnh khung để Mặt Trời không lấn dải chữ khi cận. Bằng chứng `qa/VT14-solar-dolly.jpg` và `qa/VT13-14-stellar-geology.jpg`.
+- **94/410 đạt mức thử từ 5/10**, còn **276 mã hình/camera cần nâng** và **40 âm thanh chờ duyệt nghe**. Sổ gốc không đổi; cập nhật qa/ASSET_UPGRADES.csv. Không làm phim, không đặt lịch; tiếp Sao Kim/Sao Thủy và nhóm địa chất K–Pg.
+
+- Tích hợp: 46/46 kiểm thử đạt. Ảnh bằng chứng đã mở; clip kiểm máy không đưa lên repo.

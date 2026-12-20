@@ -36,6 +36,18 @@ def cassini_flyby(u):
 
 
 def pose(n, time):
+    if n==16:
+        from assets.stellar_hole_qa import fly_pose
+        eye,target,fov,near,far=fly_pose(time)
+        return Pose(eye,target,fov,near=near,far=far)
+    if n==20:
+        from assets.geology_vt13_qa import strata_pose
+        eye,target,fov=strata_pose(time)
+        return Pose(eye,target,fov)
+    if n==23:
+        from assets.titan_atmosphere_qa import camera_values
+        eye,target,fov=camera_values(time)
+        return Pose(eye,target,fov)
     if n==4:
         from assets.bennu_qa import macro_pose
         eye,target,fov=macro_pose(time)
@@ -67,13 +79,10 @@ def pose(n, time):
         12:Pose((0,5.5*sin(.22+2.52*u),5.5*cos(.22+2.52*u)),(0,0,0),37,up=(1,0,0)),
         13:Pose((cx+1.05-.40*u,cy+.72,cz+5.28),(cx-.52,cy+.16,cz-.35),38),
         15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
-        16:Pose((.16*sin(u*2.7),.48,6.70-5.4*u),(0,.30,-2.0),52,near=.15),
-        17:Pose((2.6-2.9*u,2.53-1.59*u,8.46-5.17*u),(-.68*u,-.20*u,.46*u),45-17*u),
+        17:Pose((1.30-1.14*u,2.0-1.63*u,8.40-5.50*u),(0,-.13,0),39),
         19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
-        20:Pose((-.87+1.65*u,.63,3.87),(-.86+1.65*u,-.22,.48),35),
         21:Pose((0,6.15,-.02),(0,0,0),42,up=(0,0,-1)),
         22:Pose((4.24,.47,5.01),(0,-.13,0),39),
-        23:Pose((.79,.30,6.03),(0,.20,-.20),45),
         24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
         25:Pose((.0,1.28,6.10),(-1.48+2.83*u,.01,.18),43),
         26:Pose((.0,1.18,6.10),(.0,-1.02+2.16*u,0),43),
@@ -98,12 +107,18 @@ def camera_stage(n,time,size,view=None):
         s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,near=q.near,
                 seed=914,backdrop='space',time=time)
         return populate_orbit(s,t)
+    if n==23:
+        from assets.titan_atmosphere_qa import horizon_stage
+        return horizon_stage(size,time,view)
     q=view or pose(n,time)
     if n==18:
         from assets.mars_vt08_qa import ascent_stage
         return ascent_stage(size,time,view)
-    if n in (20,29,30):
-        scene={20:89,29:25,30:27}[n]
+    if n==20:
+        from assets.geology_vt13_qa import camera_stage as geology_camera_stage
+        return geology_camera_stage(size,time,q)
+    if n in (29,30):
+        scene={29:25,30:27}[n]
         return draw_set(stage_for(scene,size,time,q.eye,q.target,q.fov,q.up,q.near,q.far),scene)
     if n==4:
         from assets.bennu_qa import samples
@@ -115,6 +130,9 @@ def camera_stage(n,time,size,view=None):
     style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
     s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
             seed=900+n,backdrop=style,time=time)
+    if n==17:
+        from assets.stellar_views import solar_approach
+        return solar_approach(s)
     if n==13:
         from assets.enceladus_qa import draw_enceladus
         from assets.space_gear_qa import BUILDERS
@@ -184,6 +202,9 @@ def camera_stage(n,time,size,view=None):
 
 
 def camera_image(n,time,size):
+    if n==16:
+        from assets.stellar_hole_qa import stellar_hole_image
+        return stellar_hole_image('CAM016',size,time)
     if n==29:
         a=camera_stage(n,time,size).image
         b=camera_stage(n,time,size,Pose((.0,5.3,6.4),fov=43)).image

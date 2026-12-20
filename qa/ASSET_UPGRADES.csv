@@ -76,3 +76,20 @@ EQ015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Sơ đồ ba cụ
 SC058,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Khoảng cách minh họa bị nén không phản ánh mật độ thật,Chọn vận động và số lớp theo cảnh cụ thể
 SC079,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Phòng curation và tủ găng không phải bản dựng JSC,Thêm biến thể camera nhìn trong tủ
 CAM004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Cận cảnh thực trong 3D nhưng chưa mô hình hóa lấy nét,Kiểm vùng an toàn khi đặt chữ hoặc chuyển dùng vật mẫu khác
+AST028,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT11-stellar-hole.jpg,"Đĩa có độ sâu, không dùng để suy ra khối lượng hố đen",Tách cảnh minh họa khỏi tư liệu quan sát
+CAM016,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT11-stellar-hole.jpg,Máy quay đi trong cảnh và không cắt chủ thể bởi biên clip,Kiểm quang hình khi có lời chú thích
+CAM023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT12-Titan-weather-review.jpg,"Máy quay trượt ngang giữ bờ hồ trong khung, không phải hồ đã đo",Kiểm tốc độ ảnh khi thêm thuyết minh
+FX011,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT12-Titan-weather-review.jpg,"Mây trôi, sương hiển thị định tính",Thêm điều kiện ánh sáng nếu dựng góc tối
+GEO006,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT12-Titan-weather-review.jpg,"Cát xiên và thước mô hình, không phải mẫu phân tích",Thêm biến thể độ dốc và texture
+AST001,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,"Quang cầu và vết đen minh họa, không tái tạo ngày quan sát",Thêm chi tiết ảnh cận có nguồn
+AST004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,Sao khổng lồ đỏ và màu là mô hình,Thử rìa khí mềm hơn
+AST005,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,"Lõi sáng tổng hợp, không phân giải mặt sao thật",Thêm bối cảnh sao đồng hành khi có nguồn
+SC011,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,"Ba mốc hiển thị minh họa, không dùng làm đồng hồ tiến hóa",Giữ liên kết với chú giải vòng đời
+SC014,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,"Vị trí, kích thước và quỹ đạo minh họa có dải tiểu hành tinh",Thêm phép chiếu theo tỉ lệ nếu cần
+GFX012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,"Sao như Mặt Trời, không áp cho mọi khối lượng",Bổ sung sơ đồ nhánh ở lượt sau
+GFX014,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-14-stellar-geology.jpg,"Hai thang tuyến tính, mốc làm tròn theo USGS và ICS",Kiểm khi ghép phụ đề màn nhỏ
+CAM017,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT14-solar-dolly.jpg,"Tiến vào cùng chủ thể, khóa FOV 39 và giữ đáy khỏi dải chữ",Kiểm nhịp và đường chân khi dùng cảnh dọc
+GEO009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Vòm và các lớp mô phỏng không phải mẫu vật thật,Thêm nhãn tỷ lệ theo ảnh mẫu vật có nguồn
+SC030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Bối cảnh định tính không dùng để suy ra nồng độ oxy,Thêm nguồn theo mốc thời gian từng kịch bản
+SC038,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Bàn khảo sát đá minh họa không phải phòng thật,Thêm góc cận cảnh từng mẫu
+CAM020,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT13-strata-workflow.jpg,Góc cắt đất đá minh họa không dùng để định tuổi,Kiểm vùng an toàn khi đưa vào shotlist

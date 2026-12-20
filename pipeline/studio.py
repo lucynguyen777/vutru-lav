@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from engine.canvas import font
-from engine.studio import BENNU_LABELS, EXPEDITION_LABELS, NAMES, component_id, render
+from engine.studio import BENNU_LABELS, EXPEDITION_LABELS, STELLAR_LABELS, NAMES, component_id, render
 from pipeline.inventory import ROOT
 
 BUILD = ROOT / 'build' / 'foundation'
@@ -49,6 +49,14 @@ def fingerprint(key):
                 files.append('assets/enceladus_qa.py')
             if key in ('AST018','AST019','GFX002'):
                 files.append('assets/early_universe_qa.py')
+            if key=='AST028':
+                files.append('assets/stellar_hole_qa.py')
+            if key=='GEO009':
+                files.append('assets/geology_vt13_qa.py')
+            if key in ('FX011','GEO006'):
+                files.extend(['assets/titan_atmosphere_qa.py','assets/mars_vt08_qa.py'])
+            if key in STELLAR_LABELS:
+                files.append('assets/stellar_views.py')
             if key in BENNU_LABELS:
                 files.extend(['assets/bennu_qa.py','assets/space_gear_qa.py'])
             if key in ('GEO001','GEO007'):

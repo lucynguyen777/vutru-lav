@@ -25,6 +25,13 @@ from assets.mars_vt08_qa import (LABELS as MARS08_LABELS, standalone as mars08_s
 from assets.bennu_qa import LABELS as BENNU_LABELS, PROP_BUILDERS as BENNU_BUILDERS, bennu_stage
 from assets.lensing_qa import LABELS as LENSING_LABELS, lensing_image
 
+from assets.stellar_views import LABELS as STELLAR_LABELS, stellar_view
+
+from assets.stellar_hole_qa import LABELS as HOLE_LABELS, stellar_hole_image
+from assets.geology_vt13_qa import LABELS as GEOLOGY13_LABELS, stromatolite, specimen_stage
+from assets.titan_atmosphere_qa import (LABELS as TITAN_ATMO_LABELS, render_static as titan_atmo_static,
+                                       draw_clouds, draw_dune_sample)
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -33,6 +40,10 @@ SCIENCE_LABELS = {
     **EARLY_LABELS,
     **ENCELADUS_LABELS,
     **REFERENCE_LABELS,
+    **STELLAR_LABELS,
+    **HOLE_LABELS,
+    **GEOLOGY13_LABELS,
+    **TITAN_ATMO_LABELS,
     **TITAN_LABELS,
     **MARS08_LABELS,
     **BENNU_LABELS,
@@ -94,7 +105,13 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if prefix=='GEO' and number in (1,7):
+    if (prefix,number)==('FX',11):
+        draw_clouds(prop)
+    elif (prefix,number)==('GEO',6):
+        draw_dune_sample(prop)
+    elif (prefix,number)==('GEO',9):
+        stromatolite(prop)
+    elif prefix=='GEO' and number in (1,7):
         (draw_sediment if number==1 else draw_crater)(prop)
     elif (prefix, number) in BENNU_BUILDERS:
         BENNU_BUILDERS[(prefix,number)](prop)
@@ -128,6 +145,22 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in HOLE_LABELS:
+        im=stellar_hole_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in ('FX011','GEO006'):
+        stage=titan_atmo_static(key,size,time)
+        label(stage,key)
+        return stage.image
+    if key=='GEO009':
+        stage=specimen_stage(size,time)
+        label(stage,key)
+        return stage.image
+    if key in STELLAR_LABELS and prefix!='CAM':
+        im=stellar_view(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key in LENSING_LABELS:
         im=lensing_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
