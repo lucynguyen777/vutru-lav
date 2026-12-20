@@ -156,3 +156,11 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - VT17 **SC042, SC045, GFX008, GFX010**: phòng quan sát dựng 3D, so sánh đường cong sáng với phổ, trục phổ điện từ log và đồ thị hấp thụ minh họa. Đã xem chữ và trục ở 720p. Xem `qa/VT17-spectrum-workflow.jpg`.
 - VT18 **SC023, SC043, CAM021, PL016, PL017, GFX011, GFX023**: hệ bảy hành tinh, minh họa quá cảnh, góc nhìn vuông mặt phẳng, hai bề mặt giả lập và hai bảng. Camera mở đầu/giữa/cuối, 72 khung 6 giây đã giải mã hết; đã thu vùng quỹ đạo để không lấn dải chú thích. Bề mặt b/c không phải ảnh chụp, vùng ôn hòa không chứng minh có sự sống. Xem `qa/VT18-trappist.jpg`.
 - **113/410 mã đạt mức thử từ 5/10**; còn **257 mã hình/camera** và **40 âm thanh** chờ nghe. Điểm nền giữ nguyên. Không sản xuất phim, không đặt lịch. Hàng đợi tiếp các mã TRAPPIST-1 d–h, bảo tàng hóa thạch và các mã Vũ Trụ chưa nâng.
+
+### QA-T05 · Lô TRAPPIST-1 d–h, hóa thạch cá voi, sao nổ và Mặt Trăng (20 mã)
+
+- PL018–PL022: năm hình minh họa hành tinh TRAPPIST-1 d–h. Bán kính được đặt cùng thang và chu kỳ có nguồn NASA; màu và địa hình dựng bằng mã, không kết luận về khí quyển, nước hay sự sống. Bằng chứng `qa/VT18-TRAPPIST-d-h-review.jpg`.
+- GEO013, GFX016, BIO017–BIO020, SC034 và CAM008: mẫu xương, so sánh chi và phục dựng nhóm cá voi; không diễn giải thành một chuỗi tổ tiên trực tiếp. Camera trượt ngang trước khay, điều chỉnh vùng an toàn để không cắt đầu xương rồi mở đầu, giữa, cuối bản 720p. Giải mã 96 khung clip QA không lỗi. Bằng chứng `qa/VT19-whale-evolution.jpg`, `qa/VT19-fossil-slide.jpg`.
+- SC012, AST011, SC049, GFX033: mặt sóng nở, tàn dư dạng sợi, minh họa sai số và bảng phân biệt quan sát được mô tả từ NASA với hình tổng hợp. Bằng chứng `qa/VT20-supernova.jpg`.
+- GFX018, PL009, GFX024: đồ thị Hubble–Lemaître với điểm tổng hợp, Mặt Trăng với đồng bằng bazan minh họa, và bốn mốc pha kèm điều kiện nhật thực. Bằng chứng `qa/VT20-21-moon-hubble.jpg`.
+- **133/410 mã đạt bản thử từ 5/10**; còn **237 mã hình/camera đánh giá tiếp**, **40 âm thanh chờ nghe**. Không đổi bảng điểm gốc và không đưa clip QA lên repo. Không dựng phim, không đặt lịch.

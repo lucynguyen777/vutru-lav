@@ -72,7 +72,7 @@ def pose(n, time):
         5:Pose((-.71,.17+.17*u,2.02),(-.79,-.26,.77),19,near=.045),
         6:Pose((.45,1.48,9.2-3.25*u),(.45,.40,0),38),
         7:Pose((1.28,1.21,4.52+3.68*u),(-.12,0,0),38),
-        8:Pose((-2.5+4.8*u,1.36,6.12),(.0,-.10,.1),38),
+        8:Pose((-1.63+1.95*u,2.78,6.37),(-1.08+1.95*u,-.28,0),40),
         9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
         10:Pose((6.3*sin(a*.73),1.58+.33*u,6.3*cos(a*.73)),(0,.02,0),38),
         11:Pose((6.3*sin(a),2.65+1.30*sin(a),6.3*cos(a)),(0,.31,0),39),
@@ -133,6 +133,13 @@ def camera_stage(n,time,size,view=None):
     if n==21:
         from assets.trappist_qa import orbit_stage
         return orbit_stage(s,paper=True)
+    if n==8:
+        from assets.whale_vt19_qa import fossil_tray
+        tray=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
+                   seed=2219,backdrop='lab',time=time)
+        fossil_tray(Prop(tray))
+        tray.finish()
+        return tray
     if n==17:
         from assets.stellar_views import solar_approach
         return solar_approach(s)

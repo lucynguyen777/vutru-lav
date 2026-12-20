@@ -219,6 +219,9 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 
 
 def draw_set(stage,n):
+    if n==34:
+        from assets.whale_vt19_qa import evolution_scene
+        return evolution_scene(stage)
     if n in (42,45):
         from PIL import ImageDraw
         from assets.spectra_vt17_qa import control_room, spectra_image

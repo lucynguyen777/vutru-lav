@@ -39,6 +39,15 @@ from assets.kpg_geology_qa import LABELS as KPG_LABELS, kpg_image
 from assets.spectra_vt17_qa import LABELS as SPECTRA17_LABELS, spectra_image
 from assets.venus_mercury_qa import LABELS as VT15_CLIMATE_LABELS, diagram_stage as greenhouse_stage
 
+from assets.moon_hubble import LABELS as MOON_HUBBLE_LABELS, moon_hubble_image, draw_moon
+
+from assets.trappist_outer_qa import (CONCEPTS as TRAPPIST_OUTER_CONCEPTS,
+    LABELS as TRAPPIST_OUTER_LABELS, stage_for_outer, world_outer)
+from assets.whale_vt19_qa import (LABELS as WHALE19_LABELS, BUILDS as WHALE19_BUILDERS,
+    fossil_tray as whale_fossil_tray, plate as whale_plate,
+    contrast_modern as whale_contrast, compare_limb as whale_limbs)
+from assets.supernova_vt20_qa import LABELS as SN_LABELS, supernova_image
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -49,6 +58,11 @@ SCIENCE_LABELS = {
     **REFERENCE_LABELS,
     **STELLAR_LABELS,
     **TRAPPIST_LABELS,
+    **MOON_HUBBLE_LABELS,
+    **TRAPPIST_OUTER_LABELS,
+    **WHALE19_LABELS,
+    **SN_LABELS,
+    'CAM008': 'Trượt ngang trước khay mẫu · Tiêu cự cố định',
     **KPG_LABELS,
     **SPECTRA17_LABELS,
     **VT15_CLIMATE_LABELS,
@@ -116,7 +130,15 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if prefix=='PL' and number in (16,17):
+    if prefix=='BIO' and number in WHALE19_BUILDERS:
+        WHALE19_BUILDERS[number](prop)
+    elif (prefix,number)==('GEO',13):
+        whale_fossil_tray(prop)
+    elif prefix=='PL' and number in TRAPPIST_OUTER_CONCEPTS:
+        world_outer(prop,number)
+    elif (prefix,number)==('PL',9):
+        draw_moon(prop)
+    elif prefix=='PL' and number in (16,17):
         draw_trappist(prop,number)
     elif (prefix,number)==('FX',11):
         draw_clouds(prop)
@@ -158,6 +180,22 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in SN_LABELS or key=='GFX016':
+        im=supernova_image(key,size,time) if key in SN_LABELS else whale_limbs(size)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in TRAPPIST_OUTER_LABELS:
+        stage=stage_for_outer(n,size,time)
+        label(stage,key)
+        return stage.image
+    if (prefix=='BIO' and n in WHALE19_BUILDERS) or key=='GEO013':
+        stage=whale_contrast(size,time) if key=='BIO020' else whale_plate(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in MOON_HUBBLE_LABELS:
+        im=moon_hubble_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key=='GFX025':
         stage=greenhouse_stage(size,time)
         label(stage,key)

@@ -112,3 +112,23 @@ GFX008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Ranh giới n
 GFX010,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Phổ và điểm tổng hợp không dùng xác định thành phần thật,Nếu cần thêm đối chiếu dữ liệu NASA có nguồn
 SC042,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Phòng dân sự dựng thủ tục không phải sơ đồ phòng ESO,Thêm góc cận màn hình và biến thể điều kiện ánh sáng
 SC045,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT17-spectrum-workflow.jpg,Đường cong và phổ định tính không phải một phép đo,Kiểm vùng an toàn tiêu đề phụ trong bố cục tập
+PL018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-TRAPPIST-d-h-review.jpg,"Bán kính và chu kỳ từ NASA, bề mặt d sinh thủ tục",Không suy ra màu hoặc hố thật
+PL019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-TRAPPIST-d-h-review.jpg,"Bán kính và chu kỳ từ NASA, bề mặt e sinh thủ tục",Không suy ra đại dương hay sự sống
+PL020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-TRAPPIST-d-h-review.jpg,"Bán kính và chu kỳ từ NASA, bề mặt f sinh thủ tục",Giữ nhãn giả lập khi tách hình
+PL021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-TRAPPIST-d-h-review.jpg,"Bán kính và chu kỳ từ NASA, bề mặt g sinh thủ tục",Không suy ra tầng khí quyển
+PL022,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT18-TRAPPIST-d-h-review.jpg,"Bán kính và chu kỳ từ NASA, bề mặt h sinh thủ tục",Không suy ra vật liệu bề mặt
+CAM008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-fossil-slide.jpg,"Trượt ngang giữ tiêu cự, 96 khung đã giải mã",Giữ đầu xương trong khung an toàn khi dựng dọc
+SC012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-supernova.jpg,"Mặt sóng nở giữa các mốc tự sinh, không theo thời gian thật",Phân biệt ảnh tổng hợp với quan trắc
+AST011,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-supernova.jpg,"Tàn dư có cấu trúc sợi minh họa, không phải ảnh Cassiopeia A",Bổ sung phương án đọc màn hình nhỏ
+SC049,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-supernova.jpg,"Cột sai số là ví dụ tổng hợp, không đo từ thiên thể thực",Giữ chú thích dữ liệu giả lập
+GFX033,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-supernova.jpg,"Mô tả tư liệu NASA cạnh mô hình riêng, không ghép ảnh thật",Đối chiếu nội dung chú giải khi cắt cảnh
+GFX018,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-21-moon-hubble.jpg,"Điểm tổng hợp, H₀ = 70 chỉ minh họa độ dốc",Không trích dẫn làm phép đo lịch sử
+PL009,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-21-moon-hubble.jpg,"Vùng bazan và hố sinh thủ tục, không phải bản đồ",Tách hình quan sát được cấp quyền khi cần
+GFX024,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT20-21-moon-hubble.jpg,"Bốn mốc pha và điều kiện gần nút quỹ đạo, không theo tỉ lệ",Bổ sung sơ đồ nhìn từ trên cho biến thể
+BIO017,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Dáng Pakicetus phục dựng không chứng minh được màu hay mô mềm,Thêm góc đặt chân và kiểm silhouette
+BIO018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Màng chân dáng bơi và màu chỉ minh họa,Bổ sung góc nhìn bàn chân từ trên
+BIO019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Đuôi mềm và biên độ bơi không theo đo đạc,Tinh chỉnh đường nét vây và chi sau theo góc quay
+BIO020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Cá voi khái quát không dựng từ một mẫu vật thật,Thêm biến thể theo từng loài có tư liệu
+GEO013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Khay xương và vạch tỷ lệ minh họa không phải vật thật,Thêm đo chuẩn nếu có mẫu công khai
+GFX016,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Sơ đồ xương định tính không theo tỷ lệ,Tối ưu lại nhãn khi có khung hình tập
+SC034,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT19-whale-evolution.jpg,Bốn ô không ngụ ý một dòng tổ tiên trực tiếp,Thêm bối cảnh theo địa tầng khi có tập thật
