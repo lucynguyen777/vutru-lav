@@ -15,3 +15,5 @@ SC016,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Địa hình và k
 SC017,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Lát cắt cảnh quan định tính không xác nhận nước quan sát trực tiếp,Kiểm trực quan trên màn hình độ sáng thấp
 GEO004,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Sơ đồ ba lớp không định lượng độ dày,Chuẩn bị biến thể có khoảng bất định nếu được giao
 EQ003,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-asset-batch04.jpg,Năm tấm mỗi cánh có thể đối chiếu với NASA JPL nhưng tỷ lệ và chi tiết giản lược,Nâng cơ khí và hình chiếu từ nhiều góc
+CAM019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-camera-chemistry.jpg,Máy thay đổi góc nhìn quanh hình khối ba lớp,Kiểm lại đọc nhãn ở độ phân giải sản xuất
+GFX007,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT03-camera-chemistry.jpg,Ba điều kiện minh họa không chứng minh có sinh vật,Giữ tuyên bố giới hạn khi dùng khung

@@ -1,7 +1,7 @@
 """Europa illustration assets. Colors and layer thickness are not observed data."""
 import numpy as np
 from PIL import Image, ImageDraw
-from engine.canvas import WHITE, ICE, font
+from engine.canvas import WHITE, ICE, font, tone
 
 CRACKS=((-.31,.16),(-.09,-.22),(.22,.62),(.43,-.53),(.63,.03))
 
@@ -89,3 +89,25 @@ def under_ice_scene(image):
     d.text((w*.07,h*.075),'Một lát cắt minh họa bên dưới lớp băng',font=font(max(9,w//49),True),fill=WHITE)
     d.text((w*.69,h*.447),'Nước lỏng giả định',font=font(max(9,w//54),True),fill=(182,226,243),anchor='mm')
     return image
+
+
+def section_block(p):
+    # A teaching block, not a cross-section to scale. Geometry is in stage units.
+    xs=np.linspace(-1.73,1.73,25)
+    levels=np.stack([.91+.12*np.sin(2.7*xs),.41+.09*np.cos(3.8*xs),
+                     -.28+.08*np.sin(3.2*xs),np.full_like(xs,-.83)])
+    colors=((143,188,210),(36,108,157),(62,67,96))
+    near,far=.55,-.58
+    for j,c in enumerate(colors):
+        for i in range(len(xs)-1):
+            l,r=xs[i:i+2]
+            u,v=levels[j,i:i+2]
+            a,b=levels[j+1,i:i+2]
+            p.poly([(l,a,near),(r,b,near),(r,v,near),(l,u,near)],c)
+            if j==0:
+                p.poly([(l,u,near),(r,v,near),(r,v,far),(l,u,far)],tone(c,1.14))
+        for i in (0,len(xs)-1):
+            x=xs[i];lo=levels[j+1,i];hi=levels[j,i]
+            p.poly([(x,lo,near),(x,lo,far),(x,hi,far),(x,hi,near)],tone(c,.70))
+        p.line([(x,y,near+.009) for x,y in zip(xs,levels[j])],tone(c,1.26),2)
+    p.line([(-1.73,-.833,.57),(1.73,-.833,.57)],(125,139,171),2)

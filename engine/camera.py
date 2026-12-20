@@ -53,7 +53,7 @@ def pose(n, time):
         16:Pose((.16*sin(u*2.7),.48,6.70-5.4*u),(0,.30,-2.0),52,near=.15),
         17:Pose((2.6-2.9*u,2.53-1.59*u,8.46-5.17*u),(-.68*u,-.20*u,.46*u),45-17*u),
         18:Pose((.55+.83*u,.62+5.6*u,2.80+5.30*u),(0,-.55,0),58-17*u),
-        19:Pose((.32-.80*u,1.05,5.3),(-.46,.30,.35),38),
+        19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
         20:Pose((-.87+1.65*u,.63,3.87),(-.86+1.65*u,-.22,.48),35),
         21:Pose((0,6.15,-.02),(0,0,0),42,up=(0,0,-1)),
         22:Pose((4.24,.47,5.01),(0,-.13,0),39),
@@ -77,14 +77,22 @@ def camera_stage(n,time,size,view=None):
     from scenes.sets import terrain, draw_set, stage_for
 
     q=view or pose(n,time)
-    if n in (18,19,20,29,30):
-        scene={18:65,19:17,20:89,29:25,30:27}[n]
+    if n in (18,20,29,30):
+        scene={18:65,20:89,29:25,30:27}[n]
         return draw_set(stage_for(scene,size,time,q.eye,q.target,q.fov,q.up,q.near,q.far),scene)
     style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
     s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
             seed=900+n,backdrop=style,time=time)
     if n==28:
         diagram(Board(s.image),20)
+        return s
+    if n==19:
+        from assets.europa import section_block
+        section_block(Prop(s))
+        s.finish()
+        w,h=size
+        s.draw.text((w*.08,h*.10),'Băng · Nước giả định · Đá',font=font(max(11,w//43),True),fill=WHITE)
+        s.draw.text((w*.08,h*.166),'Mặt cắt minh họa, không theo tỉ lệ',font=font(max(8,w//58)),fill=ICE)
         return s
     if n==6:
         # World-axis translation and fixed focal length: foreground overtakes the distant subject.

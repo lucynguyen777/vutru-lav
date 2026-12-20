@@ -109,3 +109,5 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 
 - Nâng 5 mã PL010, SC016, SC017, GEO004 và EQ003. Đã mở ảnh CPU 1280×720 từng mã và xem lại sau khi tách bối cảnh dưới băng khỏi sơ đồ kỹ thuật và đưa tàu vào bố cục gần hơn. Bằng chứng qa/VT03-asset-batch04.jpg; 5/10 mức bản thử. Không dùng ảnh thật, không diễn giải màu là thành phần đã xác nhận hoặc độ dày là con số quan sát.
 - Hai cánh pin của EQ003 mỗi cánh có năm tấm, mô hình giản lược theo tài liệu NASA JPL. Thêm test cho nhãn/cấu trúc hình ở kích thước thu nhỏ. Tổng 16/410 đã đạt 5/10; 354 hình/camera còn cần nâng và 40 SFX chưa nghe. Không tự chạy theo lịch, không làm phim. Tiếp CAM019 và nhóm quỹ đạo S2.
+
+- Hoàn thành thêm CAM019 và GFX007 trong cùng cụm: đã xem ba mốc quay mặt cắt hình khối, giải mã toàn clip QA, và giảm độ dài nhãn để nằm trong các ô ở bản thu nhỏ. Ba điều kiện không được diễn giải thành chứng cứ có sinh vật. Bằng chứng: qa/VT03-camera-chemistry.jpg. Tổng trên ngưỡng 5/10: **18/410**; 352 mã hình/camera chờ nâng, 40 SFX chờ nghe. Tiếp nhóm quỹ đạo Sagittarius A* và sao S2. Không có lịch tự chạy.

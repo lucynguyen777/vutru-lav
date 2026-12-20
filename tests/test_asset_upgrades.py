@@ -33,7 +33,7 @@ class UpgradeEvidenceTests(unittest.TestCase):
         self.assertLess(a[-12:,:,:].mean(),35)
 
     def test_scene_labels_and_silhouettes_720(self):
-        for n in ('SC057','EQ009','GFX003','SC005','SC006','GFX001','AST015','SC016','SC017','GEO004','PL010','EQ003'):
+        for n in ('SC057','EQ009','GFX003','SC005','SC006','GFX001','AST015','SC016','SC017','GEO004','PL010','EQ003','GFX007','CAM019'):
             with self.subTest(asset=n):
                 a=np.asarray(render(n,(640,360),.4))
                 self.assertEqual(a.shape,(360,640,3))

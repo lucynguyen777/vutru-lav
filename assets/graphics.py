@@ -143,6 +143,14 @@ def diagram(b,n):
             b.text(x,.29,a)
             b.text(x,.65,c,ICE)
         b.text(.50,.88,'Các mốc cách đều để dễ đọc' if n!=21 else 'Ví dụ đơn vị đo')
+    elif n==7:
+        b.text(.50,.07,'Điều kiện có thể hỗ trợ sự sống',WHITE)
+        for i,(title,detail,col) in enumerate((('Nước lỏng','Dung môi',ICE),('Năng lượng','Duy trì phản ứng',GOLD),('Hóa học','Chất tham gia',MINT))):
+            x=.02+i*.335
+            b.box(x,.28,.29,.39,(19,39,60),col)
+            b.text(x+.145,.39,title,col)
+            b.text(x+.145,.55,detail,WHITE)
+        b.text(.50,.88,'Điều kiện phù hợp không phải bằng chứng có sinh vật',ICE)
     elif n==3:
         # Qualitative brightness profile: not an angular diameter measurement.
         cx, cy = .34, .47
@@ -174,9 +182,8 @@ def diagram(b,n):
         for i,(y,tag,color) in enumerate([(.20,'Vỏ',ICE),(.42,'Manti',WHITE),(.64,'Lõi ngoài',GOLD),(.80,'Lõi trong',PINK)]):
             b.line([(.47-i*.026,.24+i*.088),(.65,y),(.73,y)],color)
             b.text(.75,y,tag,color,'lm')
-    elif n in (7,12,13,29,31):
+    elif n in (12,13,29,31):
         b.flow({
-            7: ('Nguồn năng lượng','Phản ứng','Năng lượng hữu dụng'),
             12: ('Đám mây','Tiền sao','Dãy chính','Nhánh cuối'),
             13: ('H, He sơ khai','Tổng hợp trong sao','Phát tán vật chất'),
             29: ('Chất vô cơ','Oxy hóa','Năng lượng','Cố định carbon'),
