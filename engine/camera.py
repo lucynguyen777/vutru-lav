@@ -36,6 +36,14 @@ def cassini_flyby(u):
 
 
 def pose(n, time):
+    if n==4:
+        from assets.bennu_qa import macro_pose
+        eye,target,fov=macro_pose(time)
+        return Pose(eye,target,fov)
+    if n==18:
+        from assets.mars_vt08_qa import ascent_pose_parameters
+        eye,target,fov,up=ascent_pose_parameters(time)
+        return Pose(eye,target,fov,up)
     if n==14:
         from assets.sgr_a import point_at
         t=.16+.68*min(1.,max(0.,time))
@@ -49,7 +57,6 @@ def pose(n, time):
         1:Pose((3.8,2.9,7.9),fov=47),
         2:Pose((2.75,1.64,5.2),(mx,my,mz),35),
         3:Pose((1.75-.67*u,1.07,4.2),(-.68,-.14,.39),30),
-        4:Pose((-.44-.32*u,.42,2.76),(-.70,-.22,.50),24),
         5:Pose((-.71,.17+.17*u,2.02),(-.79,-.26,.77),19,near=.045),
         6:Pose((.45,1.48,9.2-3.25*u),(.45,.40,0),38),
         7:Pose((1.28,1.21,4.52+3.68*u),(-.12,0,0),38),
@@ -62,7 +69,6 @@ def pose(n, time):
         15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
         16:Pose((.16*sin(u*2.7),.48,6.70-5.4*u),(0,.30,-2.0),52,near=.15),
         17:Pose((2.6-2.9*u,2.53-1.59*u,8.46-5.17*u),(-.68*u,-.20*u,.46*u),45-17*u),
-        18:Pose((.55+.83*u,.62+5.6*u,2.80+5.30*u),(0,-.55,0),58-17*u),
         19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
         20:Pose((-.87+1.65*u,.63,3.87),(-.86+1.65*u,-.22,.48),35),
         21:Pose((0,6.15,-.02),(0,0,0),42,up=(0,0,-1)),
@@ -81,7 +87,6 @@ def pose(n, time):
 
 def camera_stage(n,time,size,view=None):
     from assets.biology import biology
-    from assets.graphics import Board, diagram
     from assets.hardware import hardware, sample
     from assets.space import planet, rubble
     from scenes.sets import terrain, draw_set, stage_for
@@ -94,9 +99,19 @@ def camera_stage(n,time,size,view=None):
                 seed=914,backdrop='space',time=time)
         return populate_orbit(s,t)
     q=view or pose(n,time)
-    if n in (18,20,29,30):
-        scene={18:65,20:89,29:25,30:27}[n]
+    if n==18:
+        from assets.mars_vt08_qa import ascent_stage
+        return ascent_stage(size,time,view)
+    if n in (20,29,30):
+        scene={20:89,29:25,30:27}[n]
         return draw_set(stage_for(scene,size,time,q.eye,q.target,q.fov,q.up,q.near,q.far),scene)
+    if n==4:
+        from assets.bennu_qa import samples
+        s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
+                seed=252,backdrop='lab',time=time)
+        samples(Prop(s))
+        s.finish()
+        return s
     style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
     s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
             seed=900+n,backdrop=style,time=time)
@@ -111,8 +126,8 @@ def camera_stage(n,time,size,view=None):
         from assets.galaxy_pair import orbit_image
         return orbit_image(s)
     if n==28:
-        diagram(Board(s.image),20)
-        return s
+        from assets.reference_views import fixed_board
+        return fixed_board(s)
     if n==19:
         from assets.europa import section_block
         section_block(Prop(s))
@@ -133,8 +148,8 @@ def camera_stage(n,time,size,view=None):
         s.line([(1.90,-.38,2.10),(1.70,-.38,-.8),(.72,-.38,-4.7)],(64,111,149),2)
     elif n==10:
         hardware(Prop(s),9)
-    elif n in (4,5):
-        biology(Prop(s,(-.70,-.22,.46),.68),30 if n==5 else 33)
+    elif n==5:
+        biology(Prop(s,(-.70,-.22,.46),.68),30)
         sample(Prop(s,(.93,-.35,-.32),.61),34)
     elif n in (2,27):
         a=easing(time)
@@ -181,13 +196,6 @@ def camera_image(n,time,size):
         ImageDraw.Draw(out).line((w//2,0,w//2,h),fill=ICE,width=2)
         return out
     im=camera_stage(n,time,size).image
-    if n==18:
-        from assets.space import planet
-        u=easing(time)
-        if u>.35:
-            exterior=Stage(size,eye=(.60,1.15,5.8+2.8*u),seed=965,time=time)
-            planet(Prop(exterior),9)
-            im=Image.blend(im,exterior.finish(),easing((u-.35)/.65))
     if n==30:
         sample=ImageOps.colorize(ImageOps.grayscale(im.filter(ImageFilter.GaussianBlur(size[0]*.011))),
                                  (9,19,36),(207,224,238))

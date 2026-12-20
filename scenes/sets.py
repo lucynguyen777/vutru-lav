@@ -183,11 +183,20 @@ def terrain(stage, style, n):
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
     recipe=SETS[n-1]
+    if n in (58,79):
+        from assets.bennu_qa import bennu_camera
+        default_eye,default_target,default_fov,backdrop=bennu_camera(f'SC{n:03}',time)
+        return Stage(size,eye=eye if eye is not None else default_eye,
+                     target=target if eye is not None else default_target,
+                     fov=fov or default_fov,up=up,near=near,far=far,
+                     seed=252,backdrop=backdrop,time=time)
     if n==18:
         return Stage(size,eye=eye if eye is not None else (.03,.14,7.05),
                      target=target if eye is not None else (0,.08,0),
                      fov=fov or 40,up=up,near=near,far=far,seed=618,
                      backdrop='space',time=time)
+    if n==21 and eye is None:
+        eye,target,fov=(2.42,.87,6.21),(-.49,.03,-3.35),44
     if n==20 and eye is None:
         from assets.inner_planet_qa import JEZERO_EYE, JEZERO_TARGET, JEZERO_FOV
         eye,target,fov=JEZERO_EYE,JEZERO_TARGET,JEZERO_FOV
@@ -199,9 +208,15 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 def draw_set(stage,n):
     from engine.studio import draw_asset, component_id
     recipe=SETS[n-1]
+    if n in (58,79):
+        from assets.bennu_qa import populate_bennu
+        return populate_bennu(f'SC{n:03}',stage)
     if n==18:
         from assets.enceladus_qa import populate_scene
         return populate_scene(stage)
+    if n==21:
+        from assets.mars_vt08_qa import draw_mars_stage
+        return draw_mars_stage(stage)
     if n==20:
         from assets.inner_planet_qa import draw_jezero
         draw_jezero(stage)

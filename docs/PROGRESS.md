@@ -129,3 +129,12 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Chấm ở mức bản thử: **58/410 đạt từ 5/10**, còn **312 mã hình/camera cần nâng** và **40 âm thanh cần duyệt nghe**. Bảo toàn đủ 410 ID và bảng điểm nền, cập nhật `qa/ASSET_UPGRADES.csv`. Không dựng phim, không hẹn giờ, không đổi nhánh chính. Tiếp CAM028 và các tài sản VT08 chưa duyệt.
 
 - Kiểm thử tích hợp: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v` đạt 22/22; FFmpeg kiểm decode hai clip QA và `git diff --check` không báo lỗi.
+
+### QA-T05 · Lô Sao Hỏa, Bennu, thấu kính và Titan (19 mã)
+
+- Sao Hỏa: SC021, GEO001, GEO007, CAM018. Kiểm lớp đá và hố va chạm; camera đi từ chân trời lên bao trọn quả cầu, cùng một bề mặt và khóa FOV, không cắt chồng hai cảnh khác nhau. Bằng chứng: `qa/VT08-Mars-review.jpg`.
+- Bennu: PL015, GEO002, EQ015, SC058, SC079, CAM004. Kiểm hình khối Bennu, khoang mẫu, khay mẫu sẫm, tủ găng và macro bám mẫu. Cảnh không theo tỉ lệ và không giả ảnh NASA. Bằng chứng: `qa/VT09-Bennu-workflow.jpg`.
+- Thấu kính và bản đồ: SC008, SC055, FX018, CAM029, AST035, GFX019. Đã xem cung và nguồn nền trước/sau, khung so sánh hai góc, quầng và đường mức có chú giải. Không dùng để suy ra khối lượng hoặc vị trí cụm thật. Bằng chứng: `qa/VT10-lensing.jpg` và `qa/VT07-10-reference-views.jpg`.
+- Bảng dữ liệu CAM028 giữ góc cố định. SC019 và FX012 minh họa bờ hồ hydrocarbon và hai trạng thái mưa methane trên Titan. Đã xem ảnh và kiểm nền ổn định; bằng chứng `qa/VT12-titan-rain.jpg`.
+- Tích hợp: 34/34 kiểm thử đạt. Tạo clip QA cho CAM004/018/028/029 và giải mã đủ 84/144/72/96 khung ở 12 fps không lỗi. Không commit clip. `git diff --check` sạch.
+- **77/410 mã đạt mức thử từ 5/10**; còn **293 mã hình/camera cần nâng**, **40 âm thanh chờ duyệt nghe**. Giữ nguyên bảng điểm nền, chỉ cập nhật sổ nâng cấp. Tiếp CAM016, AST028, CAM023, FX011, GEO006. Không làm phim, không đặt lịch.

@@ -16,6 +16,15 @@ from assets.enceladus_qa import (LABELS as ENCELADUS_LABELS, stage_for_asset as 
 
 from assets.vlti_gear_qa import LABELS as EXPEDITION_LABELS, BUILDERS as EXPEDITION_BUILDERS, expedition_stage
 
+from assets.reference_views import LABELS as REFERENCE_LABELS, halo_view
+
+from assets.titan_shore import LABELS as TITAN_LABELS, titan_view
+
+from assets.mars_vt08_qa import (LABELS as MARS08_LABELS, standalone as mars08_standalone,
+                                  draw_sediment, draw_crater)
+from assets.bennu_qa import LABELS as BENNU_LABELS, PROP_BUILDERS as BENNU_BUILDERS, bennu_stage
+from assets.lensing_qa import LABELS as LENSING_LABELS, lensing_image
+
 NAMES = inventory()
 SCIENCE_LABELS = {
     **GIANT_LABELS,
@@ -23,6 +32,11 @@ SCIENCE_LABELS = {
     **EXPEDITION_LABELS,
     **EARLY_LABELS,
     **ENCELADUS_LABELS,
+    **REFERENCE_LABELS,
+    **TITAN_LABELS,
+    **MARS08_LABELS,
+    **BENNU_LABELS,
+    **LENSING_LABELS,
     **INNER_LABELS,
     'EQ001': 'Minh họa · Nắp ống kính ở trạng thái mở',
     'EQ002': 'Minh họa · Gương và tấm chắn ở trạng thái triển khai',
@@ -38,7 +52,6 @@ SCIENCE_LABELS = {
     'CAM014': 'Bám theo sao trong mô hình, không phải ảnh quan sát',
     'PL024': 'Minh họa giả thuyết · Chưa phát hiện',
     'AST029': 'Minh họa ứng viên · Không theo tỷ lệ',
-    'AST035': 'Sơ đồ giả thuyết · Không quan sát trực tiếp',
     'BIO001': 'Giả thuyết về LUCA · Hình thái chưa biết',
     'AST015': 'Minh họa M31 · Không phải ảnh Hubble',
     'SC006': 'Minh họa M31 nhìn gần cạnh đĩa · Không phải ảnh Hubble',
@@ -81,7 +94,11 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if (prefix, number)==('PL',11):
+    if prefix=='GEO' and number in (1,7):
+        (draw_sediment if number==1 else draw_crater)(prop)
+    elif (prefix, number) in BENNU_BUILDERS:
+        BENNU_BUILDERS[(prefix,number)](prop)
+    elif (prefix, number)==('PL',11):
         draw_enceladus(prop)
     elif (prefix, number)==('FX',9):
         draw_plume_prop(prop)
@@ -111,6 +128,26 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in LENSING_LABELS:
+        im=lensing_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in ('GEO001','GEO007'):
+        stage=mars08_standalone(key,size,time)
+        label(stage,key)
+        return stage.image
+    if key in BENNU_LABELS and prefix not in ('SC','CAM'):
+        stage=bennu_stage(key,size,time)
+        label(stage,key)
+        return stage.image
+    if key in TITAN_LABELS:
+        im=titan_view(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if key in REFERENCE_LABELS and prefix!='CAM':
+        im=halo_view(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key in EARLY_LABELS:
         im=early_universe_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)

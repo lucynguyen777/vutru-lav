@@ -57,3 +57,22 @@ EQ016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ016-expedition-qa.jpg,Cánh đã mở; 
 EQ017,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ017-expedition-qa.jpg,Ăng-ten bán mở định tính không có số đo,Đối chiếu từng dầm khi dựng cận
 EQ018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ018-expedition-qa.jpg,Vị trí camera và kích cỡ linh kiện chỉ minh họa,Chi tiết kết cấu của thân và hệ camera
 EQ019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ019-expedition-qa.jpg,Địa hình không tái dựng hố Gale; mô hình sáu bánh,Thêm khớp treo và chuyển động tay
+CAM028,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT07-10-reference-views.jpg,"72 khung cố định cho đọc bảng, chừa vùng phụ đề",Kiểm font và vùng an toàn khi đưa vào cảnh
+AST035,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT07-10-reference-views.jpg,"Quầng màu giả lập, không phải phân bố suy ra thực",Thêm phép đối chiếu nguồn quan sát phù hợp
+GFX019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT07-10-reference-views.jpg,Chú giải hai đỉnh và đường mức tổng hợp,Thêm biến thể có thước và đơn vị khi có dữ liệu
+SC021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT08-Mars-review.jpg,"Lớp đá và phối cảnh dựng thủ tục, không sao chép Jezero",Thêm các chi tiết mòn ở bản cận
+GEO001,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT08-Mars-review.jpg,"Mẫu giả lập và thước trong hệ mô hình, không phải đo mẫu thật",Tinh chỉnh màu từng lớp
+GEO007,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT08-Mars-review.jpg,"Phân biệt lòng, vành, vùng đá văng; không phải hố đã đo",Bổ sung cảnh ánh sáng chiếu xiên
+CAM018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT08-Mars-review.jpg,"Máy quay ra khỏi cùng một mặt cầu, FOV 36; quỹ đạo minh họa",Thêm điều chỉnh nhịp chuyển cho cận địa hình
+SC008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT10-lensing.jpg,"Cụm tiền cảnh mô phỏng nhận dạng, không dựa trên phân bố cụm cụ thể",Kiểm bố cục hiển thị nhỏ
+SC055,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT10-lensing.jpg,"Cung méo so với cùng nguồn nền, không phải phép đo",Kiểm nhãn cho đoạn có phụ đề
+FX018,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT10-lensing.jpg,"Trường lệch hướng định tính, không ước tính khối lượng",Giữ phân biệt mô hình và dữ liệu
+CAM029,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT10-lensing.jpg,"Hai góc chiếu của cùng sơ đồ tia, khung trái cố định",Thêm chú giải khi dùng cảnh dọc
+SC019,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT12-titan-rain.jpg,"Bờ hồ hydrocarbon và mây mờ vẽ thủ tục, không mô tả hồ cụ thể",Thêm hình học địa hình khi cần góc rộng
+FX012,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT12-titan-rain.jpg,"Hai trạng thái mưa methane, không mô phỏng vận tốc giọt",Tăng lớp độ sâu và gợn mặt hồ
+PL015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Dáng con quay tổng hợp không phải lưới địa hình đo,Đối chiếu đặc trưng theo dữ liệu nguồn nếu cần
+GEO002,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Mẫu mô phỏng không suy ra thành phần hoặc cỡ hạt thật,Bổ sung cảnh đối chiếu ảnh có giấy phép
+EQ015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Sơ đồ ba cụm không theo kích thước thật,Tách biến thể góc máy và trạng thái liền khối
+SC058,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Khoảng cách minh họa bị nén không phản ánh mật độ thật,Chọn vận động và số lớp theo cảnh cụ thể
+SC079,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Phòng curation và tủ găng không phải bản dựng JSC,Thêm biến thể camera nhìn trong tủ
+CAM004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/VT09-Bennu-workflow.jpg,Cận cảnh thực trong 3D nhưng chưa mô hình hóa lấy nét,Kiểm vùng an toàn khi đặt chữ hoặc chuyển dùng vật mẫu khác
