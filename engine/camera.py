@@ -36,6 +36,9 @@ def cassini_flyby(u):
 
 
 def pose(n, time):
+    if n==5:
+        from assets.microbes_vt13_33 import micro_pose
+        return Pose(*micro_pose(time),near=.04)
     if n==15:
         from assets.merger_vt27_qa import merger_flyby_pose
         return Pose(*merger_flyby_pose(time))
@@ -104,6 +107,9 @@ def camera_stage(n,time,size,view=None):
     from assets.space import planet, rubble
     from scenes.sets import terrain, draw_set, stage_for
 
+    if n==5:
+        from assets.microbes_vt13_33 import micro_camera
+        return micro_camera(size,time,view)
     if n==14 and view is None:
         from assets.sgr_a import populate_orbit
         t=.16+.68*time

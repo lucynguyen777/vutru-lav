@@ -182,6 +182,9 @@ def terrain(stage, style, n):
 
 
 def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), near=.08, far=180):
+    if n==75:
+        from assets.aves_vt36_qa import scene_stage
+        return scene_stage(size,time,eye,target,fov,up,near,far)
     if n==33:
         from assets.devonian_vt29_qa import scene_stage
         return scene_stage(size,time,eye,target,fov,up,near,far)
@@ -235,6 +238,15 @@ def stage_for(n, size, time, eye=None, target=(0,0,0), fov=None, up=(0,1,0), nea
 
 
 def draw_set(stage,n):
+    if n==75:
+        from assets.aves_vt36_qa import populate
+        return populate(stage)
+    if n in (36,78):
+        from PIL import ImageDraw
+        from assets.hominin_vt39_qa import render_hominin
+        stage.image=render_hominin(f'SC{n:03}',(stage.w,stage.h),stage.time)
+        stage.draw=ImageDraw.Draw(stage.image)
+        return stage
     if n==33:
         from assets.devonian_vt29_qa import populate as populate_devonian
         return populate_devonian(stage)

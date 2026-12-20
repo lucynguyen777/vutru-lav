@@ -188,3 +188,16 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - **EQ007, EQ008, EQ020–EQ022:** mô hình Voyager 1, New Horizons, MAVEN, Kepler và TESS theo nguồn NASA/JPL. Đã mở ảnh 720p; mô hình không phải bản vẽ kỹ thuật. `qa/EQ-civil-orbiters-05.jpg`.
 - **SC015, SC059, FX001, FX006, SC085:** môi trường liên sao, vành ngoài, bụi, plasma và các đường thoát khí quyển minh họa. Các kịch bản được ghi định tính. `qa/VT37-38-heliophysics.jpg`.
 - **191/410 mã đạt ít nhất 5/10 ở bản thử**; còn **179 mã hình/camera** và **40 âm thanh chờ nghe**. Giữ nguyên bảng điểm gốc; không làm phim, không đặt lịch và không đưa clip kiểm thử lên repo.
+
+### QA-T05 · Lô 24 mã vi sinh, phản ứng, chim cổ, khí quyển và hominin (21/12/2026)
+
+- Đồng bộ HEAD từ `16c42db` (171/410) tới `074dbc0` (191/410), bỏ các mã trùng đã duyệt và giữ nguyên 20 kết quả mới của phiên khác.
+- Vi sinh: BIO004, CAM005, SC029, SC069, BIO001, BIO026. Các dạng sợi/cắt lớp có hướng sáng, phân biệt tế bào có nhân và LUCA giả định. Mở từng ảnh 720p và 3 khung clip CAM005 84 khung/7 giây/12 fps 1280×720; FFmpeg giải mã hết. Nguồn và ảnh `qa/microbes/`.
+- Phản ứng và cây sự sống: SC087, GFX029, SC048, GFX015. Tách dương tính giả, ví dụ hóa tổng hợp, cơ sở suy luận LUCA và cây hai miền rút gọn; không phải dữ liệu gen hay động học. `qa/vt28-33-maps/`.
+- Chim cổ: SC075, BIO021, BIO023, BIO024, BIO051. Dáng riêng, chân/vuốt, cánh và đuôi, ánh sáng và môi trường Jura minh họa; không khẳng định màu lông hay khả năng bay. `qa/vt36-aves/`.
+- FX007: viền tán xạ và mặt đêm, màu và độ dày phóng đại, không phải ảnh quan sát. `qa/vt38-limb/`.
+- Hominin: SC036, SC078, BIO025, BIO056–BIO060. Các sọ và niên đại được giản lược, không phải quét hóa thạch, không coi các loài là chuỗi trực tiếp. `qa/vt39-hominin/`.
+- **215/410 đạt bản thử từ 5/10**; còn 155 hình/camera QUEUED và 40 SFX HOLD_LISTEN. Không thay bảng điểm gốc; không phim, không xuất bản, không lịch, không lưu clip QA nặng.
+- Tiếp hàng đợi GEO003, SC082, EQ013, FX003, AST020, SC026, FX008, PL013, CAM030, SC027, PL014, SC037, FX015, GEO030, BIO008, SC060, AST002, SC010, AST012, GFX013.
+
+- Kiểm thử bản tích hợp: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v` **113/113 PASS**; `python -m pipeline.upgrade_queue` và `git diff --check` sạch.

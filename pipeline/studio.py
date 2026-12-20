@@ -26,6 +26,10 @@ def fingerprint(key):
         files=['assets/sound.py']
     else:
         files=['engine/canvas.py','engine/studio.py','pipeline/studio.py']
+        if key=='FX007':
+            files.append('assets/atmosphere_limb_qa.py')
+        if key in ('BIO025','BIO056','BIO057','BIO058','BIO059','BIO060'):
+            files.append('assets/hominin_vt39_qa.py')
         if prefix in ('CAM','SC'):
             files.append('scenes/sets.py')
             files.extend(str(p.relative_to(ROOT)) for p in ROOT.glob('assets/*.py') if p.stem!='sound')
@@ -33,6 +37,12 @@ def fingerprint(key):
                 files.append('engine/camera.py')
         else:
             files.append(f'assets/{asset_modules[prefix]}.py')
+            if key in ('BIO001','BIO004','BIO026'):
+                files.append('assets/microbes_vt13_33.py')
+            if key in ('GFX015','GFX029'):
+                files.append('assets/science_maps_vt28_33.py')
+            if key in ('BIO021','BIO023','BIO024','BIO051'):
+                files.extend(['assets/aves_vt36_qa.py','assets/whale_vt19_qa.py'])
             if key in ('PL010','GEO004'):
                 files.append('assets/europa.py')
             if key in ('PL001','PL002','PL003','PL004'):

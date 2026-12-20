@@ -71,9 +71,23 @@ from assets.civil_orbiters_qa import LABELS as CIVIL_ORBITER_LABELS, BUILDS as C
 from assets.astronomy_vt34_35_qa import (LABELS as OBS3435_LABELS, proxima_stage, unknown_stage,
     radio_stage, proxima_prop, world_hypothetical, draw_radio_dish)
 from assets.interstellar_vt37_qa import LABELS as INTERSTELLAR_LABELS, interstellar_image
+from assets.microbes_vt13_33 import LABELS as MICRO_LABELS, render_micro, filament, microbe_shape
+
+from assets.atmosphere_limb_qa import LABELS as ATM_LIMB_LABELS, scattering as atmosphere_limb
+
+from assets.science_maps_vt28_33 import LABELS as MAPS28_LABELS, image as maps28_image
+
+from assets.aves_vt36_qa import LABELS as AVES36_LABELS, BUILDS as AVES36_BUILDERS, portrait as aves_portrait
+
+from assets.hominin_vt39_qa import LABELS as HOMININ39_LABELS, render_hominin
 
 NAMES = inventory()
 SCIENCE_LABELS = {
+    **ATM_LIMB_LABELS,
+    **MICRO_LABELS,
+    **MAPS28_LABELS,
+    **AVES36_LABELS,
+    **HOMININ39_LABELS,
     **GIANT_LABELS,
     **GALAXY_LABELS,
     **EXPEDITION_LABELS,
@@ -165,7 +179,13 @@ def label(stage, key):
 
 
 def draw_asset(prop, prefix, number):
-    if (prefix,number)==('FX',16):
+    if prefix=='BIO' and number==4:
+        filament(prop)
+    elif prefix=='BIO' and number==26:
+        microbe_shape(prop,'euk')
+    elif prefix=='BIO' and number in AVES36_BUILDERS:
+        AVES36_BUILDERS[number](prop)
+    elif (prefix,number)==('FX',16):
         draw_ice_crystal(prop)
     elif (prefix,number)==('GEO',31):
         draw_striated_rock(prop)
@@ -233,6 +253,10 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key=='FX007':
+        stage=atmosphere_limb(size,time)
+        label(stage,key)
+        return stage.image
     if key in CIVIL_ORBITER_LABELS:
         stage=orbiters_stage(n,size,time)
         label(stage,key)
@@ -249,6 +273,22 @@ def render(key, size=(448,252), time=.4):
         stage=scale_stage(key,size,time)
         label(stage,key)
         return stage.image
+    if key in MICRO_LABELS and prefix!='CAM':
+        stage=render_micro(key,size,time)
+        label(stage,key)
+        return stage.image
+    if key in MAPS28_LABELS:
+        im=maps28_image(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
+    if prefix=='BIO' and n in AVES36_BUILDERS:
+        stage=aves_portrait(n,size,time)
+        label(stage,key)
+        return stage.image
+    if key in HOMININ39_LABELS:
+        im=render_hominin(key,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key in MERGER_LABELS:
         im=merger_image(key,size,time)
         label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)

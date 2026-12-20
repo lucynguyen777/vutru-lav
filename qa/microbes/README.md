@@ -1,0 +1,13 @@
+# QA vi khuẩn lam và vi sinh VT13/33 (21/12/2026)
+
+Mọi hình ở đây do mã CPU sinh, không sử dụng ảnh kính hiển vi hay dữ liệu định lượng; tỷ lệ và màu minh họa. Không khẳng định chủng cụ thể, niên đại, loài đồng hiện hoặc tỷ lệ số lượng. Dùng hình thức bản thử 5/10, chưa đủ QA sản xuất. Nguồn đối chiếu truy cập 21/12/2026:
+
+- BIO004/CAM005: [Cyanobacterial Heterocysts, Flores & Herrero 2010 (PMC2845205)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2845205/) mô tả một nhóm vi khuẩn lam sợi có nhiều tế bào liên tiếp, hình như chuỗi hạt; vi khuẩn lam quang hợp tạo oxy. Hình dựng sợi ví dụ, không xác định Anabaena hay loại tế bào.
+- SC029/SC069: [NOAA — What are marine microbes?](https://oceanexplorer.noaa.gov/ocean-fact/marinemicrobes/) ghi nhận sự đa dạng vi khuẩn, archaea, sinh vật nhân thực và virus trong cộng đồng vi sinh biển. Bố trí dạng sợi, cầu, que và dạng nhân thực là minh họa khác nhau, không đại diện mẫu nước, tỷ lệ tương đối hay mật độ thật.
+- BIO001: [Moody et al., 2024, Nature Ecology & Evolution](https://www.nature.com/articles/s41559-024-02461-1) phân tích hệ gene suy luận và LUCA như tổ tiên chung của sinh vật tế bào hiện tồn, không phải phát hiện hóa thạch hay sinh vật đầu tiên. Mô hình màng, ribosome và vật chất di truyền chỉ là cách hình dung cấu trúc giả định; hình thái, kích thước, cấu trúc gene chưa biết. Không vẽ nhân có màng.
+- BIO026, SC029, SC069: [OpenStax Biology 2e, 23.1 Eukaryotic Origins](https://openstax.org/books/biology-2e/pages/23-1-eukaryotic-origins), [OpenStax Biology, Ch. 4 summary](https://openstax.org/books/biology/pages/4-chapter-summary) đối chiếu nhân có màng, ty thể và cấu trúc chung tế bào. Bố cục cắt lớp BIO026 minh họa dạng tế bào nhân thực có ty thể, không khái quát cho mọi tế bào, kích thước/hình dáng bào quan không theo đo.
+
+Bản nâng dùng chuỗi tế bào với ánh sáng bề mặt, các lớp hình học có độ sâu và bảng tách hình thái. Cutaway LUCA và tế bào nhân thực có nhãn riêng, tương phản cao; đã rút ngắn nhãn rồi mở lại. Camera di chuyển tọa độ thật theo FOV 28°, đặt chuỗi nền trên vùng chú thích, chuỗi gần cắt khuôn ngang có chủ đích trong macro. Mở đủ 6 JPG 1280×720 và 3 mốc camera start/mid/end. Clip QA không commit.
+
+- `python -m pipeline.studio render <ID> --width 1280`: đủ 6/6.
+- `python -m pipeline.media CAM --id 5`: 84 khung/7 giây, 12 fps, H.264 400×224; giải mã FFmpeg hết không lỗi. Render lại cùng pipeline với `CLIP_SIZE=(1280,720)`, tệp build riêng (không chỉnh mặc định) và FFmpeg giải mã đủ 84 khung. Mean frame delta 3,782; max 5,579 (luminance 8-bit). Mở ảnh giải mã khung 0/42/83 cùng các ảnh render 720p để kiểm an toàn bố cục.

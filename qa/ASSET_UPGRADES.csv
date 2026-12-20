@@ -190,3 +190,27 @@ EQ008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Tổ hợp bên 
 EQ020,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Cánh gập và từ kế mô phỏng không theo thông số thật,Đối chiếu hình khi đặt vào cảnh Sao Hỏa
 EQ021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Hình nhận diện photometer không mô phỏng quang học,Thêm biến thể góc nhìn dãy pin
 EQ022,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/EQ-civil-orbiters-05.jpg,Bốn camera hiển thị không đại diện góc trường nhìn thực,Thêm chú giải khoa học ở bố cục cận cảnh
+BIO004,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/microbes/BIO004.jpg,Dạng sợi và màu sinh thủ tục không định danh loài,Bổ sung mặt cắt thylakoid theo nguồn
+CAM005,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/microbes/CAM005.jpg,Camera FOV 28° tiến thật; khung ngang cắt chủ thể có chủ đích; không ảnh kính hiển vi,Kiểm trên chủ thể vi mô khác
+SC029,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/microbes/SC029.jpg,Quần xã minh họa không biểu diễn mật độ hay mẫu nước thật,Thêm bối cảnh theo lớp nước
+SC069,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/microbes/SC069.jpg,Đối chiếu hình thái không theo tỉ lệ,Tích hợp thước đo có dữ liệu
+BIO001,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/microbes/BIO001.jpg,Hình LUCA giả định; hình thái chưa biết,Đối chiếu giả thuyết sinh học phân tử
+BIO026,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/microbes/BIO026.jpg,Mặt cắt nhân và ty thể minh họa; không đại diện mọi tế bào,Bổ sung cấu trúc bào quan ở mốc cao hơn
+SC087,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt28-33-maps/SC087.png,Phương trình tổng quát và biểu tượng phân tử; không phải bằng chứng sự sống,Kiểm độ đọc trên điện thoại
+GFX029,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt28-33-maps/GFX029.png,Một ví dụ oxy hóa sulfide trên Trái Đất; không suy ra ngoại hành tinh,Kiểm chú giải ở khung nhỏ
+SC048,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt28-33-maps/SC048.png,Hướng suy luận về LUCA không mô tả quan hệ tổ tiên trực tiếp,Kiểm khi dùng với câu dẫn
+GFX015,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt28-33-maps/GFX015.png,Mô hình cây hai miền rút gọn; không biểu diễn thời gian hay trao đổi gen,Thêm biến thể đối chiếu dữ liệu phát sinh khi cần
+FX007,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt38-limb/FX007.jpg,Màu và độ dày viền phóng đại; không phải số liệu khí quyển,Xác minh màu và dữ liệu tán xạ trước khi dùng định lượng
+BIO021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt36-aves/BIO021.jpg,Dáng dromaeosaurid có lông minh họa không đại diện mọi chân thú,Đối chiếu số đo xương và tăng chi tiết bộ lông
+BIO023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt36-aves/BIO023.jpg,Mỏ không răng đuôi xương ngắn và đôi lông dài ở một số mẫu không suy giới tính,Tăng chi tiết cấu tạo cánh
+BIO024,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt36-aves/BIO024.jpg,Mô hình chim hiện đại tổng quát không phải loài định danh,Bổ sung lớp lông bao và biến thể loài
+BIO051,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt36-aves/BIO051.jpg,Phục dựng đuôi xương dài vuốt tay và răng không suy khả năng bay hoặc màu lông,Đối chiếu điểm bám lông và tư thế
+SC075,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt36-aves/SC075.jpg,Cảnh đầm phá Jura minh họa không phải địa điểm thực hay kết luận sinh cảnh riêng,Tăng chiều sâu cây và lớp mặt nước
+SC036,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/SC036.jpg,Khoảng hóa thạch ước tính theo 5 loài có chồng lấn; không chuỗi tổ tiên,Bổ sung niên đại mẫu hóa thạch khác nếu cần
+SC078,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/SC078.jpg,Hai sinh cảnh cách điệu không gắn thời kỳ hay địa điểm cụ thể,Thêm bằng chứng phấn hoa trầm tích khi dựng tái hiện địa điểm
+BIO025,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO025.jpg,Sơ đồ thành viên nhóm; không topology tiến hóa hay mốc phân tách,Bổ sung nhóm nhánh và độ bất định nếu cần
+BIO056,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO056.jpg,Sọ A. afarensis minh họa nhỏ hơn về vòm; không đại diện mọi loài; không theo tỷ lệ,Đối chiếu mẫu hóa thạch trước minh họa giải phẫu chi tiết
+BIO057,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO057.jpg,Sọ H. habilis minh họa vòm nở và mặt răng nhỏ hơn; không mẫu CT,Đối chiếu mẫu hóa thạch cụ thể
+BIO058,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO058.jpg,Sọ H. erectus minh họa dài thấp và gờ mày rõ; có biến thiên,Đối chiếu Trinil 2 và quần thể khác
+BIO059,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO059.jpg,Sọ Neanderthal minh họa vòm thấp mặt giữa lỗ mũi lớn; không theo tỷ lệ,Đối chiếu La Ferrassie và biến thiên
+BIO060,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/vt39-hominin/BIO060.jpg,Sọ người hiện đại minh họa vòm tròn hàm gờ mày nhẹ; không theo tỷ lệ,Đối chiếu mẫu giải phẫu chuẩn nếu dùng chuyên sâu
