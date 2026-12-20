@@ -7,7 +7,7 @@
 - Nguồn công việc chính: `Phong-Lab-Vu-Tru-50-video-dai.xlsx` ở thư mục gốc. Đọc cả 5 sheet: **50 video**, **Đề cương**, **SEO video**, **SEO kênh**, **vidIQ**.
 - Sản xuất đúng 50 tập VT01–VT50, mỗi tập 15–24 phút theo thời lượng riêng trong Excel. Tổng kế hoạch là 960 phút (16 giờ). Không tạo Shorts trong phạm vi này.
 - 20 tập khám phá vũ trụ, 15 tập tìm sự sống ngoài Trái Đất, 10 tập Trái Đất và tiến hóa, 5 tập câu hỏi khoa học còn bỏ ngỏ. Giữ mã tập, chủ đề và ý định tìm kiếm riêng của từng tập.
-- Mục tiêu thiết kế: 120 tài sản đồ họa, 50 bối cảnh dùng chung và 8 mô-đun sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
+- Mục tiêu thiết kế: **250 tài sản đồ họa và hiệu ứng hình ảnh, 90 bối cảnh dùng chung, 30 kiểu chuyển động camera, 40 hiệu ứng âm thanh và 8 mô-đun sản xuất**. Đây là quy mô mở rộng dài hạn. Lập danh mục đầy đủ ngay, triển khai dần theo nhu cầu các video và năng lực máy. Không chờ hoàn thành toàn bộ thư viện mới bắt đầu sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
 - Bắt đầu bằng việc kiểm kê repo và máy dựng. Những số lượng nêu ở đây là chỉ tiêu thiết kế, không phải tài sản đã hoàn thành. Không báo cáo pass khi chưa chạy và kiểm tra thật.
 
 ## 2. Kiến trúc và tiêu chuẩn kỹ thuật
@@ -29,9 +29,11 @@ Tổ chức tối thiểu (điều chỉnh đường dẫn theo repo nếu đã 
 
 Tạo CLI có tài liệu lệnh thực tế để chọn một mã tập, render cảnh, render tập, chạy lô, chạy QA và tiếp tục job đã gián đoạn. Lưu seed, phiên bản engine, hash đầu vào và thông số render. Lệnh chạy lại phải tái sử dụng phần đã hoàn tất nếu đầu vào không đổi. Có chế độ preview nhẹ trước khi render đầy đủ.
 
-## 3. Thư viện 120 tài sản dùng chung
+## 3. Thư viện 250 tài sản dùng chung
 
 Lập `docs/ASSET_BIBLE.md` và manifest JSON/CSV cho tất cả ID bên dưới. Mỗi ID có tên, nhóm, mô tả khoa học, kích thước/đơn vị, file hoặc hàm tạo, vật liệu, chuyển động, nguồn tham khảo, giấy phép, biến thể mức chi tiết, trạng thái, tập sử dụng và QA. Các mô hình thủ tục hoặc dữ liệu quan sát được phép dùng thay cho mesh dựng tay nếu đáp ứng cảnh quay. Tạo các tài sản cần cho tập mở màn trước, hoàn thiện phần còn lại theo lô. Các tâm điểm khoa học phải có hình dáng riêng và biến thể tác nghiệp, không chỉ là một khối đổi màu.
+
+### 3.1. Danh mục nền tảng (120 ID giữ nguyên)
 
 | ID | Nhóm | SL | Danh sách định hướng (theo thứ tự ID) |
 |---|---|---:|---|
@@ -45,9 +47,39 @@ Lập `docs/ASSET_BIBLE.md` và manifest JSON/CSV cho tất cả ID bên dưới
 
 Tên và phương pháp dựng có thể tinh chỉnh sau nghiên cứu khoa học, giữ ổn định ID và ghi lý do sửa. Một ID có thể có các biến thể có ý nghĩa; không đếm bản sao, ảnh chụp hay nhiều LOD thành tài sản độc lập. Mô hình giả định như hành tinh thứ chín, LUCA, nội thất thiên thể chưa đo trực tiếp phải gắn nhãn minh họa đúng mức độ chắc chắn.
 
-## 4. Thư viện 50 bối cảnh có thể cấu hình
+### 3.2. Danh mục bổ sung (130 ID mới)
 
-Lập `docs/SCENE_BIBLE.md` và manifest. Mỗi cảnh có không gian, thang đo, asset IDs, phần chuyển động, camera, ánh sáng, dữ liệu nguồn, thời lượng, ảnh preview và QA. Phân bổ:
+Giữ nguyên PL001–PL025, AST001–AST020, EQ001–EQ015, BIO001–BIO025, GEO001–GEO015 và GFX001–GFX020. Mở rộng bằng các mã nối tiếp dưới đây. Cột cuối liệt kê lần lượt từng ID trong dải; ghi rõ nguồn khoa học và tình trạng minh họa trong manifest.
+
+| ID | Nhóm | SL | Danh sách định hướng (theo thứ tự ID) |
+|---|---|---:|---|
+| PL026–PL040 | Hành tinh, vệ tinh và vật thể nhỏ | 15 | Io, Callisto, Triton, Charon, Mimas, Tethys, Dione, Rhea, Hyperion, Iapetus, Ceres, Vesta, Ryugu, sao chổi 67P, ngoại hành tinh khí khổng lồ tổng quát. |
+| AST021–AST035 | Thiên thể và hiện tượng | 15 | tiền sao, sao lùn nâu, hệ sao đôi, sao siêu khổng lồ xanh, sao Wolf–Rayet, magnetar, hệ hai sao lùn trắng, hố đen khối lượng sao, hố đen khối lượng trung gian minh họa, quasar, nhân thiên hà hoạt động, cụm sao cầu, cụm sao mở, thiên hà lùn, quầng vật chất tối minh họa. |
+| EQ016–EQ025 | Tàu và thiết bị khoa học | 10 | Juno, Galileo, Mars Reconnaissance Orbiter, Curiosity, MAVEN, Kepler, TESS, Chandra, XMM-Newton, Gaia. |
+| BIO026–BIO060 | Sinh vật và giải phẫu | 35 | tế bào nhân thực minh họa, ty thể, lục lạp, màng tế bào, mô hình DNA, mô hình RNA, protein gấp cuộn, tardigrade, trùng lỗ, trùng roi, bọ ba thùy, Hallucigenia, Anomalocaris, bọt biển, sứa, san hô, ammonite, nautilus, cá sụn cổ, cá phổi, Acanthostega, Ichthyostega, lưỡng cư tổng quát, bò sát biển cổ, thú có vú cổ tổng quát, Archaeopteryx, Velociraptor, Triceratops, sauropod tổng quát, pterosaur, Australopithecus, Homo habilis, Homo erectus, Neanderthal, Homo sapiens minh họa giải phẫu. |
+| GEO016–GEO035 | Địa chất, mẫu vật và lab | 20 | bazan, granit, đá phiến sét, sa thạch, đá vôi, thiên thạch chondrite carbon, olivin, pyrit, magnetit, hematit, hóa thạch ammonite, hóa thạch bọ ba thùy, hóa thạch phân, mặt cắt miệng hố va chạm, ống khói thủy nhiệt, đá có vết băng hà, thiết bị khoan mẫu, máy phân tích mẫu phổ cầm tay, lam kính mẫu vi sinh, bộ dụng cụ tách DNA minh họa. |
+| GFX021–GFX035 | Đồ họa khoa học | 15 | chú giải phép đo và đơn vị, so sánh kích thước hành tinh, so sánh khoảng cách và quỹ đạo, hình học pha Mặt Trăng và nhật thực, sơ đồ khí nhà kính, mô hình thoát khí quyển, bản đồ nhiệt theo thời gian, mô hình tuần hoàn thủy văn, sơ đồ phản ứng hóa tổng hợp, cấu trúc phân tử và liên kết, dòng năng lượng hệ sinh thái, mặt cắt địa tầng có tuổi, so sánh dữ liệu quan sát và mô phỏng, biểu đồ xác suất và độ bất định, bảng kiểm chứng giả thuyết. |
+| FX001–FX020 | Hiệu ứng hình ảnh và shader | 20 | trường hạt bụi không gian, bụi bề mặt hành tinh, vệt sao băng, dòng vật chất bồi tụ, tia phản lực có tham số, luồng plasma minh họa, lớp khí quyển tán xạ ánh sáng, cực quang, cột phun băng/hơi nước, phun trào núi lửa, mây và thời tiết, mưa chất lỏng theo bối cảnh, sóng nước, hạt chất lơ lửng dưới biển, bong bóng và đối lưu thủy nhiệt, băng kết tinh, đá vỡ và ejecta, mô phỏng trường thấu kính, chuyển động hạt vi mô, bộ hiệu ứng chuyển lớp cắt khoa học. |
+| | **Tổng bổ sung** | **130** | |
+
+### 3.3. Tổng quy mô thư viện
+
+| Nhóm | Nền tảng | Bổ sung | Tổng |
+|---|---:|---:|---:|
+| Hành tinh và vật thể nhỏ (PL) | 25 | 15 | 40 |
+| Thiên thể và hiện tượng (AST) | 20 | 15 | 35 |
+| Thiết bị (EQ) | 15 | 10 | 25 |
+| Sinh vật và giải phẫu (BIO) | 25 | 35 | 60 |
+| Địa chất và lab (GEO) | 15 | 20 | 35 |
+| Đồ họa khoa học (GFX) | 20 | 15 | 35 |
+| Hiệu ứng hình ảnh (FX) | 0 | 20 | 20 |
+| **Tổng** | **120** | **130** | **250** |
+
+Các hiệu ứng FX là cấu hình/hàm có thể tái sử dụng. Một thiên thể AST và một hiệu ứng FX có thể cùng xuất hiện trong cảnh, nhưng chỉ đếm mỗi ID một lần nếu có chức năng và tài sản độc lập. Đối với sinh vật cổ, hình thái tái dựng phải dựa trên tài liệu chuyên ngành. Các danh mục trên là hàng đợi thiết kế để phát triển lâu dài, đánh dấu PLANNED trước khi thực sự xây dựng và kiểm thử.
+
+## 4. Thư viện 90 bối cảnh có thể cấu hình
+
+Lập `docs/SCENE_BIBLE.md` và manifest. Mỗi cảnh có không gian, thang đo, asset IDs, phần chuyển động, camera, ánh sáng, dữ liệu nguồn, thời lượng, ảnh preview và QA. Giữ 50 mã gốc và bổ sung 40 mã nối tiếp.
 
 | ID | SL | Bối cảnh định hướng |
 |---|---:|---|
@@ -56,9 +88,40 @@ Lập `docs/SCENE_BIBLE.md` và manifest. Mỗi cảnh có không gian, thang đ
 | SC028–SC037 | 10 | Trái Đất sơ khai; đại dương vi sinh; thời kỳ oxy hóa; Trái Đất đóng băng; biển Ediacara; vùng nước nông thời cá vây thùy; tiến hóa cá voi; khủng long và môi trường; giai đoạn tiến hóa loài người; đáy biển thủy nhiệt. |
 | SC038–SC042 | 5 | Phòng nghiên cứu mẫu đá; phòng kính hiển vi; phòng phân tích hóa học; bảo tàng hóa thạch; phòng quan sát và điều khiển kính thiên văn. |
 | SC043–SC050 | 8 | Không gian sơ đồ quỹ đạo; quy mô và timeline; bảng phổ/đường cong ánh sáng; đồ họa mặt cắt; bản đồ có dữ liệu; cây tiến hóa; biểu đồ khoa học và sai số; đối chiếu hai mô hình/giả thuyết. |
-| | **50** | |
+| SC051–SC060 | 10 | Hệ sao đôi, vùng từ trường sao neutron, thiên hà hoạt động/quasar, hệ sao lùn trắng, thấu kính hấp dẫn chi tiết, cụm sao, dòng bồi tụ theo góc nhìn, trường vật thể nhỏ, vành ngoài Hệ Mặt Trời, sao lùn đỏ và ngoại hành tinh nhìn từ xa. |
+| SC061–SC068 | 8 | Io núi lửa, Callisto hố va chạm, Triton băng lạnh, Ceres/Ryugu bề mặt vật thể nhỏ, Mặt Trăng địa hình, Sao Thủy địa hình, khí quyển hành tinh khí, tầng khí quyển ngoại hành tinh. |
+| SC069–SC078 | 10 | Thế giới tế bào, tổ hợp phân tử, rạn biển cổ, biển Cambri, biển có bò sát cổ, rừng dương xỉ, môi trường chim cổ, địa tầng sau va chạm, môi trường thú cổ, cảnh biến thể sinh cảnh người cổ. |
+| SC079–SC083 | 5 | Khu chuẩn bị mẫu thiên thạch, kho lưu trữ địa chất, lab sinh học phân tử, lab quang phổ, phòng phân tích dữ liệu quan sát. |
+| SC084–SC090 | 7 | Sơ đồ nhiệt và khí hậu, sơ đồ thoát khí quyển, không gian so sánh quá cảnh, biểu đồ phản ứng hóa học, không gian đọc dữ liệu kính viễn vọng, bản đồ địa tầng tương tác camera, không gian minh họa phân tử và cấu trúc. |
+| | **90** | |
 
-Tái sử dụng cấu hình, vật liệu, rig, camera và renderer để giảm thời gian. Mỗi tập phải có shotlist riêng phù hợp lời thuyết minh; tránh lặp cùng khung hình vô nghĩa. Khi thiếu cảnh đặc thù, mở rộng scene có tham số hoặc bổ sung cảnh mới, không hi sinh tính chính xác để ép vào 50 mẫu.
+Tái sử dụng cấu hình, vật liệu, rig, camera và renderer để giảm thời gian. Mỗi tập phải có shotlist riêng phù hợp lời thuyết minh; tránh lặp cùng khung hình vô nghĩa. Khi thiếu cảnh đặc thù, mở rộng scene có tham số hoặc bổ sung cảnh mới, không hi sinh tính chính xác để ép vào các mẫu đã định.
+
+### 4.1. Thư viện 30 kiểu camera
+
+| ID | SL | Kiểu chuyển động/Góc quay |
+|---|---:|---|
+| CAM001–CAM005 | 5 | toàn cảnh định vị tĩnh, trung cảnh theo chủ thể, cận cảnh di chuyển chậm, macro tập trung vào chi tiết, siêu cận cảnh vi mô. |
+| CAM006–CAM010 | 5 | dolly tiến, dolly lùi, trượt ngang, nâng hạ camera, orbit quanh vật thể. |
+| CAM011–CAM015 | 5 | orbit nghiêng, orbit cực, tracking theo tàu, tracking theo quỹ đạo thiên thể, fly-by có điểm định hướng. |
+| CAM016–CAM020 | 5 | fly-through có giới hạn clipping, chuyển từ toàn cảnh tới cận cảnh theo thang đo, di chuyển từ bề mặt tới góc nhìn ngoài không gian, quan sát mặt cắt, đi dọc mặt cắt địa tầng. |
+| CAM021–CAM025 | 5 | góc nhìn từ trên xuống, góc nhìn xiên thấp, góc nhìn ngang đường chân trời, rack focus mô phỏng cân nhắc, pan reveal chậm. |
+| CAM026–CAM030 | 5 | tilt reveal chậm, camera khóa theo chủ thể đang di chuyển, camera tĩnh dành cho bảng dữ liệu, so sánh hai góc nhìn bằng khung chia, chuyển từ ảnh quan sát sang mô hình tương ứng. |
+| **Tổng** | **30** | |
+
+Camera có tham số vị trí, điểm nhìn, tiêu cự/FOV, thời lượng, đường chuyển động, easing và giới hạn clipping. Ưu tiên sự dễ hiểu, tỉ lệ đúng và khả năng đọc trên điện thoại. Kiểm preview từng kiểu khi đưa vào engine.
+
+### 4.2. Thư viện 40 hiệu ứng âm thanh
+
+| ID | SL | Âm thanh |
+|---|---:|---|
+| SFX001–SFX010 | 10 | nền không gian trừu tượng nhẹ, chuyển cảnh quy mô vũ trụ, tín hiệu điện tử ngắn, nhịp căng thẳng thấp, âm dâng mở cảnh, âm trầm minh họa thiên thể, xung nhịp dữ liệu, quét phổ, điểm báo dữ liệu, âm nhấn xuất hiện chú giải. |
+| SFX011–SFX020 | 10 | gió nhẹ, gió mạnh có bối cảnh khí quyển, mưa, sóng nước, dòng nước chảy, lách tách băng, băng nứt, bọt khí dưới nước, dòng nước thủy nhiệt, chuyển động trầm tích. |
+| SFX021–SFX030 | 10 | đá lăn, đá vỡ, địa hình rung minh họa, phun trào minh họa, va chạm nhẹ, tiếng thiết bị cơ khí, servo robot, động cơ phòng lab, tiếng nút bấm thiết bị, máy phân tích mẫu. |
+| SFX031–SFX040 | 10 | kính hiển vi điều chỉnh, tiếng đặt lọ mẫu, âm mở cơ cấu tàu minh họa, âm tín hiệu liên lạc mô phỏng, bầu không khí rừng cổ minh họa, nền sinh cảnh biển cổ minh họa, âm dẫn sang câu hỏi, âm nhấn phát hiện, chuyển chương nhẹ, âm kết tập. |
+| **Tổng** | **40** | |
+
+Lưu manifest SFX gồm nguồn, giấy phép, tần số lấy mẫu, mức âm, file, biến thể, QA và thông tin ghi công nếu cần. Âm thanh mô phỏng phải phù hợp bối cảnh và không làm người xem hiểu rằng âm truyền qua chân không. Các chuyển âm dựa trên dữ liệu khoa học cần nguồn và cách chuyển đổi rõ ràng. Nhạc nền được quản lý độc lập. Camera và SFX không cộng vào 250 tài sản đồ họa.
 
 ## 5. Tám mô-đun sản xuất bắt buộc
 
@@ -104,13 +167,15 @@ Tái sử dụng cấu hình, vật liệu, rig, camera và renderer để giả
 
 | Mốc | Công việc |
 |---|---|
-| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 960 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest, RUNBOOK và PROGRESS. |
+| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 960 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest cho đủ 250 tài sản, 90 bối cảnh, 30 camera, 40 SFX, RUNBOOK và PROGRESS. Các ID chưa xây dựng ghi PLANNED. |
 | CP01 | Xây khung renderer, dữ liệu episode/shot, camera, audio/TTS; tạo smoke test ngắn chạy được, kiểm thử trên CPU. |
 | CP02 | Ưu tiên tài sản và bối cảnh cho VT01–VT06. Kiểm preview hố đen, Andromeda và đại dương dưới băng; hoàn chỉnh đoạn thử 60–120 giây có lời đọc và phụ đề. |
 | CP03 | Sản xuất đủ VT01–VT06 theo Excel; kiểm QA từng tập, ghi benchmark, sửa engine. |
 | CP04 | VT07–VT20; bổ sung tài sản và bối cảnh cần dùng, kiểm duyệt từng tập. |
 | CP05 | VT21–VT35; tiếp tục mở rộng thư viện theo đúng ID. |
-| CP06 | VT36–VT50; hoàn thành thư viện, tổng hợp QA, rà soát toàn bộ 50 tập và metadata. |
+| CP06 | VT36–VT50, tổng hợp QA, rà soát toàn bộ 50 tập và metadata. Kiểm kê thư viện đã sử dụng và phần còn PLANNED, tiếp tục bổ sung dần cho các tập tương lai. Không trì hoãn 50 tập vì các ID chưa cần dùng. |
+
+Chiến lược làm dần: ưu tiên đúng tài sản, bối cảnh, camera và SFX cần cho tập đang sản xuất. Sau mỗi lô, kiểm tra khả năng tái sử dụng, chất lượng và backlog. Mở rộng từng ID khi có nhu cầu thật hoặc khi tối ưu chất lượng. Giữ mục tiêu dài hạn 250/90/30/40, không yêu cầu hoàn tất toàn bộ trước khi dựng VT01 hoặc trước khi xuất bản 50 tập đạt QA.
 
 Ở mỗi checkpoint, ghi `docs/PROGRESS.md`: thời điểm, branch/commit, lệnh thực sự đã chạy, episode IDs, shot IDs, tài sản đạt/thiếu, thành phẩm, thông số đo, lỗi, cách khắc phục, việc tiếp theo. Bổ sung bảng trạng thái theo VT01–VT50; mặc định giữ nguyên Excel gốc và khóa ID. Nếu cập nhật tiến độ Excel, giữ cả 5 sheet, công thức, link nguồn và dữ liệu SEO; QA lại trước khi commit. Tránh đổi tiêu đề hàng loạt.
 
@@ -120,4 +185,4 @@ Tái sử dụng cấu hình, vật liệu, rig, camera và renderer để giả
 - Repo công khai: không commit API key, token, file cookie, thông tin cá nhân hoặc tài nguyên không có quyền phân phối. Thêm .gitignore cho cache, thư mục build, file môi trường, media nặng và file tạm; chỉ đưa mã, cấu hình, manifest và báo cáo cần thiết lên GitHub. Video nặng lưu ở nơi được cấp quyền, ghi vị trí thực trong báo cáo.
 - Kiểm tra phụ thuộc thật, ưu tiên offline/CPU và tài nguyên sẵn có. Không phát sinh chi phí API/mua dịch vụ ngoài quyền được giao. Nếu tài nguyên chưa đủ, tiếp tục triển khai phần khả thi, ghi rõ giới hạn và đề xuất phương án.
 - Khi được giao triển khai, tự tiếp tục từ checkpoint gần nhất, sửa lỗi và kiểm tra lại trong phạm vi được cấp. Không tự dựng lại mọi thứ khi đã có tài sản hợp lệ. Không dừng ở báo cáo nếu có thể hoàn thành bước được giao.
-- Tiêu chí kết thúc dự án: 50 mã tập khác nhau, đủ 50 MP4 dài đạt QA, đủ phụ đề/thumbnail/SEO, hồ sơ nguồn và giấy phép, tài sản tái sử dụng, hướng dẫn chạy lại và checkpoint hoàn chỉnh. Báo riêng các phần chưa đạt, không tính đề cương hoặc clip preview là video final.
+- Tiêu chí kết thúc dự án: 50 mã tập khác nhau, đủ 50 MP4 dài đạt QA, đủ phụ đề/thumbnail/SEO, hồ sơ nguồn và giấy phép, các tài sản tái sử dụng đã được dùng và đã QA, hướng dẫn chạy lại và checkpoint hoàn chỉnh. Báo riêng số tài sản, bối cảnh, camera và SFX đã đạt so với mục tiêu dài hạn 250/90/30/40. Báo riêng các phần chưa đạt, không tính đề cương hoặc clip preview là video final.
