@@ -14,3 +14,11 @@ Excel gốc, sheet **Đề cương**, chứa liên kết tham khảo theo VT01�
 | CAM và SFX | Camera thử trên mô hình tổng hợp. Âm thanh tổng hợp thủ tục, dùng như thiết kế âm thanh dựng phim hoặc foley trong môi trường phù hợp. |
 
 Ưu tiên VT01–VT06 dùng các nguồn ngay ở cột H của **Đề cương**. Các hướng cải tiến trong danh mục cần kiểm từng mệnh đề, tỷ lệ, thời điểm và quyền nguồn trước khi dựng bản phát hành. Các bề mặt ngoại hành tinh, Hành tinh thứ chín, LUCA, nội thất Europa/Enceladus và chuyển động thiên hà dùng giả định hoặc sơ đồ bổ trợ có nhãn.
+
+## M31 Andromeda và ba mốc truyền ánh sáng (lô QA VT02)
+
+- [NASA Science: Messier 31](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/): M31 cách Trái Đất khoảng 2,5 triệu năm ánh sáng, nhìn gần cạnh đĩa, góc nghiêng khoảng 77°, có dải bụi tối. AST015/SC006 dùng hình do mã sinh, không lấy pixel hay độ sáng từ Hubble; vùng bụi, vị trí sao, màu và góc xoay trong khung đều là minh họa.
+- [NASA Science: How Does Webb See Back in Time?](https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/): khoảng 1,3 giây từ Mặt Trăng tới Trái Đất.
+- [NASA Science: Cosmic Distances](https://science.nasa.gov/universe/cosmic-distances/): khoảng 8 phút từ Mặt Trời; năm ánh sáng biểu thị khoảng cách. SC005/GFX001 phân biệt ba mốc bằng ô rời, không dùng trục hoặc khoảng cách vẽ để so tỷ lệ.
+
+Đối chiếu ngày 20/12/2026. Không sử dụng ảnh quan sát của bất kỳ nguồn nào cho lô này.

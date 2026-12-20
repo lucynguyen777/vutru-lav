@@ -1,6 +1,9 @@
 import unittest
 import numpy as np
 from engine.studio import render
+from engine.camera import pose
+from assets.andromeda import render_andromeda
+from PIL import Image
 from pipeline.upgrade_queue import queue
 
 
@@ -16,8 +19,21 @@ class UpgradeEvidenceTests(unittest.TestCase):
         b=np.asarray(render('CAM010',(640,360),1),dtype=np.float32)
         self.assertGreater(np.abs(a[:290]-b[:290]).mean(),1.0)
 
+    def test_dolly_has_fixed_focal_length_and_direction(self):
+        poses=[pose(6,i/24) for i in range(25)]
+        self.assertTrue(all(p.fov==poses[0].fov and p.target==poses[0].target for p in poses))
+        self.assertTrue(all(a.eye[2]>b.eye[2] for a,b in zip(poses,poses[1:])))
+        self.assertNotEqual(render('CAM006',(400,224),0).tobytes(),render('CAM006',(400,224),1).tobytes())
+
+    def test_m31_is_repeatable_and_screen_safe(self):
+        bg=Image.new('RGB',(640,360),(8,15,32))
+        a=np.asarray(render_andromeda(bg))
+        self.assertTrue(np.array_equal(a,np.asarray(render_andromeda(bg))))
+        self.assertGreater(a[80:210,220:420].mean(),a[:25].mean()+15)
+        self.assertLess(a[-12:,:,:].mean(),35)
+
     def test_scene_labels_and_silhouettes_720(self):
-        for n in ('SC057','EQ009','GFX003'):
+        for n in ('SC057','EQ009','GFX003','SC005','SC006','GFX001','AST015'):
             with self.subTest(asset=n):
                 a=np.asarray(render(n,(640,360),.4))
                 self.assertEqual(a.shape,(360,640,3))

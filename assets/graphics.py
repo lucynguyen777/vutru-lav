@@ -110,12 +110,29 @@ def chart(b,n):
         raise KeyError(n)
 
 
+def light_travel_board(b):
+    # Categorical cards: equal widths intentionally do not encode distances.
+    for i,(title,value,color) in enumerate((
+            ('Mặt Trăng','~1,3 giây',ICE),
+            ('Mặt Trời','~8 phút',GOLD),
+            ('Andromeda','~2,5 triệu năm',MINT))):
+        left=.027+i*.323
+        b.box(left,.23,.30,.50,(19,40,61),(53,85,115))
+        b.line([(left+.012,.24),(left+.286,.24)],color,3)
+        cx=left+.15
+        b.text(cx,.37,title,WHITE)
+        b.text(cx,.585,value,color)
+    b.text(.5,.07,'Ánh sáng đi đến Trái Đất mất bao lâu?',WHITE)
+    b.text(.5,.93,'Ba mốc rời nhau, các ô không vẽ theo tỉ lệ',ICE)
+
+
 def diagram(b,n):
     if n in (9,10,17,18,20,33,34):
         chart(b,n)
-    elif n in (1,2,14,21):
+    elif n==1:
+        light_travel_board(b)
+    elif n in (2,14,21):
         labels={
-            1: [('Mặt Trăng','~1,3 giây'),('Mặt Trời','~8,3 phút'),('Andromeda','~2,5 triệu năm')],
             2: [('1/1','Vũ trụ sơ khai'),('Đầu 9','Hệ Mặt Trời'),('31/12','Con người')],
             14:[('~4,54 tỉ năm','Trái Đất'),('~541 triệu năm','Đầu Cambri'),('66 triệu năm','Ranh giới K–Pg')],
             21:[('km','Khoảng cách'),('s','Thời gian'),('K','Nhiệt độ'),('nm','Bước sóng')],

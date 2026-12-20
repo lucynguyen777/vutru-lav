@@ -98,3 +98,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Hình EQ009 phân biệt chảo thu, chân đỡ, cụm thu và bệ; không tự nhận tái hiện trạm có thật. SC057 là hai minh họa khác nhau, không phải phép chiếu vật lý cùng một quan sát.
 - Lệnh kiểm: `python -m pipeline.upgrade_queue --json build/asset-queue.json`; `python -m pipeline.studio render <ID> --width 1280`; `python -m pipeline.media CAM --id 10`; `python -m unittest discover -s tests -v`. Bằng chứng và điểm trong qa/ASSET_UPGRADES.csv.
 - Tiếp lô SC005, SC006, AST015, GFX001; ưu tiên chiều sâu thiên hà Andromeda, tương phản màn hình nhỏ và bố cục khoảng cách ánh sáng. SFX001 chỉ nâng khi có thể nghe bản thực; báo HOLD thay cho đoán.
+
+### QA-T05 lô Andromeda · 20/12/2026
+
+- Không dùng lịch tự chạy, không sản xuất tập. Nhánh asset-qa-410: AST015, SC005, SC006, GFX001 và CAM006 lên 5/10 ở mức bản thử sau khi mở ảnh/ba mốc khung. Tổng 11/410, 359 mã hình/camera còn chờ nâng và 40 SFX chờ nghe.
+- M31 thể hiện phần phình sáng, đĩa nghiêng và bụi tối bằng hình sinh mã, không giả làm ảnh Hubble. Ba mốc thời gian lấy theo NASA và hiển thị bằng thẻ riêng không có tỷ lệ giả. CAM006 tiến thật trong tọa độ cảnh, không đổi tiêu cự. Đã nâng chủ thể nền trước để tránh dính dải chữ; clip QC 96 khung/8 giây/12 fps, FFmpeg decode hết không lỗi.
+- Đã chạy bốn lệnh render 1280×720, `python -m pipeline.media CAM --id 6`, FFmpeg kiểm decode và 9/9 unit test. Bằng chứng: qa/VT02-asset-batch03.jpg. Tiếp Europa: SC016, SC017, PL010, GEO004, EQ003.

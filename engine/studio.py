@@ -13,6 +13,11 @@ SCIENCE_LABELS = {
     'AST029': 'Minh họa ứng viên · Không theo tỷ lệ',
     'AST035': 'Sơ đồ giả thuyết · Không quan sát trực tiếp',
     'BIO001': 'Giả thuyết về LUCA · Hình thái chưa biết',
+    'AST015': 'Minh họa M31 · Không phải ảnh Hubble',
+    'SC006': 'Minh họa M31 nhìn gần cạnh đĩa · Không phải ảnh Hubble',
+    'SC005': 'Thời gian ánh sáng đến Trái Đất · Không theo tỉ lệ',
+    'GFX001': 'Năm ánh sáng là đơn vị khoảng cách',
+    'CAM006': 'Dolly tiến thật trong cảnh · Không đổi tiêu cự',
     'SC001': 'Minh họa M87* · Không phải ảnh EHT',
     'SC057': 'Hai minh họa khác nhau, không phải ảnh quan sát',
     'EQ009': 'Cụm kính minh họa · Không phải bản dựng một trạm thật',
@@ -63,6 +68,18 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if key in ('AST015','SC006'):
+        from assets.andromeda import render_andromeda
+        w,h=size
+        sky=Stage(size,eye=(.2,1.05,8),seed=1531,backdrop='space',time=time)
+        bright=render_andromeda(sky.image,scale=1.00 if key=='AST015' else 1.05)
+        sky.image=bright
+        sky.draw=ImageDraw.Draw(bright)
+        if key=='SC006':
+            sky.draw.text((w*.08,h*.10),'M31 · Andromeda',font=font(max(11,w//38),True),fill=WHITE)
+            sky.draw.text((w*.08,h*.162),'Cách Trái Đất khoảng 2,5 triệu năm ánh sáng',font=font(max(8,w//55)),fill=ICE)
+        label(sky,key)
+        return bright
     if key in ('AST007','SC001'):
         from assets.m87 import overlay_ring
         w,h=size
