@@ -1,0 +1,123 @@
+# AGENTS.md — Phòng Lab Vũ Trụ
+
+## 1. Mục tiêu và phạm vi
+
+- Repo: `lucynguyen777/vutru-lav`.
+- Xây một hệ thống sản xuất phim tài liệu khoa học tiếng Việt, có phim trường 3D và thư viện dùng lại được. Khán giả mục tiêu là người Việt Nam yêu thích khám phá vũ trụ, sinh học, nguồn gốc sự sống và tiến hóa.
+- Nguồn công việc chính: `Phong-Lab-Vu-Tru-50-video-dai.xlsx` ở thư mục gốc. Đọc cả 5 sheet: **50 video**, **Đề cương**, **SEO video**, **SEO kênh**, **vidIQ**.
+- Sản xuất đúng 50 tập VT01–VT50, mỗi tập 15–24 phút theo thời lượng riêng trong Excel. Tổng kế hoạch là 960 phút (16 giờ). Không tạo Shorts trong phạm vi này.
+- 20 tập khám phá vũ trụ, 15 tập tìm sự sống ngoài Trái Đất, 10 tập Trái Đất và tiến hóa, 5 tập câu hỏi khoa học còn bỏ ngỏ. Giữ mã tập, chủ đề và ý định tìm kiếm riêng của từng tập.
+- Mục tiêu thiết kế: 120 tài sản đồ họa, 50 bối cảnh dùng chung và 8 mô-đun sản xuất. Số cảnh quay dự kiến 3.840–5.760 cho 960 phút nếu mỗi cảnh trung bình 10–15 giây. Được điều chỉnh nhịp theo nội dung. Không ép cắt cảnh hoặc kéo dài video để đạt số lượng.
+- Bắt đầu bằng việc kiểm kê repo và máy dựng. Những số lượng nêu ở đây là chỉ tiêu thiết kế, không phải tài sản đã hoàn thành. Không báo cáo pass khi chưa chạy và kiểm tra thật.
+
+## 2. Kiến trúc và tiêu chuẩn kỹ thuật
+
+Ưu tiên chạy được trên CPU, tiết kiệm RAM/đĩa và dùng mã nguồn mở. Có thể chọn Blender render CPU hoặc WebGL/Three.js kèm renderer headless khi đã thử nghiệm trong môi trường hiện tại. Dùng Python/Node.js để điều phối và FFmpeg/FFprobe cho đóng gói, âm thanh, kiểm tra media. TTS tiếng Việt chạy cục bộ nếu khả thi. Không giả định có GPU, API trả phí, tài khoản dịch vụ hoặc quyền YouTube. Đo hiệu suất thật trước khi chọn renderer; không phụ thuộc một công cụ chưa cài được.
+
+Tổ chức tối thiểu (điều chỉnh đường dẫn theo repo nếu đã có engine phù hợp):
+
+| Thư mục | Công việc |
+|---|---|
+| `engine/` | Renderer, mô phỏng khoa học, camera, ánh sáng, vật liệu, compositor |
+| `assets/` | Mô hình 3D, texture, rig, đồ họa, hiệu ứng, cấu hình tài sản |
+| `scenes/` | Bối cảnh có tham số, ánh sáng, điểm đặt camera và animation |
+| `episodes/VTxx/` | Hồ sơ riêng từng tập: nghiên cứu, script, storyboard, shotlist, âm thanh, SEO |
+| `pipeline/` | Nhập Excel, lập kế hoạch, tạo job, dựng, render, TTS, mix, phụ đề, kiểm thử |
+| `tests/` | Kiểm thử engine, vật lý, dữ liệu, timeline và lỗi hồi quy |
+| `outputs/VTxx/` | MP4, thumbnail, SRT, metadata và QA (không commit media nặng) |
+| `docs/` | ASSET_BIBLE.md, SCENE_BIBLE.md, SOURCES.md, LICENSES.md, PROGRESS.md và RUNBOOK.md |
+
+Tạo CLI có tài liệu lệnh thực tế để chọn một mã tập, render cảnh, render tập, chạy lô, chạy QA và tiếp tục job đã gián đoạn. Lưu seed, phiên bản engine, hash đầu vào và thông số render. Lệnh chạy lại phải tái sử dụng phần đã hoàn tất nếu đầu vào không đổi. Có chế độ preview nhẹ trước khi render đầy đủ.
+
+## 3. Thư viện 120 tài sản dùng chung
+
+Lập `docs/ASSET_BIBLE.md` và manifest JSON/CSV cho tất cả ID bên dưới. Mỗi ID có tên, nhóm, mô tả khoa học, kích thước/đơn vị, file hoặc hàm tạo, vật liệu, chuyển động, nguồn tham khảo, giấy phép, biến thể mức chi tiết, trạng thái, tập sử dụng và QA. Các mô hình thủ tục hoặc dữ liệu quan sát được phép dùng thay cho mesh dựng tay nếu đáp ứng cảnh quay. Tạo các tài sản cần cho tập mở màn trước, hoàn thiện phần còn lại theo lô. Các tâm điểm khoa học phải có hình dáng riêng và biến thể tác nghiệp, không chỉ là một khối đổi màu.
+
+| ID | Nhóm | SL | Danh sách định hướng (theo thứ tự ID) |
+|---|---|---:|---|
+| PL001–PL025 | Hành tinh, vệ tinh, tiểu hành tinh, ngoại hành tinh | 25 | Mặt Trời được quản lý ở nhóm AST; ở đây gồm Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa, Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương, Mặt Trăng, Europa, Enceladus, Titan, Ganymede, Sao Diêm Vương, Bennu, TRAPPIST-1 b/c/d/e/f/g/h (7 ID), Proxima Centauri b, hành tinh thứ chín giả định, ngoại hành tinh đá tổng quát. |
+| AST001–AST020 | Thiên thể và hiện tượng | 20 | Mặt Trời, sao lùn đỏ, sao khối lượng lớn, sao khổng lồ đỏ, sao lùn trắng, sao neutron/pulsar, hố đen M87*, Sagittarius A*, cặp hố đen, đĩa bồi tụ và tia phản lực, tàn dư siêu tân tinh, tinh vân, cụm sao, Dải Ngân Hà, Andromeda, cụm thiên hà, thấu kính hấp dẫn, mô hình bức xạ nền vi sóng, mạng vũ trụ, bụi và sao chổi/sao băng. |
+| EQ001–EQ015 | Tàu và thiết bị khoa học | 15 | Hubble, James Webb, Europa Clipper, Cassini, Perseverance, OSIRIS-REx, Voyager 1, New Horizons, đài vô tuyến EHT, đài quang học quan sát quỹ đạo sao, thiết bị LIGO, kính thiên văn vô tuyến SETI, máy quang phổ, thiết bị đo quá cảnh, khoang lấy/trả mẫu. |
+| BIO001–BIO025 | Sinh vật và mô hình sinh học | 25 | Tế bào LUCA giả định, vi khuẩn và cổ khuẩn minh họa riêng (2 ID), vi khuẩn lam, tảo, sinh vật đơn bào, vi khuẩn hóa tổng hợp, giun ống thủy nhiệt, sinh vật biển sâu, Dickinsonia, Charnia, Kimberella, sinh vật đáy biển cổ tổng quát, Tiktaalik, cá vây thùy, động vật bốn chi sớm, Pakicetus, Ambulocetus, Basilosaurus, cá voi hiện đại có sơ đồ xương, khủng long chân thú, khủng long ăn thực vật, chim cổ, chim hiện đại, hominin minh họa cây tiến hóa (có biến thể được kiểm chứng). |
+| GEO001–GEO015 | Địa chất và phòng lab | 15 | Đá trầm tích Sao Hỏa, mẫu Bennu, lõi băng, mặt cắt Europa, mặt cắt Enceladus, trầm tích Titan, miệng hố va chạm, lớp ranh giới địa chất K–Pg, stromatolite, đá và mạch khoáng thủy nhiệt, mẫu đá Trái Đất cổ, hóa thạch cá/chi (biến thể), bộ mẫu xương hóa thạch, kính hiển vi, bộ ống nghiệm/khay mẫu. |
+| GFX001–GFX020 | Đồ họa khoa học | 20 | Thước năm ánh sáng, lịch vũ trụ, sơ đồ bóng hố đen, quỹ đạo sao S2, va chạm thiên hà, mặt cắt nội thất hành tinh, sơ đồ năng lượng và hóa học, phổ điện từ, đường cong ánh sáng quá cảnh, phổ hấp thụ khí quyển, vùng có thể ở được, chu kỳ sao, sơ đồ tiến hóa nguyên tố, dòng thời gian địa chất, cây tiến hóa, so sánh giải phẫu, sóng hấp dẫn, đồ thị Hubble, bản đồ có chú giải, đồ thị sai số/so sánh dữ liệu. |
+| | **Tổng** | **120** | |
+
+Tên và phương pháp dựng có thể tinh chỉnh sau nghiên cứu khoa học, giữ ổn định ID và ghi lý do sửa. Một ID có thể có các biến thể có ý nghĩa; không đếm bản sao, ảnh chụp hay nhiều LOD thành tài sản độc lập. Mô hình giả định như hành tinh thứ chín, LUCA, nội thất thiên thể chưa đo trực tiếp phải gắn nhãn minh họa đúng mức độ chắc chắn.
+
+## 4. Thư viện 50 bối cảnh có thể cấu hình
+
+Lập `docs/SCENE_BIBLE.md` và manifest. Mỗi cảnh có không gian, thang đo, asset IDs, phần chuyển động, camera, ánh sáng, dữ liệu nguồn, thời lượng, ảnh preview và QA. Phân bổ:
+
+| ID | SL | Bối cảnh định hướng |
+|---|---:|---|
+| SC001–SC015 | 15 | Ảnh hố đen và đĩa sáng; trung tâm Ngân Hà; quỹ đạo sao; hai hố đen hợp nhất; xa điểm quan sát bằng năm ánh sáng; thiên hà xoắn ốc; hai thiên hà tiến gần; cụm thiên hà; vũ trụ sơ khai; tinh vân hình thành sao; sao tiến hóa; siêu tân tinh; pulsar; Hệ Mặt Trời nhìn xa; môi trường liên sao. |
+| SC016–SC027 | 12 | Europa bề mặt; Europa đại dương dưới băng; Enceladus và cột phun; Titan khí quyển/sông hồ; Sao Hỏa Jezero; Sao Hỏa thạch tầng và bầu trời; Sao Kim; ngoại hành tinh quanh sao lùn đỏ; Sao Mộc; vành đai Sao Thổ; Ganymede; Sao Diêm Vương. |
+| SC028–SC037 | 10 | Trái Đất sơ khai; đại dương vi sinh; thời kỳ oxy hóa; Trái Đất đóng băng; biển Ediacara; vùng nước nông thời cá vây thùy; tiến hóa cá voi; khủng long và môi trường; giai đoạn tiến hóa loài người; đáy biển thủy nhiệt. |
+| SC038–SC042 | 5 | Phòng nghiên cứu mẫu đá; phòng kính hiển vi; phòng phân tích hóa học; bảo tàng hóa thạch; phòng quan sát và điều khiển kính thiên văn. |
+| SC043–SC050 | 8 | Không gian sơ đồ quỹ đạo; quy mô và timeline; bảng phổ/đường cong ánh sáng; đồ họa mặt cắt; bản đồ có dữ liệu; cây tiến hóa; biểu đồ khoa học và sai số; đối chiếu hai mô hình/giả thuyết. |
+| | **50** | |
+
+Tái sử dụng cấu hình, vật liệu, rig, camera và renderer để giảm thời gian. Mỗi tập phải có shotlist riêng phù hợp lời thuyết minh; tránh lặp cùng khung hình vô nghĩa. Khi thiếu cảnh đặc thù, mở rộng scene có tham số hoặc bổ sung cảnh mới, không hi sinh tính chính xác để ép vào 50 mẫu.
+
+## 5. Tám mô-đun sản xuất bắt buộc
+
+1. **Dựng 3D:** tải/tạo asset, vật liệu PBR phù hợp, LOD, render headless và compositing.
+2. **Mô phỏng khoa học:** chuyển động quỹ đạo, sự chiếu sáng, góc quan sát, hiện tượng thiên văn/sinh học; phân biệt mô phỏng định lượng với minh họa. Dùng đơn vị và thang đo rõ ràng, kiểm độ nhất quán.
+3. **Camera:** toàn cảnh, trung cảnh, cận cảnh, macro, quỹ đạo, fly-through, tracking và camera tĩnh đọc biểu đồ. Chuyển động mượt, an toàn clipping, có điểm nhìn chính, tránh chóng mặt.
+4. **Ánh sáng và hiệu ứng:** tương phản đủ đọc trên điện thoại, ánh sáng không gian, khí quyển, bụi, nước, băng, hiệu ứng hạt có giới hạn hợp lý. Hình ảnh điện ảnh nhưng không gây hiểu sai.
+5. **TTS:** giọng Việt tự nhiên, nhất quán qua các tập, từ điển phát âm tên khoa học, điều khiển nhịp/ngắt; căn timestamp theo audio thật. Không sao chép giọng người khác khi chưa có quyền.
+6. **Âm thanh:** nhạc nền có quyền sử dụng, foley/FX phù hợp; mô tả rõ âm thanh chuyển đổi dữ liệu và âm thanh nghệ thuật trong cảnh không gian. Giọng đọc phải nổi bật. Chuẩn mục tiêu khoảng -14 LUFS tích hợp và true peak không quá -1 dBTP, kiểm bằng phép đo thực tế.
+7. **Dựng phim:** ghép cảnh, ảnh quan sát, đồ họa, audio, phụ đề SRT UTF-8, metadata, thumbnail, xuất MP4 theo cấu hình thống nhất.
+8. **QA:** kiểm tra tính khoa học, quyền tài sản, lời thuyết minh, khung hình, audio, thời lượng, phụ đề, nhịp, SEO, báo cáo và checkpoint tự động.
+
+## 6. Chất lượng nội dung khoa học và tài nguyên
+
+- Nghiên cứu từng tập từ nguồn trong sheet Đề cương, đối chiếu nghiên cứu gốc, cơ quan khoa học, trường đại học và tài liệu có thẩm quyền phù hợp. Kiểm tra nguồn thực tế trước khi khẳng định con số, phát hiện mới hay sự tồn tại của sự sống ngoài Trái Đất.
+- Không bịa hình ảnh quan sát, lời trích dẫn, số liệu hoặc kết luận. Nêu sự khác nhau giữa quan sát, mô hình, giả thuyết và phần chưa biết. Ghi rõ ngày dữ liệu khi diễn biến có thể thay đổi.
+- Với mỗi phát biểu quan trọng, ghi claim, nguồn URL/DOI, ngày truy cập và đoạn chứng cứ vào `episodes/VTxx/sources.md` hoặc bảng tương đương.
+- Chỉ dùng tài liệu ảnh/video/nhạc/mô hình có giấy phép phù hợp với mục đích sử dụng, kể cả thương mại và chỉnh sửa nếu cần. Kiểm từng tài sản, ghi tác giả/tổ chức, link nguồn, giấy phép, yêu cầu ghi công vào `docs/LICENSES.md`; không mặc định mọi ảnh NASA/ESA đều được dùng tự do. Tự tạo tài sản còn thiếu hoặc thay bằng minh họa có nhãn.
+- Hình ảnh thật/ảnh xử lý/mô phỏng/AI minh họa phải nhận diện đúng trong video khi cần. Giữ đúng bối cảnh và không bóp méo dữ liệu để tạo cảnh hấp dẫn. Thêm ghi công vào mô tả theo yêu cầu giấy phép.
+- Tỷ lệ thời lượng tham khảo: 50% 3D, 30% tư liệu thực, 20% đồ họa khoa học. Tùy từng tập dùng tỷ lệ khác nếu phù hợp nội dung. Không thay cảnh khoa học phức tạp bằng hình ảnh ngẫu nhiên.
+
+## 7. Quy trình cho từng tập
+
+1. Đọc các hàng cùng ID trong Excel. Giữ tiêu đề, trọng tâm nội dung và SEO; nếu phải sửa vì bằng chứng khoa học, ghi lý do và cập nhật nhất quán.
+2. Viết lời thuyết minh đầy đủ bằng tiếng Việt dựa trên đề cương. Mở bằng câu hỏi hoặc hình ảnh có sức hút, triển khai vấn đề, giải thích, kiểm chứng và kết luận. Không lặp văn bản để kéo thời lượng.
+3. Viết storyboard/shotlist chứa `shot_id`, timecode dự kiến, đoạn narration, loại shot, asset IDs, scene ID, camera, hành động, nguồn hoặc nhãn minh họa, đồ họa và âm thanh. Mỗi cảnh truyền đạt một thông tin có ích. Thời lượng shot phụ thuộc diễn tiến; khoảng 10–15 giây là mốc dự toán, cảnh đọc dữ liệu có thể dài hơn.
+4. Tạo TTS, đo thời lượng thật và dựng timeline; rút/gia tăng phần lời và cảnh có nội dung bổ ích để đạt thời lượng trong Excel.
+5. Render preview các cảnh mới và đoạn kết hợp đầu tiên 60–120 giây, kiểm tra khoa học, camera, vật liệu, audio, phụ đề. Sửa lỗi hệ thống trước khi chạy bản đầy đủ.
+6. Render từng đoạn, checkpoint từng shot, cache tài sản và âm thanh, ghép bản final. Khi lỗi, tiếp tục từ đoạn còn thiếu sau khi sửa, không render lại toàn bộ nếu phần cũ còn hợp lệ.
+7. Xuất sản phẩm `outputs/VTxx/VTxx.mp4`, `VTxx.srt`, `VTxx-thumbnail.jpg`, `VTxx-metadata.json`, `VTxx-qa.json` và nội dung mô tả đã gắn nguồn. Metadata gồm tiêu đề, mô tả, tags, hashtag, playlist, chương có timestamp thật, tập liên quan, ghi công. Dùng đúng dữ liệu SEO trong Excel và sửa khi cần; không bịa thêm search volume/điểm cạnh tranh.
+8. Kiểm tra từng file và báo cáo QA. Chỉ đánh dấu đã dựng khi MP4 final tồn tại, mở được và QA xác nhận. Chỉ đánh dấu đã đăng khi kiểm tra được trên YouTube. Không tự đăng hoặc hẹn lịch chỉ vì đã render xong; thực hiện khi có chỉ thị xuất bản tương ứng.
+
+## 8. Tiêu chuẩn xuất bản và QA
+
+- Khung ngang 16:9, mục tiêu Full HD 1920×1080, 30 fps, MP4 H.264, AAC 48 kHz; preview 720p hoặc thấp hơn tùy tài nguyên. Có thể chọn 24/25 fps đồng nhất nếu kết quả phù hợp hơn và ghi lại thông số. Không upsample để giả thành 1080p native.
+- Thiết kế tiêu đề/đồ họa và phụ đề đọc dễ trên điện thoại, chữ rõ, đủ tương phản, không chạm mép; thumbnail đúng chủ đề.
+- Không để mất khung, frame đen ngoài chủ ý, nhảy camera, mô hình xuyên vật thể, ánh sáng nhấp nháy lỗi, chữ bị cắt, audio clipping, khoảng im lặng bất thường hoặc phụ đề lệch lời. Sử dụng FFprobe và phép đo âm lượng; lấy contact sheet theo shot và xem các đoạn video đại diện có audio.
+- Đánh giá tách biệt: chính xác khoa học, quyền tài sản, chất lượng mô hình 3D, ánh sáng/camera, dựng phim, lời bình, âm thanh, phụ đề/khả năng đọc trên điện thoại. Chấm 0–10 kèm bằng chứng và vấn đề cần sửa. Mục tiêu ban đầu: đồ họa 3D từ 6/10, hình ảnh/khả năng đọc trên điện thoại và lời bình từ 7/10. Đây là mốc cải tiến dự kiến; mọi lỗi khoa học, quyền và kỹ thuật nghiêm trọng phải sửa dù điểm thẩm mỹ cao. Không biến các điểm chủ quan thành kiểm định tự động.
+- Tập có lỗi nghiêm trọng ghi FAIL/HOLD, lý do và bằng chứng. Tập đạt QA ghi PASS. Nếu hạ tiêu chuẩn thẩm mỹ cho bản thử nghiệm, ghi rõ mức prototype; không gọi là thành phẩm.
+- Ghi thời gian render, RAM đỉnh, dung lượng, FPS, thời lượng và số shot thành công/thất bại trên lô thử, dùng để quyết định số worker an toàn. Không hứa thời gian hoàn thành trước benchmark.
+
+## 9. Thứ tự triển khai và checkpoint
+
+| Mốc | Công việc |
+|---|---|
+| CP00 | Đọc repo, AGENTS.md, Excel; kiểm tra đúng 50 ID và 960 phút; kiểm kê máy, phụ thuộc, quyền và nguồn; tạo manifest, RUNBOOK và PROGRESS. |
+| CP01 | Xây khung renderer, dữ liệu episode/shot, camera, audio/TTS; tạo smoke test ngắn chạy được, kiểm thử trên CPU. |
+| CP02 | Ưu tiên tài sản và bối cảnh cho VT01–VT06. Kiểm preview hố đen, Andromeda và đại dương dưới băng; hoàn chỉnh đoạn thử 60–120 giây có lời đọc và phụ đề. |
+| CP03 | Sản xuất đủ VT01–VT06 theo Excel; kiểm QA từng tập, ghi benchmark, sửa engine. |
+| CP04 | VT07–VT20; bổ sung tài sản và bối cảnh cần dùng, kiểm duyệt từng tập. |
+| CP05 | VT21–VT35; tiếp tục mở rộng thư viện theo đúng ID. |
+| CP06 | VT36–VT50; hoàn thành thư viện, tổng hợp QA, rà soát toàn bộ 50 tập và metadata. |
+
+Ở mỗi checkpoint, ghi `docs/PROGRESS.md`: thời điểm, branch/commit, lệnh thực sự đã chạy, episode IDs, shot IDs, tài sản đạt/thiếu, thành phẩm, thông số đo, lỗi, cách khắc phục, việc tiếp theo. Bổ sung bảng trạng thái theo VT01–VT50; mặc định giữ nguyên Excel gốc và khóa ID. Nếu cập nhật tiến độ Excel, giữ cả 5 sheet, công thức, link nguồn và dữ liệu SEO; QA lại trước khi commit. Tránh đổi tiêu đề hàng loạt.
+
+## 10. Nguyên tắc làm việc GitHub và chi phí
+
+- Tạo nhánh triển khai có tên rõ ràng khi bắt đầu sửa engine; commit theo checkpoint, chạy test trước khi đồng bộ. Không ghi đè công việc của agent khác, không force-push, không xóa dữ liệu hàng loạt. Giữ README, AGENTS.md và Excel dễ tìm.
+- Repo công khai: không commit API key, token, file cookie, thông tin cá nhân hoặc tài nguyên không có quyền phân phối. Thêm .gitignore cho cache, thư mục build, file môi trường, media nặng và file tạm; chỉ đưa mã, cấu hình, manifest và báo cáo cần thiết lên GitHub. Video nặng lưu ở nơi được cấp quyền, ghi vị trí thực trong báo cáo.
+- Kiểm tra phụ thuộc thật, ưu tiên offline/CPU và tài nguyên sẵn có. Không phát sinh chi phí API/mua dịch vụ ngoài quyền được giao. Nếu tài nguyên chưa đủ, tiếp tục triển khai phần khả thi, ghi rõ giới hạn và đề xuất phương án.
+- Khi được giao triển khai, tự tiếp tục từ checkpoint gần nhất, sửa lỗi và kiểm tra lại trong phạm vi được cấp. Không tự dựng lại mọi thứ khi đã có tài sản hợp lệ. Không dừng ở báo cáo nếu có thể hoàn thành bước được giao.
+- Tiêu chí kết thúc dự án: 50 mã tập khác nhau, đủ 50 MP4 dài đạt QA, đủ phụ đề/thumbnail/SEO, hồ sơ nguồn và giấy phép, tài sản tái sử dụng, hướng dẫn chạy lại và checkpoint hoàn chỉnh. Báo riêng các phần chưa đạt, không tính đề cương hoặc clip preview là video final.
