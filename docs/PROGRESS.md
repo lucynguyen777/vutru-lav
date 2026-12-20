@@ -17,3 +17,11 @@ Lệnh lô `python -m pipeline.studio batch PL AST EQ BIO GEO GFX FX --sheets qa
 Đã cấu hình và render 90/90 mã SC. Mỗi cảnh kết hợp đạo cụ theo ID, bố trí tọa độ, thang dựng, ánh sáng và môi trường, hoặc bố cục bảng khoa học. Đã xem cả năm bảng ảnh và sửa cảnh quỹ đạo bị lặp đối tượng, bối cảnh Sao Mộc có mặt đất, băng Trái Đất và sinh cảnh rừng dương xỉ. Bằng chứng ở `qa/SC-01.jpg` đến `qa/SC-05.jpg`.
 
 Lệnh `python -m pipeline.studio batch SC --sheets qa`. Ánh xạ cho VT01–VT50 nằm ở `scenes/episodes.tsv`, giữ nguyên Excel. Chưa dựng shot sản xuất dài.
+
+## Lô 3 · Camera và SFX
+
+Đã xuất 30/30 clip H.264 400 × 224, 12 fps, thời lượng 6–12 giây. Kiểm số khung hình, media, thay đổi khung hình, tiêu cự và giới hạn khoảng gần. Đã xem ba mốc của từng clip và chỉnh CAM018 để kết thúc bằng góc nhìn ngoài Mặt Trăng, cùng bố cục lát cắt CAM019. Mẫu CAM030 dùng ảnh tổng hợp có ghi nhãn khi đối chiếu với mô hình.
+
+Đã sinh 40/40 WAV stereo PCM 48 kHz, kiểm FFprobe và đo true peak qua FFmpeg. Đã xem dạng sóng và phổ từng tệp, lưu bốn MP3 nghe thử kèm timecode. Phiên hiện tại không có đầu vào nghe để xác nhận chất âm bằng tai. Giữ trạng thái chờ nghe cho 40 SFX.
+
+Lệnh `python -m pipeline.studio batch CAM --sheets qa`, `python -m pipeline.media CAM --evidence qa` và `python -m pipeline.media SFX --evidence qa`. Bằng chứng nằm ở `qa/CAM-motion-*.jpg`, `qa/SFX-analysis-*.jpg` và `qa/SFX-listen-*.mp3`.

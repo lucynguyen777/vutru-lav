@@ -1,0 +1,153 @@
+"""Thirty camera presets with reusable normalized trajectories and CPU composites."""
+from dataclasses import dataclass
+from math import cos, sin
+
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from engine.canvas import ICE, WHITE, TAU, Stage, Prop, font, ellipse_path, tone
+
+
+@dataclass(frozen=True)
+class Pose:
+    eye: tuple
+    target: tuple=(0,0,0)
+    fov: float=39
+    up: tuple=(0,1,0)
+    near: float=.09
+    far: float=180
+
+
+DURATION = (6,6,7,7,7,8,8,8,8,10,10,10,8,9,9,10,10,12,7,8,6,6,6,8,8,8,8,6,8,8)
+
+
+def easing(t):
+    t=max(0,min(1,t))
+    return t*t*(3-2*t)
+
+
+def moving_subject(t):
+    a=-.55+1.53*t
+    return 1.18*sin(a), .24+.29*sin(a*1.8), .62*cos(a)
+
+
+def pose(n, time):
+    u=easing(time)
+    a=-.62+1.24*u
+    mx,my,mz=moving_subject(u)
+    poses={
+        1:Pose((3.8,2.9,7.9),fov=47),
+        2:Pose((2.75,1.64,5.2),(mx,my,mz),35),
+        3:Pose((1.75-.67*u,1.07,4.2),(-.68,-.14,.39),30),
+        4:Pose((-.44-.32*u,.42,2.76),(-.70,-.22,.50),24),
+        5:Pose((-.71,.17+.17*u,2.02),(-.79,-.26,.77),19,near=.045),
+        6:Pose((1.07,1.33,8.2-3.72*u),(-.12,0,0),38),
+        7:Pose((1.28,1.21,4.52+3.68*u),(-.12,0,0),38),
+        8:Pose((-2.5+4.8*u,1.36,6.12),(.0,-.10,.1),38),
+        9:Pose((1.28,-.18+3.47*u,6.2),(0,0,0),39),
+        10:Pose((5.9*sin(a),1.56,5.9*cos(a)),(0,0,0),38),
+        11:Pose((5.2*sin(a),2.61+1.44*sin(a),5.2*cos(a)),(0,0,0),38),
+        12:Pose((0,5.5*sin(.22+2.52*u),5.5*cos(.22+2.52*u)),(0,0,0),37,up=(1,0,0)),
+        13:Pose((mx+2.31,my+1.13,mz+4.16),(mx,my,mz),37),
+        14:Pose((mx*.61,2.81,mz+5.93),(mx*.70,my*.5,mz),39),
+        15:Pose((-4.1+7.9*u,1.21,5.10-1.26*sin(u*3.14)),(.79,.08,.41),43),
+        16:Pose((.16*sin(u*2.7),.48,6.70-5.4*u),(0,.30,-2.0),52,near=.15),
+        17:Pose((2.6-2.9*u,2.53-1.59*u,8.46-5.17*u),(-.68*u,-.20*u,.46*u),45-17*u),
+        18:Pose((.55+.83*u,.62+5.6*u,2.80+5.30*u),(0,-.55,0),58-17*u),
+        19:Pose((.32-.80*u,1.05,5.3),(-.46,.30,.35),38),
+        20:Pose((-.87+1.65*u,.63,3.87),(-.86+1.65*u,-.22,.48),35),
+        21:Pose((0,6.15,-.02),(0,0,0),42,up=(0,0,-1)),
+        22:Pose((4.24,.47,5.01),(0,-.13,0),39),
+        23:Pose((.79,.30,6.03),(0,.20,-.20),45),
+        24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
+        25:Pose((.0,1.28,6.10),(-1.48+2.83*u,.01,.18),43),
+        26:Pose((.0,1.18,6.10),(.0,-1.02+2.16*u,0),43),
+        27:Pose((mx-1.68,my+.76,mz+4.48),(mx,my,mz),37),
+        28:Pose((0,0,6),(0,0,0),39),
+        29:Pose((2.99,2.69,6.59),(0,0,0),45),
+        30:Pose((1.36,2.82,6.95),(0,0,0),40),
+    }
+    return poses[n]
+
+
+def camera_stage(n,time,size,view=None):
+    from assets.biology import biology
+    from assets.graphics import Board, diagram
+    from assets.hardware import hardware, sample
+    from assets.space import planet, rubble
+    from scenes.sets import terrain, draw_set, stage_for
+
+    q=view or pose(n,time)
+    if n in (18,19,20,29,30):
+        scene={18:65,19:17,20:89,29:25,30:27}[n]
+        return draw_set(stage_for(scene,size,time,q.eye,q.target,q.fov,q.up,q.near,q.far),scene)
+    style='board' if n==28 else ('ice' if n in (16,22,23,26) else 'space')
+    s=Stage(size,eye=q.eye,target=q.target,fov=q.fov,up=q.up,near=q.near,far=q.far,
+            seed=900+n,backdrop=style,time=time)
+    if n==28:
+        diagram(Board(s.image),20)
+        return s
+    if n in (4,5):
+        biology(Prop(s,(-.70,-.22,.46),.68),30 if n==5 else 33)
+        sample(Prop(s,(.93,-.35,-.32),.61),34)
+    elif n in (2,13,14,27):
+        a=easing(time)
+        center=moving_subject(a)
+        if n==14:
+            planet(Prop(s,(-.10,-.13,-.23),.68),5)
+            planet(Prop(s,center,.36),10)
+            s.line(ellipse_path(1.18,y=.18,ratio=.52),tone(ICE,.49),1)
+        else:
+            hardware(Prop(s,center,.61),3 if n!=27 else 7)
+            planet(Prop(s,(-.90,-.21,-1.35),.78),6)
+    elif n==16:
+        for j in range(6):
+            z=3.01-j*1.20
+            for x in (-1.42,1.38):
+                rubble(Prop(s),(x,-.36,z),.52,((76,87,107),(145,166,182)),4+j)
+        planet(Prop(s,(.02,.38,-2.8),.77),9)
+    else:
+        if n in (22,23,26):
+            terrain(s,style,n)
+        planet(Prop(s,(-.67,-.08,.63),.62),10)
+        hardware(Prop(s,(.82,.05,-.25),.66),3)
+        if n in (3,15,21,22,23,25,26):
+            for j in range(5):
+                p=Prop(s,((j-2)*.64,-.51,-.91+.18*cos(j*2)),.17+.065*(j%3))
+                planet(p,15 if j%2 else 27)
+    s.finish()
+    if n==24:
+        blurred=s.image.filter(ImageFilter.GaussianBlur(size[0]*.008))
+        mask=Image.new('L',size)
+        x=size[0]*(.40+.17*easing(time))
+        r=size[0]*.16
+        ImageDraw.Draw(mask).ellipse((x-r,size[1]*.38-r,x+r,size[1]*.38+r),fill=255)
+        s.image=Image.composite(s.image,blurred,mask.filter(ImageFilter.GaussianBlur(r*.28)))
+        s.draw=ImageDraw.Draw(s.image)
+    return s
+
+
+def camera_image(n,time,size):
+    if n==29:
+        a=camera_stage(n,time,size).image
+        b=camera_stage(n,time,size,Pose((.0,5.3,6.4),fov=43)).image
+        w,h=size
+        out=Image.new('RGB',size)
+        for i,(im,tag) in enumerate(((a,'Góc xiên'),(b,'Góc trên'))):
+            tile=im.crop((w//4,0,3*w//4,h))
+            out.paste(tile,(i*w//2,0))
+            ImageDraw.Draw(out).text((i*w//2+12,12),tag,font=font(max(9,w//43)),fill=WHITE)
+        ImageDraw.Draw(out).line((w//2,0,w//2,h),fill=ICE,width=2)
+        return out
+    im=camera_stage(n,time,size).image
+    if n==18:
+        from assets.space import planet
+        u=easing(time)
+        if u>.35:
+            exterior=Stage(size,eye=(.60,1.15,5.8+2.8*u),seed=965,time=time)
+            planet(Prop(exterior),9)
+            im=Image.blend(im,exterior.finish(),easing((u-.35)/.65))
+    if n==30:
+        sample=ImageOps.colorize(ImageOps.grayscale(im.filter(ImageFilter.GaussianBlur(size[0]*.011))),
+                                 (9,19,36),(207,224,238))
+        return Image.blend(sample,im,easing(time))
+    return im
