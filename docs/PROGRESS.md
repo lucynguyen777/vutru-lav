@@ -249,3 +249,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `8efd675`: SC046, SC051, SC053, SC054, SC056 đạt **5/10 bản thử**. Đã mở ảnh 1280×720 và kiểm lại đường dóng mặt cắt. [Ảnh và nguồn NASA](QA_ASTRO_BACKLOG.md).
 - `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **134/134 PASS**; `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **250/410** đã duyệt bản thử; **120 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Kế tiếp từ SC061 theo hàng đợi. Giữ điểm nền, không làm phim hay sửa lịch đăng.
+
+### QA-T13 · Bề mặt thiên thể
+
+- Từ `a6379d0`: SC061–SC065 đạt **5/10 bản thử**. Đã mở 5 JPG 1280×720 của Io, Callisto, Triton, cặp minh họa Ceres/Ryugu và Mặt Trăng. Ánh xiên, viền hố, vật liệu rải hạt và chú thích tách nền. [Nguồn và giới hạn](QA_SURFACE_BACKLOG.md).
+- Render CPU theo mã, thời gian 0,375–2,98 giây/ảnh trên máy thực thi; chưa QA chuyển động hoặc 9:16. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **136/136 PASS** (111,217 giây); `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **255/410** đã duyệt bản thử; **115 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Giữ điểm nền. Tiếp từ SC070 theo hàng đợi; không làm phim hay xuất bản.

@@ -275,6 +275,9 @@ def draw_asset(prop, prefix, number):
 
 
 def render(key, size=(448,252), time=.4):
+    if key in ('SC061', 'SC062', 'SC063', 'SC064', 'SC065'):
+        from assets.surface_backlog_qa import scene
+        return scene(int(key[2:]), size)
     prefix, n = component_id(key)
     if prefix=='SC' and n in (46,51,53,54,56):
         from assets.astro_backlog_qa import scene
