@@ -261,3 +261,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `739edc7`: SC071, SC072, SC073, SC074, SC077 đạt **5/10 bản thử**. Đã mở đủ năm ảnh 1280×720 sau sửa lề, ánh xiên, hình khối rạn, đường lạch nước và khoảng trống giữa chủ thể. [Nguồn và giới hạn](QA_PALEO_LANDSCAPE.md).
 - Render CPU lần cuối 0,077–0,228 giây mỗi ảnh; chỉ đánh giá 2D tĩnh 16:9. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **138/138 PASS** (114,325 giây); hai test lô này cũng chạy riêng đạt sau hiệu chỉnh, `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **260/410** đã duyệt bản thử, **110 hình/camera** chờ QA, **40 SFX** chờ nghe. Giữ điểm nền; lô tiếp ưu tiên bối cảnh địa chất và quang cảnh an toàn theo hàng đợi. Không làm phim.
+
+### QA-T15 · Năm minh họa thiên văn tĩnh
+
+- Từ `c3e1fdb`: AST003, AST013, AST016, AST021 và AST022 đạt **5/10 bản thử**. Đã mở đủ 5 JPG 1280×720; kiểm hình khối, tách lớp sáng tối, khoảng thở và lề chú thích. [Nguồn, ảnh và giới hạn](QA_STAR_FIELD_BACKLOG.md).
+- Render CPU và ghi JPEG mất 0,13–1,66 giây/ảnh; chỉ QA tĩnh 16:9. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **140/140 PASS** (114,030 giây); `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **265/410** bản thử đã duyệt, **105 hình/camera** chờ QA, **40 SFX** chờ nghe. Giữ điểm nền; tiếp tục nhóm quang cảnh và tài sản vật lý an toàn. Không dựng phim.
