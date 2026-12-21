@@ -279,3 +279,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `ad52f58`: PL029–PL033 đạt **5/10 bản thử**; đã mở ảnh sau khi giảm vân nhỏ, kiểm ánh xiên và làm rõ đỉnh Herschel. [Ảnh, nguồn NASA và giới hạn](QA_ICY_MOONS.md).
 - CPU + JPEG 0,783–1,864 giây/ảnh, chỉ chấm tĩnh 1280×720. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **144/144 PASS**; hai test của lô chạy riêng đạt.
 - `python -m pipeline.upgrade_queue --limit 0`: **275/410** bản thử đã duyệt, **95 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Giữ điểm nền, không làm phim. Tiếp từ mã an toàn chưa duyệt trên HEAD.
+
+### QA-T18 · Năm thiên thể đá và băng (21/12, lượt 21:45 ICT)
+
+- Từ `f6481dd`: PL034–PL038 đạt **5/10 ở bản thử**. Đã mở từng JPG 1280×720 sau chỉnh vân góc máy và tăng phân biệt chậu va chạm của Vesta. [Nguồn NASA/JAXA, ảnh và giới hạn](QA_IRREGULAR_BODIES.md).
+- `python -m pipeline.upgrade_queue --limit 0`: **280/410** đã duyệt bản thử, **90 hình/camera** chờ QA, **40 SFX** chờ nghe. Giữ nguyên điểm nền; không dựng hay đăng phim.
+- Kiểm thử: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **146/146 PASS** (215,127 giây); kiểm thử riêng bản sửa cuối 2/2 PASS. `git diff --check` sạch.

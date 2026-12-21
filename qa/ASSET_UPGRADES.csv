@@ -274,3 +274,8 @@ PL030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/icy-moons-backlog/PL030.jpg,Hố và đ�
 PL031,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/icy-moons-backlog/PL031.jpg,Hố và rãnh minh họa,Không định vị
 PL032,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/icy-moons-backlog/PL032.jpg,Dải vách băng minh họa,Không định vị
 PL033,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/icy-moons-backlog/PL033.jpg,Phân bố hố tạo thủ tục,Không dùng làm dữ liệu đo
+PL034,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL034.jpg,Hố thủ tục; không phải địa hình Cassini,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
+PL035,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL035.jpg,Ranh giới và gờ minh họa; không theo bản đồ Cassini,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
+PL036,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL036.jpg,Điểm sáng minh họa; không phải địa hình Dawn,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
+PL037,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL037.jpg,Chậu và rãnh thủ tục; không theo bản đồ Dawn,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
+PL038,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL038.jpg,Dáng và tảng đá minh họa; không dùng lưới đo JAXA,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động

@@ -275,6 +275,9 @@ def draw_asset(prop, prefix, number):
 
 
 def render(key, size=(448,252), time=.4):
+    if key in ("PL034", "PL035", "PL036", "PL037", "PL038"):
+        from assets.irregular_bodies_qa import portrait
+        return portrait(key, size)
     if key in ('PL029', 'PL030', 'PL031', 'PL032', 'PL033'):
         from assets.icy_moons_qa import portrait
         return portrait(key, size)
