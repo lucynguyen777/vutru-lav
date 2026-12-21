@@ -284,3 +284,8 @@ PL040,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/PL040.jpg,Màu và dải m�
 AST023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/AST023.jpg,Hình chiếu khối tâm và tỷ lệ sơ đồ; không phải hệ đo,Kiểm vùng an toàn nếu dùng ở cảnh động
 AST024,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/AST024.jpg,Màu và tỷ lệ minh họa; không phải ảnh Rigel,Kiểm vùng an toàn nếu dùng ở cảnh động
 AST025,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/AST025.jpg,Khí thủ tục; không phải ảnh WR 124,Kiểm vùng an toàn nếu dùng ở cảnh động
+AST027,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/compact-objects/AST027.jpg,"Đường độ sáng và quỹ đạo chỉ là sơ đồ, không phải phép đo",Kiểm vùng an toàn nếu tích hợp cảnh chuyển động
+AST029,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/compact-objects/AST029.jpg,Khí và vùng tối minh họa; không suy khối lượng,Kiểm vùng an toàn nếu tích hợp cảnh chuyển động
+AST030,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/compact-objects/AST030.jpg,Nhân sáng và trục tượng trưng; không phải ảnh quan sát,Kiểm vùng an toàn nếu tích hợp cảnh chuyển động
+AST031,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/compact-objects/AST031.jpg,Mặt cắt tĩnh; hình nón không phải tia được đo,Kiểm vùng an toàn nếu tích hợp cảnh chuyển động
+AST032,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/compact-objects/AST032.jpg,Sao được rải thủ tục; không phải tọa độ thật,Kiểm vùng an toàn nếu tích hợp cảnh chuyển động

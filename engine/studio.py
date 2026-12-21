@@ -275,6 +275,9 @@ def draw_asset(prop, prefix, number):
 
 
 def render(key, size=(448,252), time=.4):
+    if key in ("AST027", "AST029", "AST030", "AST031", "AST032"):
+        from assets.compact_objects_qa import render_plate
+        return render_plate(key, size)
     if key in ("PL039", "PL040", "AST023", "AST024", "AST025"):
         from assets.space_gallery_qa import plate
         return plate(key, size)

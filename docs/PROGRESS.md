@@ -291,3 +291,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `7f4279d`: PL039, PL040, AST023, AST024 và AST025 đạt **5/10 bản thử**. Đã mở năm ảnh 1280 × 720 sau khi đi liền phần eo sao chổi, chỉnh chú thích khối tâm và lùi khung khí Wolf–Rayet. [Nguồn, ảnh và giới hạn](QA_SPACE_GALLERY.md).
 - `python -m pipeline.upgrade_queue --limit 0`: **285/410** đã duyệt bản thử; **85 hình/camera** còn chờ, **40 SFX** chờ nghe. Không đổi điểm nền, không dựng hoặc xuất bản phim.
 - Kiểm thử đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **148/148 PASS**. Kiểm thử hai ca của lô chạy riêng sau chỉnh ảnh cuối cũng đạt. `git diff --check` sạch.
+
+### QA-T20 · Năm khung sao đặc và thiên hà (21/12, lượt 23:45 ICT)
+
+- Từ `e7b0467`: AST027, AST029, AST030, AST031 và AST032 đạt **5/10 bản thử**. Đã mở từng ảnh 1280 × 720 sau khi thêm ô phụ giải thích che sao, giảm đường cắt gắt ở đĩa bồi tụ và lùi hình nón khỏi lề. [Nguồn, ảnh và giới hạn](QA_COMPACT_OBJECTS.md).
+- `python -m pipeline.upgrade_queue --limit 0`: **290/410** đã duyệt bản thử; **80 hình/camera** còn chờ, **40 SFX** chờ nghe. Không đổi điểm nền hoặc dữ liệu sản xuất, không dựng/đăng phim.
+- `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **150/150 PASS**. Hai ca riêng bản sửa cuối cũng đạt. `git diff --check` sạch.
