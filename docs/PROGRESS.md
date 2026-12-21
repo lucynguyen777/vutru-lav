@@ -236,3 +236,10 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Render từng chuỗi 1280×720, 12 fps, 48 khung; kiểm mốc đầu / giữa / cuối, đo chuyển động và giải mã FFmpeg `-xerror`. Không commit clip thử.
 - `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **128/128 PASS**; `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **240/410** đã duyệt bản thử; **130 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Kế tiếp CAM024, CAM027 rồi các cảnh theo thứ tự hàng đợi. Không đổi điểm nền hay dữ liệu tập.
+
+### QA-T11 · Hai góc máy và ba bối cảnh
+
+- Từ `59a2c83`: CAM024, CAM027, SC028, SC039, SC040 đạt **5/10 bản thử**. Camera đổi nét theo hai lớp và bám khóa chủ thể; bối cảnh Trái Đất sơ khai, bàn kính hiển vi và bàn quang phổ. [Ảnh, nguồn và giới hạn](QA_CAMERA_LAB2.md).
+- Hai chuỗi camera 1280×720, 12 fps, 48 khung qua kiểm mốc đầu/giữa/cuối, đo sai khác từng khung và giải mã FFmpeg `-xerror`. Các cảnh tĩnh chỉ chấm hình 16:9.
+- `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **131/131 PASS**; `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **245/410** đã duyệt bản thử; **125 hình/camera** còn chờ, **40 SFX** chờ nghe. Kế tiếp từ SC046 theo hàng đợi. Không đổi điểm nền, không dựng hay xuất bản phim.

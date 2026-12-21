@@ -125,6 +125,11 @@ SCIENCE_LABELS = {
     'CAM003': 'Cận cảnh · Tiến máy, không zoom',
     'CAM009': 'Nâng máy · Tách các lớp tiền cảnh và hậu cảnh',
     'CAM022': 'Góc xiên thấp · Tôn đường chân trời',
+    'CAM024': 'Chuyển nét giữa hai mẫu · Hiệu ứng mô phỏng',
+    'CAM027': 'Bám khóa chủ thể · Tiêu cự và khoảng cách cố định',
+    'SC028': 'Minh họa một thời đoạn · Không phải tái dựng địa hình',
+    'SC039': 'Bàn kính hiển vi · Đèn chiếu vùng đặt mẫu',
+    'SC040': 'Bàn phân tích ánh sáng · Bố trí minh họa',
     'CAM008': 'Trượt ngang trước khay mẫu · Tiêu cự cố định',
     **KPG_LABELS,
     **SPECTRA17_LABELS,
@@ -266,6 +271,11 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if prefix=='SC' and n in (28,39,40):
+        from assets.camera_lab2_qa import lab_scene
+        im=lab_scene(n,size,time)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if key in TITLES_4750:
         return preview_4750(key,size,time)
     if key in TITLES_4546:

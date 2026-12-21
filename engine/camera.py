@@ -36,9 +36,12 @@ def cassini_flyby(u):
 
 
 from assets.camera_lab_qa import PRESETS as LAB_PRESETS, pose_parameters, build_stage
+from assets import camera_lab2_qa as lab2
 
 
 def pose(n, time):
+    if n in (24,27):
+        return Pose(*lab2.camera_parameters(n,easing(time)))
     if n in LAB_PRESETS:
         return Pose(*pose_parameters(n, easing(time)))
     if n==5:
@@ -77,7 +80,6 @@ def pose(n, time):
         return Pose((.36+.30*x,4.9,4.85+.24*z),(.10+.64*x,.0,.42*z),39)
     u=easing(time)
     a=-.62+1.24*u
-    mx,my,mz=moving_subject(u)
     cx,cy,cz=cassini_flyby(u)
     poses={
         5:Pose((-.71,.17+.17*u,2.02),(-.79,-.26,.77),19,near=.045),
@@ -90,10 +92,8 @@ def pose(n, time):
         17:Pose((1.30-1.14*u,2.0-1.63*u,8.40-5.50*u),(0,-.13,0),39),
         19:Pose((2.05-3.85*u,1.56,7.15),(.0,.08,.0),37),
         21:Pose((0,7.65-.55*u,0),(0,0,0),45,up=(0,0,-1)),
-        24:Pose((.95,1.06,5.37),(-.11,-.06,0),37),
         25:Pose((-2.72,3.70,6.21),(-.88+1.70*u,-.12,-.73),44),
         26:Pose((-2.7,1.62,6.40),(-.54,-.29+.78*u,0),42),
-        27:Pose((mx-1.68,my+.76,mz+4.48),(mx,my,mz),37),
         28:Pose((0,0,6),(0,0,0),39),
         29:Pose((2.99,2.69,6.59),(0,0,0),45),
         30:Pose((1.36,2.82,6.95),(0,0,0),40),
@@ -121,6 +121,8 @@ def camera_stage(n,time,size,view=None):
         from assets.titan_atmosphere_qa import horizon_stage
         return horizon_stage(size,time,view)
     q=view or pose(n,time)
+    if n in (24,27):
+        return lab2.camera_stage(n,size,max(0.,min(1.,time)),q)
     if n in LAB_PRESETS:
         return build_stage(n,size,max(0.,min(1.,time)),q)
     if n==25:
@@ -200,11 +202,6 @@ def camera_stage(n,time,size,view=None):
     elif n==5:
         biology(Prop(s,(-.70,-.22,.46),.68),30)
         sample(Prop(s,(.93,-.35,-.32),.61),34)
-    elif n in (2,27):
-        a=easing(time)
-        center=moving_subject(a)
-        hardware(Prop(s,center,.61),3 if n!=27 else 7)
-        planet(Prop(s,(-.90,-.21,-1.35),.78),6)
     elif n==16:
         for j in range(6):
             z=3.01-j*1.20
@@ -221,14 +218,6 @@ def camera_stage(n,time,size,view=None):
                 p=Prop(s,((j-2)*.64,-.51,-.91+.18*cos(j*2)),.17+.065*(j%3))
                 planet(p,15 if j%2 else 27)
     s.finish()
-    if n==24:
-        blurred=s.image.filter(ImageFilter.GaussianBlur(size[0]*.008))
-        mask=Image.new('L',size)
-        x=size[0]*(.40+.17*easing(time))
-        r=size[0]*.16
-        ImageDraw.Draw(mask).ellipse((x-r,size[1]*.38-r,x+r,size[1]*.38+r),fill=255)
-        s.image=Image.composite(s.image,blurred,mask.filter(ImageFilter.GaussianBlur(r*.28)))
-        s.draw=ImageDraw.Draw(s.image)
     return s
 
 
