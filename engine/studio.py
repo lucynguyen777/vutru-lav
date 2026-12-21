@@ -275,6 +275,9 @@ def draw_asset(prop, prefix, number):
 
 
 def render(key, size=(448,252), time=.4):
+    if key in ('PL007', 'PL008', 'PL026', 'PL027', 'PL028'):
+        from assets.outer_worlds_qa import portrait
+        return portrait(key, size)
     if key in ('AST003', 'AST013', 'AST016', 'AST021', 'AST022'):
         from assets.star_field_backlog_qa import scene
         return scene(int(key[3:]), size)

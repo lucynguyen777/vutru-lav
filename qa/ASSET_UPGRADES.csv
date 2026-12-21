@@ -264,3 +264,8 @@ AST013,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/star-field-backlog/AST013.jpg,"Cảnh t�
 AST016,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/star-field-backlog/AST016.jpg,"Cảnh tĩnh minh họa không dựa trên dữ liệu đo",Xem docs/QA_STAR_FIELD_BACKLOG.md trước khi tích hợp
 AST021,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/star-field-backlog/AST021.jpg,"Cảnh tĩnh minh họa không dựa trên dữ liệu đo",Xem docs/QA_STAR_FIELD_BACKLOG.md trước khi tích hợp
 AST022,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/star-field-backlog/AST022.jpg,"Cảnh tĩnh minh họa không dựa trên dữ liệu đo",Xem docs/QA_STAR_FIELD_BACKLOG.md trước khi tích hợp
+PL007,4,5,PROTOTYPE_VISUAL_REVIEWED,qa/outer-worlds-backlog/PL007.jpg,Vành và góc máy minh họa không theo tỷ lệ,Đối chiếu hình quan sát trước khi dùng làm sơ đồ định lượng
+PL008,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/outer-worlds-backlog/PL008.jpg,Vân mây tĩnh không theo dữ liệu đo,Đối chiếu ảnh có nguồn trước khi mô tả bão cụ thể
+PL026,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/outer-worlds-backlog/PL026.jpg,Miệng và vật liệu minh họa không định vị,Kiểm chi tiết biên và địa hình trước khi dùng cận cảnh
+PL027,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/outer-worlds-backlog/PL027.jpg,Vành hố minh họa không phải địa hình thật,Kiểm gờ hố và nguồn nếu dùng cận cảnh
+PL028,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/outer-worlds-backlog/PL028.jpg,Vệt tĩnh không biểu diễn vụ phun theo thời gian,Kiểm tư liệu Voyager nếu dùng làm sơ đồ khoa học

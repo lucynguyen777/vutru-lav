@@ -267,3 +267,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `c3e1fdb`: AST003, AST013, AST016, AST021 và AST022 đạt **5/10 bản thử**. Đã mở đủ 5 JPG 1280×720; kiểm hình khối, tách lớp sáng tối, khoảng thở và lề chú thích. [Nguồn, ảnh và giới hạn](QA_STAR_FIELD_BACKLOG.md).
 - Render CPU và ghi JPEG mất 0,13–1,66 giây/ảnh; chỉ QA tĩnh 16:9. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **140/140 PASS** (114,030 giây); `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **265/410** bản thử đã duyệt, **105 hình/camera** chờ QA, **40 SFX** chờ nghe. Giữ điểm nền; tiếp tục nhóm quang cảnh và tài sản vật lý an toàn. Không dựng phim.
+
+### QA-T16 · Năm chân dung vùng ngoài Hệ Mặt Trời (21/12, lượt 15:45 ICT)
+
+- Từ `a0de5f5`: PL007, PL008, PL026, PL027, PL028 đạt **5/10 bản thử**. Đã mở từng JPG 1280×720; kéo góc máy để vành không cắt khung, giảm vân bề mặt, dùng chung hướng sáng và giữ riêng vùng chữ. [Ảnh, nguồn và giới hạn](QA_OUTER_WORLDS.md).
+- Lượt cuối CPU + JPEG 0,33–1,89 giây/ảnh, chỉ chấm ảnh tĩnh 16:9. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **142/142 PASS**; `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **270/410** bản thử đã duyệt, **100 hình/camera** chờ QA, **40 SFX** chờ nghe. Lô sau tiếp các cảnh hoặc thiên thể chưa duyệt theo HEAD. Không đổi điểm nền, không dựng phim.
