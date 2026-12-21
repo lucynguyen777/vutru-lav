@@ -243,3 +243,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Hai chuỗi camera 1280×720, 12 fps, 48 khung qua kiểm mốc đầu/giữa/cuối, đo sai khác từng khung và giải mã FFmpeg `-xerror`. Các cảnh tĩnh chỉ chấm hình 16:9.
 - `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **131/131 PASS**; `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **245/410** đã duyệt bản thử; **125 hình/camera** còn chờ, **40 SFX** chờ nghe. Kế tiếp từ SC046 theo hàng đợi. Không đổi điểm nền, không dựng hay xuất bản phim.
+
+### QA-T12 · Năm cảnh tĩnh: mặt cắt và thiên văn
+
+- Từ `8efd675`: SC046, SC051, SC053, SC054, SC056 đạt **5/10 bản thử**. Đã mở ảnh 1280×720 và kiểm lại đường dóng mặt cắt. [Ảnh và nguồn NASA](QA_ASTRO_BACKLOG.md).
+- `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **134/134 PASS**; `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **250/410** đã duyệt bản thử; **120 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Kế tiếp từ SC061 theo hàng đợi. Giữ điểm nền, không làm phim hay sửa lịch đăng.

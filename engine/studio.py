@@ -130,6 +130,11 @@ SCIENCE_LABELS = {
     'SC028': 'Minh họa một thời đoạn · Không phải tái dựng địa hình',
     'SC039': 'Bàn kính hiển vi · Đèn chiếu vùng đặt mẫu',
     'SC040': 'Bàn phân tích ánh sáng · Bố trí minh họa',
+    'SC046': 'Cấu trúc Trái Đất · Mặt cắt không theo tỷ lệ',
+    'SC051': 'Hai sao quay quanh khối tâm chung · Sơ đồ',
+    'SC053': 'Quasar · Nguồn sáng từ vật chất bồi tụ',
+    'SC054': 'Hệ minh họa · Không theo tỷ lệ hoặc dữ liệu đo',
+    'SC056': 'Minh họa cụm sao cầu · Không phải ảnh quan sát',
     'CAM008': 'Trượt ngang trước khay mẫu · Tiêu cự cố định',
     **KPG_LABELS,
     **SPECTRA17_LABELS,
@@ -271,6 +276,11 @@ def draw_asset(prop, prefix, number):
 
 def render(key, size=(448,252), time=.4):
     prefix, n = component_id(key)
+    if prefix=='SC' and n in (46,51,53,54,56):
+        from assets.astro_backlog_qa import scene
+        im=scene(n,size)
+        label(SimpleNamespace(w=size[0],h=size[1],draw=ImageDraw.Draw(im)),key)
+        return im
     if prefix=='SC' and n in (28,39,40):
         from assets.camera_lab2_qa import lab_scene
         im=lab_scene(n,size,time)
