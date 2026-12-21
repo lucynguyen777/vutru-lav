@@ -273,3 +273,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `a0de5f5`: PL007, PL008, PL026, PL027, PL028 đạt **5/10 bản thử**. Đã mở từng JPG 1280×720; kéo góc máy để vành không cắt khung, giảm vân bề mặt, dùng chung hướng sáng và giữ riêng vùng chữ. [Ảnh, nguồn và giới hạn](QA_OUTER_WORLDS.md).
 - Lượt cuối CPU + JPEG 0,33–1,89 giây/ảnh, chỉ chấm ảnh tĩnh 16:9. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **142/142 PASS**; `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **270/410** bản thử đã duyệt, **100 hình/camera** chờ QA, **40 SFX** chờ nghe. Lô sau tiếp các cảnh hoặc thiên thể chưa duyệt theo HEAD. Không đổi điểm nền, không dựng phim.
+
+### QA-T17 · Năm vệ tinh băng (21/12, lượt 16:45 ICT)
+
+- Từ `ad52f58`: PL029–PL033 đạt **5/10 bản thử**; đã mở ảnh sau khi giảm vân nhỏ, kiểm ánh xiên và làm rõ đỉnh Herschel. [Ảnh, nguồn NASA và giới hạn](QA_ICY_MOONS.md).
+- CPU + JPEG 0,783–1,864 giây/ảnh, chỉ chấm tĩnh 1280×720. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **144/144 PASS**; hai test của lô chạy riêng đạt.
+- `python -m pipeline.upgrade_queue --limit 0`: **275/410** bản thử đã duyệt, **95 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Giữ điểm nền, không làm phim. Tiếp từ mã an toàn chưa duyệt trên HEAD.
