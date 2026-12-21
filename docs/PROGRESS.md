@@ -255,3 +255,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `a6379d0`: SC061–SC065 đạt **5/10 bản thử**. Đã mở 5 JPG 1280×720 của Io, Callisto, Triton, cặp minh họa Ceres/Ryugu và Mặt Trăng. Ánh xiên, viền hố, vật liệu rải hạt và chú thích tách nền. [Nguồn và giới hạn](QA_SURFACE_BACKLOG.md).
 - Render CPU theo mã, thời gian 0,375–2,98 giây/ảnh trên máy thực thi; chưa QA chuyển động hoặc 9:16. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **136/136 PASS** (111,217 giây); `git diff --check` sạch.
 - `python -m pipeline.upgrade_queue --limit 0`: **255/410** đã duyệt bản thử; **115 hình/camera** chờ duyệt, **40 SFX** chờ nghe. Giữ điểm nền. Tiếp từ SC070 theo hàng đợi; không làm phim hay xuất bản.
+
+### QA-T14 · Năm cảnh cổ sinh
+
+- Từ `739edc7`: SC071, SC072, SC073, SC074, SC077 đạt **5/10 bản thử**. Đã mở đủ năm ảnh 1280×720 sau sửa lề, ánh xiên, hình khối rạn, đường lạch nước và khoảng trống giữa chủ thể. [Nguồn và giới hạn](QA_PALEO_LANDSCAPE.md).
+- Render CPU lần cuối 0,077–0,228 giây mỗi ảnh; chỉ đánh giá 2D tĩnh 16:9. `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **138/138 PASS** (114,325 giây); hai test lô này cũng chạy riêng đạt sau hiệu chỉnh, `git diff --check` sạch.
+- `python -m pipeline.upgrade_queue --limit 0`: **260/410** đã duyệt bản thử, **110 hình/camera** chờ QA, **40 SFX** chờ nghe. Giữ điểm nền; lô tiếp ưu tiên bối cảnh địa chất và quang cảnh an toàn theo hàng đợi. Không làm phim.

@@ -275,6 +275,9 @@ def draw_asset(prop, prefix, number):
 
 
 def render(key, size=(448,252), time=.4):
+    if key in ('SC071', 'SC072', 'SC073', 'SC074', 'SC077'):
+        from assets.paleo_landscape_qa import scene
+        return scene(int(key[2:]), size)
     if key in ('SC061', 'SC062', 'SC063', 'SC064', 'SC065'):
         from assets.surface_backlog_qa import scene
         return scene(int(key[2:]), size)
