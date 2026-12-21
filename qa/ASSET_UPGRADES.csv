@@ -279,3 +279,8 @@ PL035,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL035.jpg,Ranh giới v�
 PL036,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL036.jpg,Điểm sáng minh họa; không phải địa hình Dawn,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
 PL037,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL037.jpg,Chậu và rãnh thủ tục; không theo bản đồ Dawn,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
 PL038,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/irregular-bodies/PL038.jpg,Dáng và tảng đá minh họa; không dùng lưới đo JAXA,Kiểm mức chi tiết và vùng an toàn nếu dùng cảnh động
+PL039,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/PL039.jpg,Dáng hai thùy; không phải địa hình Rosetta,Kiểm vùng an toàn nếu dùng ở cảnh động
+PL040,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/PL040.jpg,Màu và dải mây giả định,Kiểm vùng an toàn nếu dùng ở cảnh động
+AST023,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/AST023.jpg,Hình chiếu khối tâm và tỷ lệ sơ đồ; không phải hệ đo,Kiểm vùng an toàn nếu dùng ở cảnh động
+AST024,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/AST024.jpg,Màu và tỷ lệ minh họa; không phải ảnh Rigel,Kiểm vùng an toàn nếu dùng ở cảnh động
+AST025,3,5,PROTOTYPE_VISUAL_REVIEWED,qa/space-gallery/AST025.jpg,Khí thủ tục; không phải ảnh WR 124,Kiểm vùng an toàn nếu dùng ở cảnh động

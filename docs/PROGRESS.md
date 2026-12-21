@@ -285,3 +285,9 @@ Sau duyệt nghe, thứ tự nâng cấp đề xuất là VT01 M87*, VT02 Androm
 - Từ `f6481dd`: PL034–PL038 đạt **5/10 ở bản thử**. Đã mở từng JPG 1280×720 sau chỉnh vân góc máy và tăng phân biệt chậu va chạm của Vesta. [Nguồn NASA/JAXA, ảnh và giới hạn](QA_IRREGULAR_BODIES.md).
 - `python -m pipeline.upgrade_queue --limit 0`: **280/410** đã duyệt bản thử, **90 hình/camera** chờ QA, **40 SFX** chờ nghe. Giữ nguyên điểm nền; không dựng hay đăng phim.
 - Kiểm thử: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **146/146 PASS** (215,127 giây); kiểm thử riêng bản sửa cuối 2/2 PASS. `git diff --check` sạch.
+
+### QA-T19 · Sao chổi 67P, hành tinh khí và ba hệ sao (21/12, lượt 22:45 ICT)
+
+- Từ `7f4279d`: PL039, PL040, AST023, AST024 và AST025 đạt **5/10 bản thử**. Đã mở năm ảnh 1280 × 720 sau khi đi liền phần eo sao chổi, chỉnh chú thích khối tâm và lùi khung khí Wolf–Rayet. [Nguồn, ảnh và giới hạn](QA_SPACE_GALLERY.md).
+- `python -m pipeline.upgrade_queue --limit 0`: **285/410** đã duyệt bản thử; **85 hình/camera** còn chờ, **40 SFX** chờ nghe. Không đổi điểm nền, không dựng hoặc xuất bản phim.
+- Kiểm thử đầy đủ: `OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -q`: **148/148 PASS**. Kiểm thử hai ca của lô chạy riêng sau chỉnh ảnh cuối cũng đạt. `git diff --check` sạch.
