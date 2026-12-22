@@ -254,3 +254,31 @@ Chiến lược làm dần: ưu tiên đúng tài sản, bối cảnh, camera v�
 - Kiểm tra phụ thuộc thật, ưu tiên offline/CPU và tài nguyên sẵn có. Không phát sinh chi phí API/mua dịch vụ ngoài quyền được giao. Nếu tài nguyên chưa đủ, tiếp tục triển khai phần khả thi, ghi rõ giới hạn và đề xuất phương án.
 - Khi được giao triển khai, tự tiếp tục từ checkpoint gần nhất, sửa lỗi và kiểm tra lại trong phạm vi được cấp. Không tự dựng lại mọi thứ khi đã có tài sản hợp lệ. Không dừng ở báo cáo nếu có thể hoàn thành bước được giao.
 - Tiêu chí kết thúc dự án: 50 mã tập khác nhau, đủ 50 MP4 dài đạt QA, đủ phụ đề/thumbnail/SEO, hồ sơ nguồn và giấy phép, các tài sản tái sử dụng đã được dùng và đã QA, hướng dẫn chạy lại và checkpoint hoàn chỉnh. Báo riêng số tài sản, bối cảnh, camera, SFX, nhạc nền và giọng đọc đã đạt so với mục tiêu dài hạn 250/90/30/40/12/11. Báo riêng các phần chưa đạt, không tính đề cương hoặc clip preview là video final.
+
+
+## 11. Hướng nâng cấp hình ảnh — Cinematic Cosmic Motion Graphics (Cinematic Space V2)
+
+**Trạng thái: PLANNED / DEFERRED — chỉ triển khai khi Tổng Thống giao nâng cấp V2.** Đây là chỉ dẫn chuẩn bị cho phiên có quota và tài nguyên sau này, không phải lệnh bắt đầu dựng ngay. Không gián đoạn công việc sản xuất phim đang chạy; giữ nguyên engine CPU hiện tại, 410 ID nền tảng, checkpoint, kết quả QA và các đầu ra hợp lệ. Không tự khởi động render hàng loạt, thay renderer mặc định, mở lịch tự động, đăng phim hoặc hợp nhất main.
+
+### 11.1. Định hướng nghệ thuật
+
+- Phong cách gốc của kênh: trực quan hóa khoa học 3D điện ảnh (Cinematic 3D Scientific Visualization), kết hợp 3D Motion Graphics, Cosmic Infographics, Particle Galaxy, Glowing Orbits, Cinematic Lighting và Spatial Typography.
+- Bố cục không gian nhiều lớp: thiên hà xoắn ốc bằng hạt sao, nhiều hệ sao/hành tinh trong chiều sâu, sao phát quang, quỹ đạo màu có chiều sâu và che khuất đúng, vật thể có ánh sáng/bóng tối, viền khí quyển, dải bụi và tinh vân khi phù hợp. Thể hiện chủ thể chính rõ, ít chữ, không dùng khung thông tin che phần lớn cảnh.
+- Camera chuyển động êm: dolly, orbit, parallax, fly-through và chuyển quy mô từ thiên hà tới hệ sao/hành tinh; chuyển cảnh có động cơ khoa học, không zoom hoặc rung liên tục. Chú thích tiếng Việt bám đúng chủ thể 3D, có safe area, bố trí tránh chồng lấn, đọc được trên điện thoại.
+- Bảng màu xanh tím/than dịu, ánh sáng điểm vàng/cam/xanh ngọc; bloom mềm vừa đủ, không cháy sáng hoặc chớp nhanh. Ưu tiên cảm giác thư giãn đồng nhất với MC Bống Xinh, nhạc ambient và trải nghiệm kể chuyện ban đêm.
+- Thiết kế bố cục, đồ họa, chữ, camera và chuyển động nguyên bản của Phòng Lab Vũ Trụ; chỉ học nguyên lý hình ảnh, không sao chép clip, nhận diện, bố cục đặc trưng hoặc tài sản độc quyền của kênh khác.
+- Hình minh họa phải phân biệt rõ dữ liệu quan sát, mô hình, giả thuyết và tỷ lệ nén. Không tự bịa số hành tinh, quỹ đạo, kích thước hoặc chứng cứ sự sống; kiểm nguồn chính thống tại thời điểm sản xuất và ghi nguồn/giấy phép.
+
+### 11.2. Kiến trúc thử nghiệm và tương thích
+
+- Khi được giao triển khai: đồng bộ HEAD và đọc `docs/PROGRESS.md`, `MASTER_ASSET_QA.csv`, `qa/ASSET_UPGRADES.csv`; chạy `python -m pipeline.upgrade_queue`. Không làm lại mã đã đạt nếu chưa cần nâng mức chất lượng. Tạo nhánh thử nghiệm riêng từ checkpoint phù hợp, phối hợp với phiên đang sản xuất; không thay đổi main, không force-push.
+- Thử renderer Three.js/WebGL với shader/particle system, headless và FFmpeg; đo khả năng chạy phần mềm trên CPU (không mặc định có GPU). Có thể chọn giải pháp CPU khác nếu benchmark cho kết quả tốt hơn. Tích hợp dưới module tùy chọn, giữ renderer cũ làm fallback. Không đổi ID hiện có hoặc ghi đè tài sản/clip đã sản xuất.
+- Dùng particle instancing/batching, LOD, seed xác định, cache texture/geometry và render từng shot có checkpoint. Thử mức 10.000–100.000 hạt như khoảng benchmark, không đặt số hạt cao hơn chất lượng/thời gian/RAM cho phép. Có bloom, tone mapping, khí quyển, chiều sâu, quỹ đạo, nhãn 3D và occlusion; tách logic khoa học khỏi hiệu ứng trang trí. Ưu tiên miễn phí/offline, không tự mua API/dịch vụ.
+- Giữ video dài chính 16:9 theo mục 8; hỗ trợ khung 9:16 ở engine bằng bố cục riêng để dùng khi có yêu cầu, không crop mù và không tự sản xuất Shorts. QA native 1280×720 preview và 1920×1080 sản xuất khi máy đáp ứng; 30 fps mục tiêu, ghi thông số thực tế, không giả upscale là native.
+
+### 11.3. Checkpoint và cổng QA V2
+
+1. V2-CP01: benchmark renderer và dựng **clip thử nguyên bản 30 giây** gồm tối thiểu ba đoạn: toàn cảnh thiên hà hạt sao, chuyển quy mô tới một hệ sao/ngoại hành tinh, cận cảnh hành tinh với khí quyển/quỹ đạo và chú thích. Camera mượt, nội dung có lớp thông tin khoa học, không cần sản xuất phim dài để thử engine.
+2. V2-CP02: mở MP4 và xem toàn bộ; kiểm từng đoạn trên màn hình nhỏ, lấy khung đầu/giữa/cuối, đo FPS, RAM đỉnh, thời gian render, kiểm decode FFmpeg/FFprobe và hồi quy renderer cũ. So cùng cảnh/ID với bằng chứng trước nâng cấp. Chấm riêng 0–10: hình khối/vật liệu, ánh sáng, camera/chuyển động, bố cục, chữ/khả năng đọc trên điện thoại, thẩm mỹ tổng thể, khoa học và hiệu suất. Mục tiêu hình ảnh, ánh sáng, camera và khả năng đọc từ 7/10, hướng tới 8/10; các lỗi khoa học, quyền, clipping, nhấp nháy và kỹ thuật nghiêm trọng phải sửa trước PASS. Không tự nâng điểm chỉ vì test code xanh.
+3. V2-CP03: chỉ khi clip thử đạt QA và Tổng Thống duyệt chuyển V2, lập matrix nâng cấp theo ID ưu tiên PL, AST, SC, CAM, FX, GFX đang dùng trong các tập thiên văn; triển khai lô 20–30 ID nếu đủ năng lực máy. Ghi điểm cũ/mới, renderer, bằng chứng, vấn đề, benchmark và checkpoint trong `qa/ASSET_UPGRADES.csv` và `docs/PROGRESS.md` theo cấu trúc tương thích. Đối với sinh học/địa chất/SFX, lựa chọn nâng cấp phù hợp nội dung, không áp hiệu ứng vũ trụ máy móc.
+4. Không coi bản thử 5/10 là bản phát hành, không xóa nền 410 ID, không đặt lại trạng thái đã duyệt, không bắt render lại 50 tập chỉ vì có V2. Chỉ dùng V2 vào cảnh/tập mới sau khi QA đạt và được duyệt, tiếp tục dự án chính theo checkpoint hiện hữu.
